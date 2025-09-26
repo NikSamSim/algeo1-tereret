@@ -93,7 +93,7 @@ public class Matriks {
     }
 
     // Mengurangkan array dari baris ke-r matriks
-    public void substractRow(int r, double[] arr) {
+    public void subtractRow(int r, double[] arr) {
         for (int j = 0; j < col && j < arr.length; j++) {
             data[r][j] -= arr[j];
         }
@@ -107,7 +107,7 @@ public class Matriks {
     }
 
     // Mengurangkan array yang dikalikan dengan skalar dari baris ke-r matriks
-    public void substractRowMultiple(int r, double[] arr, double scalar) {
+    public void subtractRowMultiple(int r, double[] arr, double scalar) {
         for (int j = 0; j < col && j < arr.length; j++) {
             data[r][j] -= arr[j] * scalar;
         }
