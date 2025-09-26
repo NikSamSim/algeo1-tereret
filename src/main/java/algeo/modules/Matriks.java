@@ -62,6 +62,13 @@ public class Matriks {
             }
             System.out.println();
         }
+        System.out.println("======================");
+    }
+
+    public void setRow(int r, double[] arr) {
+        for (int j = 0; j < col; j++) {
+            data[r][j] = arr[j];
+        }
     }
 
     // Menukar dua baris matriks
@@ -219,5 +226,17 @@ public class Matriks {
             }
         }
         return C;
+    }
+
+    // Representasi string dari matriks
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                sb.append(String.format("%.3f ", data[i][j]));
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }
