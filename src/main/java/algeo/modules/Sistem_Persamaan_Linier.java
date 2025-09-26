@@ -141,27 +141,34 @@ public class Sistem_Persamaan_Linier {
             return "Ukuran vektor konstanta tidak sesuai.";
         }
 
-        // Hitung determinan matriks A
+        // Hitung determinan utama
         double detA = Determinan.kofaktor(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik.";
         }
 
         double[] solusi = new double[n];
+        double[] detAi = new double[n];
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== Metode Cramer ===\n");
+        sb.append("det(A) = ").append(String.format("%.3f", detA)).append("\n");
+
         for (int i = 0; i < n; i++) {
             Matriks Ai = Matriks.copy(A);
             for (int j = 0; j < n; j++) {
                 Ai.data[j][i] = b[j];
             }
-            double detAi = Determinan.kofaktor(Ai);
-            solusi[i] = detAi / detA;
+            detAi[i] = Determinan.kofaktor(Ai);
+            sb.append("det(A[").append(i+1).append("]) = ").append(String.format("%.3f", detAi[i])).append("\n");
         }
 
-        // Format hasil
-        StringBuilder sb = new StringBuilder("SPL (Cramer) memiliki solusi unik:\n");
+        sb.append("\nSPL (Cramer) memiliki solusi unik:\n");
         for (int i = 0; i < n; i++) {
-            sb.append("x").append(i+1).append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
+            solusi[i] = detAi[i] / detA;
+            sb.append("x").append(i+1).append(" = det(A[").append(i+1).append("]) / det(A) = ").append(String.format("%.3f", detAi[i])).append(" / ").append(String.format("%.3f", detA)).append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
         }
+
         return sb.toString();
     }
 
