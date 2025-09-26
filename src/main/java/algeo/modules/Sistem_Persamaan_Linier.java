@@ -131,6 +131,40 @@ public class Sistem_Persamaan_Linier {
         return result;
     }
 
+    // ======== 3. Kaidah Cramer ========
+    public static String solveCramer(Matriks A, double[] b) {
+        int n = A.getRow();
+        if (n != A.getCol()) {
+            return "Kaidah Cramer hanya berlaku untuk matriks persegi.";
+        }
+        if (b.length != n) {
+            return "Ukuran vektor konstanta tidak sesuai.";
+        }
+
+        // Hitung determinan matriks A
+        double detA = Determinan.kofaktor(A);
+        if (Math.abs(detA) < 1e-9) {
+            return "Determinan nol, SPL tidak memiliki solusi unik.";
+        }
+
+        double[] solusi = new double[n];
+        for (int i = 0; i < n; i++) {
+            Matriks Ai = Matriks.copy(A);
+            for (int j = 0; j < n; j++) {
+                Ai.data[j][i] = b[j];
+            }
+            double detAi = Determinan.kofaktor(Ai);
+            solusi[i] = detAi / detA;
+        }
+
+        // Format hasil
+        StringBuilder sb = new StringBuilder("SPL (Cramer) memiliki solusi unik:\n");
+        for (int i = 0; i < n; i++) {
+            sb.append("x").append(i+1).append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
+        }
+        return sb.toString();
+    }
+
     // ======== Solusi Parametrik (banyak solusi) ========
     private static String solusiParametrik(Matriks A) {
         int row = A.getRow();
