@@ -1,5 +1,223 @@
 package algeo.modules;
 
 public class Matriks {
-    
+    public double[][] data;
+    public int row, col;
+
+    public Matriks(int row, int col) {
+        this.row = row;
+        this.col = col;
+        data = new double[row][col];
+    }
+
+    public Matriks(double[][] data) {
+        this.row = data.length;
+        this.col = data[0].length;
+        this.data = data;
+    }
+
+    // Mengembalikan jumlah baris matriks
+    public int getRow() {
+        return row;
+    }
+
+    // Mengembalikan jumlah kolom matriks
+    public int getCol() {
+        return col;
+    }
+
+    // Mengembalikan array dari baris ke-r matriks
+    public double[] getRowArray(int r) {
+        double[] rowData = new double[col];
+        for (int j = 0; j < col; j++) {
+            rowData[j] = data[r][j];
+        }
+        return rowData;
+    }
+
+    // Mengembalikan array dari kolom ke-c matriks
+    public double[] getColArray(int c) {
+        double[] colData = new double[row];
+        for (int i = 0; i < row; i++) {
+            colData[i] = data[i][c];
+        }
+        return colData;
+    }
+
+    // Mengembalikan array dari elemen diagonal matriks
+    public double[] getDiagonal() {
+        int n = Math.min(row, col);
+        double[] diagData = new double[n];
+        for (int i = 0; i < n; i++) {
+            diagData[i] = data[i][i];
+        }
+        return diagData;
+    }
+
+    // Mencetak matriks
+    public void printMatriks() {
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                System.out.print(String.format("%.3f ", data[i][j]));
+            }
+            System.out.println();
+        }
+    }
+
+    // Menukar dua baris matriks
+    public void swapRows(int r1, int r2) {
+        double[] temp = data[r1];
+        data[r1] = data[r2];
+        data[r2] = temp;
+    }
+
+    // Mengalikan baris ke-r dengan skalar
+    public void multiplyRow(int r, double scalar) {
+        for (int j = 0; j < col; j++) {
+            data[r][j] *= scalar;
+        }
+    }
+
+    // Membagi baris ke-r dengan skalar
+    public void divideRow(int r, double scalar) {
+        if (scalar != 0) {
+            multiplyRow(r, 1.0/scalar);
+        }
+    }
+
+    // Menambahkan array ke baris ke-r matriks
+    public void addRow(int r, double[] arr) {
+        for (int j = 0; j < col && j < arr.length; j++) {
+            data[r][j] += arr[j];
+        }
+    }
+
+    // Mengurangkan array dari baris ke-r matriks
+    public void substractRow(int r, double[] arr) {
+        for (int j = 0; j < col && j < arr.length; j++) {
+            data[r][j] -= arr[j];
+        }
+    }
+
+    // Menambahkan array yang dikalikan dengan skalar ke baris ke-r matriks
+    public void addRowMultiple(int r, double[] arr, double scalar) {
+        for (int j = 0; j < col && j < arr.length; j++) {
+            data[r][j] += arr[j] * scalar;
+        }
+    }
+
+    // Mengurangkan array yang dikalikan dengan skalar dari baris ke-r matriks
+    public void substractRowMultiple(int r, double[] arr, double scalar) {
+        for (int j = 0; j < col && j < arr.length; j++) {
+            data[r][j] -= arr[j] * scalar;
+        }
+    }
+
+    // Mengalikan seluruh elemen matriks dengan skalar
+    public void multiplyMatriksByScalar(double scalar) {
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                data[i][j] *= scalar;
+            }
+        }
+    }
+
+    // Membuat matriks identitas berukuran n x n
+    public static Matriks identity(int n) {
+        Matriks I = new Matriks(n, n);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i == j) {
+                    I.data[i][j] = 1.0;
+                } else {
+                    I.data[i][j] = 0.0;
+                }
+            }
+        }
+        return I;
+    }
+
+    // Membuat salinan dari matriks M
+    public static Matriks copy(Matriks M) {
+        Matriks C = new Matriks(M.row, M.col);
+        for (int i = 0; i < M.row; i++) {
+            for (int j = 0; j < M.col; j++) {
+                C.data[i][j] = M.data[i][j];
+            }
+        }
+        return C;
+    }
+
+    // Membuat transpos dari matriks M
+    public static Matriks transpose(Matriks M) {
+        Matriks T = new Matriks(M.col, M.row);
+        for (int i = 0; i < M.row; i++) {
+            for (int j = 0; j < M.col; j++) {
+                T.data[j][i] = M.data[i][j];
+            }
+        }
+        return T;
+    }
+
+    // Menambahkan dua matriks A dan B
+    public static Matriks add(Matriks A, Matriks B) {
+        if (A.row != B.row || A.col != B.col) {
+            throw new IllegalArgumentException("Dimensi matriks tidak sesuai untuk penjumlahan.");
+        }
+        Matriks C = new Matriks(A.row, A.col);
+        for (int i = 0; i < A.row; i++) {
+            for (int j = 0; j < A.col; j++) {
+                C.data[i][j] = A.data[i][j] + B.data[i][j];
+            }
+        }
+        return C;
+    }
+
+    // Mengurangkan matriks B dari matriks A
+    public static Matriks subtract(Matriks A, Matriks B) {
+        if (A.row != B.row || A.col != B.col) {
+            throw new IllegalArgumentException("Dimensi matriks tidak sesuai untuk pengurangan.");
+        }
+        Matriks C = new Matriks(A.row, A.col);
+        for (int i = 0; i < A.row; i++) {
+            for (int j = 0; j < A.col; j++) {
+                C.data[i][j] = A.data[i][j] - B.data[i][j];
+            }
+        }
+        return C;
+    }
+
+    // Mengalikan matriks A dengan matriks B
+    public static Matriks multiply(Matriks A, Matriks B) {
+        if (A.col != B.row) {
+            throw new IllegalArgumentException("Dimensi matriks tidak sesuai untuk perkalian.");
+        }
+        Matriks C = new Matriks(A.row, B.col);
+        for (int i = 0; i < A.row; i++) {
+            for (int j = 0; j < B.col; j++) {
+                C.data[i][j] = 0.0;
+                for (int k = 0; k < A.col; k++) {
+                    C.data[i][j] += A.data[i][k] * B.data[k][j];
+                }
+            }
+        }
+        return C;
+    }
+
+    // Menggabungkan matriks A dan B secara horizontal (augmentasi)
+    public static Matriks augmented(Matriks A, Matriks B) {
+        if (A.row != B.row) {
+            throw new IllegalArgumentException("Dimensi matriks tidak sesuai untuk augmentasi.");
+        }
+        Matriks C = new Matriks(A.row, A.col + B.col);
+        for (int i = 0; i < A.row; i++) {
+            for (int j = 0; j < A.col; j++) {
+                C.data[i][j] = A.data[i][j];
+            }
+            for (int j = 0; j < B.col; j++) {
+                C.data[i][A.col + j] = B.data[i][j];
+            }
+        }
+        return C;
+    }
 }
