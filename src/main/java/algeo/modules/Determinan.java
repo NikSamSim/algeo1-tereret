@@ -2,7 +2,6 @@ package algeo.modules;
 
 import algeo.modules.Matriks;
 
-
 public class Determinan {
     // Memastikan apakah matriks mseluruh elemennya bernilai nol kecuali elemen diagonal
     private static boolean isDiagonalMatrix(Matriks matriks) {
@@ -128,7 +127,7 @@ public class Determinan {
                     return 0.0;
                 }
                 
-                // Swap rows jika perlu
+                // Swap rows jika pivot tidak berada pada kolom seharusnya
                 if (pivot_row != i) {
                     temp.swapRows(i, pivot_row);
                     swap_count++;
@@ -137,11 +136,14 @@ public class Determinan {
                 // Memperbarui determinan dengan pivot
                 det *= temp.data[i][i];
                 
-                // Eliminasi
+                // Eliminasi sehingga baris di bawha diagonal utama menjadi nol
                 for (int k = i + 1; k < n; k++) {
                     if (!Matriks.isZero(temp.data[k][i])) {
+                        // Hitung faktor
                         double factor = temp.data[k][i] / temp.data[i][i];
+                        // Mengambil baris pivot
                         double[] pivot_row_array = temp.getRowArray(i);
+                        // Meurangi: baris[k] = baris[k] - factor × baris_pivot
                         temp.subtractRowMultiple(k, pivot_row_array, factor);
                     }
                 }
