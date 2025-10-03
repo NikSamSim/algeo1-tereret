@@ -2,30 +2,47 @@ package algeo;
 
 import algeo.modules.Interpolasi;
 import algeo.modules.Matriks;
-
+import algeo.modules.Interpolasi;
+import algeo.modules.Matriks;
+import algeo.modules.Regresi_Polinomial_Berganda;
+import algeo.modules.Regresi_Polinomial_Helper;
+import algeo.modules.PolynomialFeatures;
 public class App {
     public static void main(String[] args) {
-        // Contoh titik (x, y) untuk spline Bézier
-        double[][] data = {
-                { 0, 0 },
-                { 1, 2 },
-                { 3, 3 },
-                { 4, 0 }
+        // Contoh data: 6 titik
+        double[][] dataXArr = {
+            {1, 2},
+            {2, 1},
+            {3, 4},
+            {4, 2},
+            {5, 3},
+            {6, 5}
         };
 
-        Matriks titik2 = new Matriks(data);
+        double[][] yArr = {
+            {5},
+            {6},
+            {10},
+            {8},
+            {12},
+            {15}
+        };
 
-        // Hitung titik kontrol internal spline Bézier
-        Matriks B = Interpolasi.Interpolasi_Spline_Bezier(titik2);
+        Matriks dataX = new Matriks(dataXArr);
+        Matriks y = new Matriks(yArr);
 
-        // Print titik kontrol internal
-        System.out.println("=== Titik kontrol internal spline Bézier ===");
-        for (int i = 0; i < B.getRow(); i++) {
-            System.out.println("C" + (i + 1) + " = (" + B.data[i][0] + ", " + B.data[i][1] + ")");
-        }
+        // Regresi polinomial berganda derajat 2
+        Matriks beta = Regresi_Polinomial_Berganda.regresiPolinomial(dataX, y, 2);
+
+        // Prediksi contoh titik baru
+        double[] xt = {2.5, 3.0};
+        PolynomialFeatures pf = Regresi_Polinomial_Helper.buatMatriksX(dataX, 2);
+        double pred = Regresi_Polinomial_Berganda.prediksi(beta, pf.monomials, xt);
+
+        System.out.println("Prediksi untuk x1=2.5, x2=3.0: y ≈ " + String.format("%.4f", pred));
     }
 }
-// ====== MAIN GUI EXAMPLE ======
+
 // Be sure to uncoment the section below and follow the steps written in README
 
 // import javafx.application.Application;

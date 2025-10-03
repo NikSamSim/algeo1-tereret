@@ -47,7 +47,7 @@ public class Regresi_Polinomial_Helper {
             return;
         }
 
-        for (int i = 0; i <= derajat - total; i++) {
+        for (int i = derajat - total; i >= 0; i--) {
             eksponen[index] = i;
             generateMonomialsRec(eksponen, index + 1, total + i, derajat, hasil);
         }
