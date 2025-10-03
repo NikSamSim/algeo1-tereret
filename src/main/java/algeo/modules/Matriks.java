@@ -61,7 +61,7 @@ public class Matriks {
 
     // Mengecek matriks persegi
     public static boolean isSquareMatrix(Matriks matriks) {
-        return matriks.getRow() == matriks.getCol(); 
+        return matriks.getRow() == matriks.getCol();
     }
 
     // Memvalidasi matriks persegi
@@ -79,7 +79,6 @@ public class Matriks {
             }
             System.out.println();
         }
-        System.out.println("======================");
     }
 
     public void setRow(int r, double[] arr) {
@@ -96,7 +95,8 @@ public class Matriks {
             StringBuilder sb = new StringBuilder();
             for (int j = 0; j < col; j++) {
                 sb.append(String.format("%.3f*x^%d", data[i][j], col - j - 1));
-                if (j < col - 1) sb.append(" + ");
+                if (j < col - 1)
+                    sb.append(" + ");
             }
             sb.append(String.format(" = %.3f", y[i]));
             System.out.println(sb.toString());
@@ -109,18 +109,19 @@ public class Matriks {
         int n = coefficients.length;
         for (int i = 0; i < n; i++) {
             sb.append(String.format("%.3f*x^%d", coefficients[i], n - i - 1));
-            if (i < n - 1) sb.append(" + ");
+            if (i < n - 1)
+                sb.append(" + ");
         }
         System.out.println(sb.toString());
     }
-
 
     public static void printSubstitute(double[] coefficients, double x) {
         System.out.println("=== SUBSTITUSIKAN X ===");
         System.out.print("Substitusi x = " + x + " ke polinomial: ");
         for (int i = 0; i < coefficients.length; i++) {
             System.out.print(String.format("%.3f*(%.3f)^%d", coefficients[i], x, coefficients.length - i - 1));
-            if (i < coefficients.length - 1) System.out.print(" + ");
+            if (i < coefficients.length - 1)
+                System.out.print(" + ");
         }
         System.out.println();
     }
@@ -130,7 +131,8 @@ public class Matriks {
         double[] temp = new double[coefficients.length];
         for (int i = 0; i < coefficients.length; i++) {
             temp[i] = coefficients[i] * Math.pow(x, coefficients.length - i - 1);
-            System.out.println(String.format("%.3f * %.3f^(%d) = %.3f", coefficients[i], x, coefficients.length - i - 1, temp[i]));
+            System.out.println(
+                    String.format("%.3f * %.3f^(%d) = %.3f", coefficients[i], x, coefficients.length - i - 1, temp[i]));
         }
     }
 
@@ -142,11 +144,6 @@ public class Matriks {
         }
         System.out.println("f(" + x + ") = " + result);
     }
-
-
-
-
-
 
     // Menukar dua baris matriks
     public void swapRows(int r1, int r2) {
@@ -165,7 +162,7 @@ public class Matriks {
     // Membagi baris ke-r dengan skalar
     public void divideRow(int r, double scalar) {
         if (scalar != 0) {
-            multiplyRow(r, 1.0/scalar);
+            multiplyRow(r, 1.0 / scalar);
         }
     }
 

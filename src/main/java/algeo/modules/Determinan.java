@@ -102,55 +102,56 @@ public class Determinan {
             return 0;
         }
 
-        if (n == 1) {
-            return matriks.data[0][0];
-        } else if (n == 2) {
-            return matriks.data[0][0] * matriks.data[1][1] - matriks.data[0][1] * matriks.data[1][0];
-        } else {
-            Matriks temp = Matriks.copy(matriks);
-            int swap_count = 0;
+        Matriks temp = Matriks.copy(matriks);
+        int swap_count = 0;
 
-            for (int i = 0; i < n; i++) {
-                int pivot_row = i;
-                // Cari baris dengan elemen terbesar di kolom i
-                for (int k = i + 1; k < n; k++) {
-                    if (Math.abs(temp.data[k][i]) > Math.abs(temp.data[pivot_row][i])) {
-                        pivot_row = k;
-                    }
-                }
+        System.out.println("\nMatriks Awal:");
+        temp.printMatriks();
 
-                // Jika pivot adalah nol, matrix singular
-                if (Matriks.isZero(temp.data[pivot_row][i])) {
-                    return 0.0;
-                }
-
-                // Swap rows jika pivot tidak berada pada kolom seharusnya
-                if (pivot_row != i) {
-                    temp.swapRows(i, pivot_row);
-                    swap_count++;
-                }
-
-                // Memperbarui determinan dengan pivot
-                det *= temp.data[i][i];
-
-                // Eliminasi sehingga baris di bawha diagonal utama menjadi nol
-                for (int k = i + 1; k < n; k++) {
-                    if (!Matriks.isZero(temp.data[k][i])) {
-                        // Hitung faktor
-                        double factor = temp.data[k][i] / temp.data[i][i];
-                        // Mengambil baris pivot
-                        double[] pivot_row_array = temp.getRowArray(i);
-                        // Meurangi: baris[k] = baris[k] - factor × baris_pivot
-                        temp.subtractRowMultiple(k, pivot_row_array, factor);
-                    }
+        for (int i = 0; i < n; i++) {
+            int pivot_row = i;
+            // Cari baris dengan elemen terbesar di kolom i
+            for (int k = i + 1; k < n; k++) {
+                if (Math.abs(temp.data[k][i]) > Math.abs(temp.data[pivot_row][i])) {
+                    pivot_row = k;
                 }
             }
 
-            if (swap_count % 2 == 1) {
-                det = -det;
+            // Jika pivot adalah nol, matrix singular
+            if (Matriks.isZero(temp.data[pivot_row][i])) {
+                return 0.0;
             }
 
-            return det;
+            // Swap rows jika pivot tidak berada pada kolom seharusnya
+            if (pivot_row != i) {
+                temp.swapRows(i, pivot_row);
+                swap_count++;
+                System.out.println("\nTukar R" + (i + 1) + " dengan R" + (pivot_row + 1) + ":");
+                temp.printMatriks();
+            }
+
+            // Memperbarui determinan dengan pivot
+            det *= temp.data[i][i];
+
+            // Eliminasi sehingga baris di bawah diagonal utama menjadi nol
+            for (int k = i + 1; k < n; k++) {
+                if (!Matriks.isZero(temp.data[k][i])) {
+                    // Hitung faktor
+                    double factor = temp.data[k][i] / temp.data[i][i];
+                    // Mengambil baris pivot
+                    double[] pivot_row_array = temp.getRowArray(i);
+                    // Meurangi: baris[k] = baris[k] - factor × baris_pivot
+                    System.out.println("\nKurangi R" + k + " dengan " + factor + "*R" + i);
+                    temp.subtractRowMultiple(k, pivot_row_array, factor);
+                    temp.printMatriks();
+                }
+            }
         }
+
+        if (swap_count % 2 == 1) {
+            det = -det;
+        }
+
+        return det;
     }
 }

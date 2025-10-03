@@ -19,6 +19,29 @@ public class Matriks_Balikan {
         return true;
     }
 
+    public static void printTwoMatrix(Matriks matriksKiri, Matriks matriksKanan) {
+        if (matriksKiri.getRow() != matriksKanan.getRow()) {
+            System.out.println("Kedua matriks harus memiliki jumlah baris yang sama untuk dicetak berdampingan.");
+            return;
+        }
+
+        int baris = matriksKiri.getRow();
+
+        for (int i = 0; i < baris; i++) {
+            for (int j = 0; j < matriksKiri.getCol(); j++) {
+                System.out.print(String.format("%-8.3f", matriksKiri.data[i][j]));
+            }
+
+            System.out.print(" | ");
+
+            for (int j = 0; j < matriksKanan.getCol(); j++) {
+                System.out.print(String.format("%-8.3f", matriksKanan.data[i][j]));
+            }
+
+            System.out.println();
+        }
+    }
+
     public static Matriks hitungBalikan(Matriks matriks) {
         if (!Matriks.isSquareMatrix(matriks)) {
             System.out.println("Matrix harus persegi untuk memiliki inverse");
@@ -32,7 +55,7 @@ public class Matriks_Balikan {
         }
 
         int n = matriks.getCol();
-        Matriks result = Matriks.identity(n); // Matriks yang akan menjadi hasil awalnya dair matriks identitas
+        Matriks result = Matriks.identity(n); // Matriks yang akan menjadi hasil awalnya dari matriks identitas
         Matriks temp = Matriks.copy(matriks);
 
         // ===== GAUSS-JORDAN ELIMINATION =====
@@ -48,7 +71,8 @@ public class Matriks_Balikan {
 
             // ===== SINGULAR CHECK =====
             if (Matriks.isZero(temp.data[pivot_row][i])) {
-                System.out.println("Error: Matrix menjadi singular saat proses eliminasi");
+                temp.printMatriks();
+                System.out.println("Matrix menjadi singular saat proses eliminasi");
                 return null;
             }
 
@@ -56,6 +80,8 @@ public class Matriks_Balikan {
             if (pivot_row != i) {
                 temp.swapRows(i, pivot_row);
                 result.swapRows(i, pivot_row);
+                System.out.println("\nTukar R" + (i + 1) + " dengan R" + (pivot_row + 1) + ":");
+                printTwoMatrix(temp, result);
             }
 
             // ===== DIAGONAL NORMALIZATION =====
@@ -63,6 +89,8 @@ public class Matriks_Balikan {
             if (!Matriks.isZero(scalar - 1.0)) {
                 temp.divideRow(i, scalar);
                 result.divideRow(i, scalar);
+                System.out.println("\nKalikan R" + (i + 1) + " dengan " + scalar);
+                printTwoMatrix(temp, result);
             }
 
             // ===== FORWARD ELIMINATION (Baris di BAWAH) =====
@@ -75,6 +103,8 @@ public class Matriks_Balikan {
 
                     temp.subtractRowMultiple(k, pivot_row_array_temp, factor);
                     result.subtractRowMultiple(k, pivot_row_array_result, factor);
+                    System.out.println("\nKurangi R" + (k + 1) + " dengan " + factor + "*R" + (i + 1) + ":");
+                    printTwoMatrix(temp, result);
                 }
             }
 
@@ -88,6 +118,8 @@ public class Matriks_Balikan {
 
                     temp.subtractRowMultiple(k, pivot_row_temp, factor);
                     result.subtractRowMultiple(k, pivot_row_result, factor);
+                    System.out.println("\nKurangi R" + (k + 1) + " dengan " + factor + "*R" + (i + 1) + ":");
+                    printTwoMatrix(temp, result);
                 }
             }
         }
