@@ -1,6 +1,5 @@
 package algeo;
 
-import algeo.modules.ModuleContoh;
 import algeo.modules.Interpolasi;
 import algeo.modules.Matriks;
 
@@ -8,10 +7,10 @@ public class App {
     public static void main(String[] args) {
         // Contoh titik (x, y) untuk spline Bézier
         double[][] data = {
-            {0, 0},
-            {1, 2},
-            {3, 3},
-            {4, 0}
+                { 0, 0 },
+                { 1, 2 },
+                { 3, 3 },
+                { 4, 0 }
         };
 
         Matriks titik2 = new Matriks(data);
@@ -35,19 +34,19 @@ public class App {
 // import javafx.stage.Stage;
 // public class App extends Application {
 
-//     @Override
-//     public void start(Stage stage) {
-//         ModuleContoh m = new ModuleContoh();
+// @Override
+// public void start(Stage stage) {
+// ModuleContoh m = new ModuleContoh();
 
-//         Label label = new Label("Hello JavaFX from Algeo 1!");
-//         Scene scene = new Scene(label, 300, 200);
+// Label label = new Label("Hello JavaFX from Algeo 1!");
+// Scene scene = new Scene(label, 300, 200);
 
-//         stage.setTitle("Matrix Calculator");
-//         stage.setScene(scene);
-//         stage.show();
-//     }
+// stage.setTitle("Matrix Calculator");
+// stage.setScene(scene);
+// stage.show();
+// }
 
-//     public static void main(String[] args) {
-//         launch(args);
-//     }
+// public static void main(String[] args) {
+// launch(args);
+// }
 // }

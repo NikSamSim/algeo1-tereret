@@ -22,7 +22,7 @@ public class Regresi_Polinomial_Berganda {
         XTX.printMatriks();
 
         // Invers dari X^T * X
-        Matriks XTXInv = Matriks.balikanMatriks(XTX);
+        Matriks XTXInv = Matriks_Balikan.hitungBalikan(XTX);
         System.out.println("Invers (X^T * X)^-1:");
         XTXInv.printMatriks();
 
@@ -36,7 +36,7 @@ public class Regresi_Polinomial_Berganda {
         System.out.println("Koefisien beta:");
         beta.printMatriks();
 
-        // Print Persamaan 
+        // Print Persamaan
         String persamaan = buildPersamaan(beta, monomials);
         System.out.println("Persamaan regresi: " + persamaan);
         System.out.println("======================");
@@ -44,13 +44,12 @@ public class Regresi_Polinomial_Berganda {
         return beta;
     }
 
-        public static Matriks regresiPolinomial(Matriks dataX, Matriks y, int derajat) {
+    public static Matriks regresiPolinomial(Matriks dataX, Matriks y, int derajat) {
         // bikin pf langsung dari helper
         PolynomialFeatures pf = Regresi_Polinomial_Helper.buatMatriksX(dataX, derajat);
         // panggil fungsi utama biar ga duplikasi kode
         return regresiPolinomial(pf, y);
     }
-
 
     // Kembaliin fungsi dalam bentuk string, untuk output.
     public static String buildPersamaan(Matriks beta, List<int[]> monomials) {
@@ -60,7 +59,8 @@ public class Regresi_Polinomial_Berganda {
             double coef = beta.data[i][0];
             int[] eksponen = monomials.get(i);
 
-            if (coef == 0) continue; // lewati kalau koef nol
+            if (coef == 0)
+                continue; // lewati kalau koef nol
 
             // Tambahin tanda plus/minus
             if (sb.length() > 6 && coef > 0) {
@@ -87,7 +87,8 @@ public class Regresi_Polinomial_Berganda {
         return sb.toString();
     }
 
-    // Fungsi untuk prediksi nilai y dengan input xt (array nilai variabel independen)
+    // Fungsi untuk prediksi nilai y dengan input xt (array nilai variabel
+    // independen)
     public static double prediksi(Matriks beta, List<int[]> monomials, double[] xt) {
         double yt = 0.0;
 

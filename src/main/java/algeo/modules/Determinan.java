@@ -1,9 +1,8 @@
 package algeo.modules;
 
-import algeo.modules.Matriks;
-
 public class Determinan {
-    // Memastikan apakah matriks mseluruh elemennya bernilai nol kecuali elemen diagonal
+    // Memastikan apakah matriks mseluruh elemennya bernilai nol kecuali elemen
+    // diagonal
     private static boolean isDiagonalMatrix(Matriks matriks) {
         int n = matriks.getCol();
         for (int i = 0; i < n; i++) {
@@ -73,7 +72,7 @@ public class Determinan {
         int n = matriks.getCol();
         // Cek semua elemen di atas diagonal
         for (int i = 0; i < n - 1; i++) {
-            for (int j = i+ 1; j < n; j++) { 
+            for (int j = i + 1; j < n; j++) {
                 if (!Matriks.isZero(matriks.data[i][j])) {
                     return false;
                 }
@@ -96,14 +95,12 @@ public class Determinan {
         // EDGE CASES
         if (isDiagonalMatrix(matriks) || isUpperTriangular(matriks) || isLowerTriangular(matriks)) {
             for (int i = 0; i < n; i++) {
-                det*=matriks.data[i][i];
+                det *= matriks.data[i][i];
             }
             return det;
-        }
-        else if (hasZeroRow(matriks) || hasZeroColumn(matriks)) {
+        } else if (hasZeroRow(matriks) || hasZeroColumn(matriks)) {
             return 0;
         }
-
 
         if (n == 1) {
             return matriks.data[0][0];
@@ -121,21 +118,21 @@ public class Determinan {
                         pivot_row = k;
                     }
                 }
-                
+
                 // Jika pivot adalah nol, matrix singular
                 if (Matriks.isZero(temp.data[pivot_row][i])) {
                     return 0.0;
                 }
-                
+
                 // Swap rows jika pivot tidak berada pada kolom seharusnya
                 if (pivot_row != i) {
                     temp.swapRows(i, pivot_row);
                     swap_count++;
                 }
-                
+
                 // Memperbarui determinan dengan pivot
                 det *= temp.data[i][i];
-                
+
                 // Eliminasi sehingga baris di bawha diagonal utama menjadi nol
                 for (int k = i + 1; k < n; k++) {
                     if (!Matriks.isZero(temp.data[k][i])) {
@@ -148,7 +145,7 @@ public class Determinan {
                     }
                 }
             }
-            
+
             if (swap_count % 2 == 1) {
                 det = -det;
             }
