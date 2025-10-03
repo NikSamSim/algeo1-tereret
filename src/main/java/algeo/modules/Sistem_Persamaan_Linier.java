@@ -172,6 +172,64 @@ public class Sistem_Persamaan_Linier {
         return sb.toString();
     }
 
+    // ======== 4. Invers Matriks ========
+    public static String solveInverse(Matriks A, double[] b) {
+        int n = A.getRow();
+        if (n != A.getCol()) {
+            return "Metode Invers hanya berlaku untuk matriks persegi.";
+        }
+        if (b.length != n) {
+            return "Ukuran vektor konstanta tidak sesuai.";
+        }
+
+        // Hitung determinan
+        double detA = Determinan.hitungDeterminan(A);
+        if (Math.abs(detA) < 1e-9) {
+            return "Determinan nol, SPL tidak memiliki solusi unik (matriks singular).";
+        }
+
+        // Hitung invers menggunakan Gauss-Jordan
+        Matriks Ainv = Matriks_Balikan.hitungBalikan(A);
+        if (Ainv == null) {
+            return "Gagal menghitung invers matriks. SPL tidak dapat diselesaikan dengan metode ini.";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== Metode Invers ===\n");
+        sb.append("det(A) = ").append(String.format("%.3f", detA)).append("\n\n");
+
+        sb.append("Matriks A⁻¹:\n");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                sb.append(String.format("%.3f", Ainv.data[i][j])).append("\t");
+            }
+            sb.append("\n");
+        }
+
+        // Hitung solusi x = A⁻¹ * b
+        double[] solusi = new double[n];
+        for (int i = 0; i < n; i++) {
+            double sum = 0;
+            for (int j = 0; j < n; j++) {
+                sum += Ainv.data[i][j] * b[j];
+            }
+            solusi[i] = sum;
+        }
+
+        sb.append("\nSPL (Invers) memiliki solusi unik:\n");
+        for (int i = 0; i < n; i++) {
+            sb.append("x").append(i+1).append(" = ");
+            for (int j = 0; j < n; j++) {
+                sb.append(String.format("%.3f", Ainv.data[i][j]))
+                .append("*(").append(String.format("%.3f", b[j])).append(")");
+                if (j < n-1) sb.append(" + ");
+            }
+            sb.append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
+        }
+
+        return sb.toString();
+    }
+
     // ======== Solusi Parametrik (banyak solusi) ========
     private static String solusiParametrik(Matriks A) {
         int row = A.getRow();
