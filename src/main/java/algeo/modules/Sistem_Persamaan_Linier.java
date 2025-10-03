@@ -142,7 +142,7 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung determinan utama
-        double detA = Determinan.kofaktor(A);
+        double detA = Determinan.hitungDeterminan(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik.";
         }
@@ -159,7 +159,7 @@ public class Sistem_Persamaan_Linier {
             for (int j = 0; j < n; j++) {
                 Ai.data[j][i] = b[j];
             }
-            detAi[i] = Determinan.kofaktor(Ai);
+            detAi[i] = Determinan.hitungDeterminan(Ai);
             sb.append("det(A[").append(i+1).append("]) = ").append(String.format("%.3f", detAi[i])).append("\n");
         }
 
