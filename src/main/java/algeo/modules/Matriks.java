@@ -54,6 +54,23 @@ public class Matriks {
         return diagData;
     }
 
+    // Memastikan nilai nol
+    public static boolean isZero(double value) {
+        return Math.abs(value) == 0;
+    }
+
+    // Mengecek matriks persegi
+    public static boolean isSquareMatrix(Matriks matriks) {
+        return matriks.getRow() == matriks.getCol(); 
+    }
+
+    // Memvalidasi matriks persegi
+    public static void validateSquareMatrix(Matriks matriks) {
+        if (!isSquareMatrix(matriks)) {
+            throw new IllegalArgumentException("Matriks harus persegi!");
+        }
+    }
+
     // Mencetak matriks
     public void printMatriks() {
         for (int i = 0; i < row; i++) {
