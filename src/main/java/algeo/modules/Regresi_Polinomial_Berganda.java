@@ -22,7 +22,7 @@ public class Regresi_Polinomial_Berganda {
         XTX.printMatriks();
 
         // Invers dari X^T * X
-        Matriks XTXInv = Matriks.invers(XTX);
+        Matriks XTXInv = Matriks.balikanMatriks(XTX);
         System.out.println("Invers (X^T * X)^-1:");
         XTXInv.printMatriks();
 
@@ -42,6 +42,13 @@ public class Regresi_Polinomial_Berganda {
         System.out.println("======================");
 
         return beta;
+    }
+
+        public static Matriks regresiPolinomial(Matriks dataX, Matriks y, int derajat) {
+        // bikin pf langsung dari helper
+        PolynomialFeatures pf = Regresi_Polinomial_Helper.buatMatriksX(dataX, derajat);
+        // panggil fungsi utama biar ga duplikasi kode
+        return regresiPolinomial(pf, y);
     }
 
 

@@ -5,7 +5,7 @@ import java.util.List;
 public class Regresi_Polinomial_Helper {
 
     // Membuat matriks X polinomial sampai derajat 'derajat'
-    public static Matriks buatMatriksX(Matriks data, int derajat) {
+    public static PolynomialFeatures buatMatriksX(Matriks data, int derajat) {
         int row = data.getRow();
         int var = data.getCol();
 
@@ -13,9 +13,9 @@ public class Regresi_Polinomial_Helper {
         List<int[]> monomialEksponen = generateMonomials(var, derajat);
 
         int p = monomialEksponen.size(); // jumlah kolom fitur
-        Matriks X = new Matriks(row, p);
+        Matriks X = new Matriks(row, p); // row = jumlah persamaan dari data, p = jumlah kombinasi monomial
 
-        // Isi matriks X
+        // Isi matriks X (kali dengan pangkatnya)
         for (int i = 0; i < row; i++) {
             for (int col = 0; col < p; col++) {
                 int[] eksponen = monomialEksponen.get(col);
@@ -27,11 +27,11 @@ public class Regresi_Polinomial_Helper {
             }
         }
 
-        return X;
+        return new PolynomialFeatures(X, monomialEksponen);
     }
 
     // Fungsi untuk generate semua kombinasi eksponen dengan total ≤ derajat
-    private static List<int[]> generateMonomials(int varCount, int derajat) {
+    public static List<int[]> generateMonomials(int varCount, int derajat) {
         List<int[]> hasil = new ArrayList<>();
         generateMonomialsRec(new int[varCount], 0, 0, derajat, hasil);
         return hasil;
