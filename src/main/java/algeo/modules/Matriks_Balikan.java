@@ -89,7 +89,7 @@ public class Matriks_Balikan {
             if (!Matriks.isZero(scalar - 1.0)) {
                 temp.divideRow(i, scalar);
                 result.divideRow(i, scalar);
-                System.out.println("\nKalikan R" + (i + 1) + " dengan " + scalar);
+                System.out.printf("\nKalikan R%d dengan %.3f\n", (i + 1), scalar);
                 printTwoMatrix(temp, result);
             }
 
@@ -103,7 +103,7 @@ public class Matriks_Balikan {
 
                     temp.subtractRowMultiple(k, pivot_row_array_temp, factor);
                     result.subtractRowMultiple(k, pivot_row_array_result, factor);
-                    System.out.println("\nKurangi R" + (k + 1) + " dengan " + factor + "*R" + (i + 1) + ":");
+                    System.out.printf("\nKurangi R%d dengan %.3f*R%d\n", (k + 1), factor, (i + 1));
                     printTwoMatrix(temp, result);
                 }
             }

@@ -140,7 +140,7 @@ public class App {
                 case 2:
                     result_det = Determinan.hitungDeterminan(matriks);
                     System.out.println("\nHasil Determinan: ");
-                    System.out.println(result_det);
+                    System.out.printf("%.3f\n", result_det);
                     break;
                 case 3:
                     hasil = Matriks_Balikan.hitungBalikan(matriks);
