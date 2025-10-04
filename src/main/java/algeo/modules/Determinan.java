@@ -141,7 +141,7 @@ public class Determinan {
                     // Mengambil baris pivot
                     double[] pivot_row_array = temp.getRowArray(i);
                     // Meurangi: baris[k] = baris[k] - factor × baris_pivot
-                    System.out.println("\nKurangi R" + k + " dengan " + factor + "*R" + i);
+                    System.out.printf("\nKurangi R%d dengan %.3f*R%d\n", (k + 1), factor, (i + 1));
                     temp.subtractRowMultiple(k, pivot_row_array, factor);
                     temp.printMatriks();
                 }

@@ -44,19 +44,16 @@ public class Matriks_Balikan {
 
     public static Matriks hitungBalikan(Matriks matriks) {
         if (!Matriks.isSquareMatrix(matriks)) {
-            System.out.println("Matrix harus persegi untuk memiliki inverse");
-            return null;
-        }
-
-        double det = Determinan.hitungDeterminan(matriks);
-        if (Matriks.isZero(det)) {
-            System.out.println("Matrix singular tidak memiliki inverse");
+            System.out.println("Matriks harus persegi untuk memiliki inverse.");
             return null;
         }
 
         int n = matriks.getCol();
         Matriks result = Matriks.identity(n); // Matriks yang akan menjadi hasil awalnya dari matriks identitas
         Matriks temp = Matriks.copy(matriks);
+
+        System.out.println("\nMatriks awal: ");
+        printTwoMatrix(temp, result);
 
         // ===== GAUSS-JORDAN ELIMINATION =====
         for (int i = 0; i < n; i++) {
@@ -72,7 +69,7 @@ public class Matriks_Balikan {
             // ===== SINGULAR CHECK =====
             if (Matriks.isZero(temp.data[pivot_row][i])) {
                 temp.printMatriks();
-                System.out.println("Matrix menjadi singular saat proses eliminasi");
+                System.out.println("Matriks menjadi singular saat proses eliminasi. Matriks tidak memiliki inverse.");
                 return null;
             }
 
