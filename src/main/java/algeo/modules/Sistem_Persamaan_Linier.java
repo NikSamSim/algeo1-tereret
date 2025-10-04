@@ -32,7 +32,7 @@ public class Sistem_Persamaan_Linier {
                 }
             }
             if (allZero && Math.abs(A.data[i][nVar]) > 1e-9) {
-                result.solusi = "SPL tidak memiliki solusi";
+                result.solusi = "SPL tidak memiliki solusi.";
                 return result;
             }
         }
@@ -69,10 +69,10 @@ public class Sistem_Persamaan_Linier {
             result.langkah.add(step.toString());
         }
 
-        StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:\n");
+        StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:");
         for (int i = 0; i < nVar; i++) {
-            sb.append("x").append(i + 1).append(" = ")
-                    .append(String.format("%.3f", solusi[i])).append("\n");
+            sb.append("\nx").append(i + 1).append(" = ")
+                    .append(String.format("%.3f", solusi[i]));
         }
         result.solusi = sb.toString();
 
@@ -100,7 +100,7 @@ public class Sistem_Persamaan_Linier {
                 }
             }
             if (allZero && Math.abs(A.data[i][nVar]) > 1e-9) {
-                result.solusi = "SPL tidak memiliki solusi";
+                result.solusi = "SPL tidak memiliki solusi.";
                 return result;
             }
         }
@@ -122,10 +122,10 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Solusi unik langsung terbaca dari RREF
-        StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:\n");
+        StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:");
         for (int i = 0; i < nVar; i++) {
-            sb.append("x").append(i + 1).append(" = ")
-                    .append(String.format("%.3f", A.data[i][nVar])).append("\n");
+            sb.append("\nx").append(i + 1).append(" = ")
+                    .append(String.format("%.3f", A.data[i][nVar]));
         }
         result.solusi = sb.toString();
         return result;
@@ -151,8 +151,8 @@ public class Sistem_Persamaan_Linier {
         double[] detAi = new double[n];
 
         StringBuilder sb = new StringBuilder();
-        sb.append("=== Metode Cramer ===\n");
-        sb.append("det(A) = ").append(String.format("%.3f", detA)).append("\n");
+        sb.append("=== Metode Cramer ===");
+        sb.append("\ndet(A) = ").append(String.format("%.3f", detA));
 
         for (int i = 0; i < n; i++) {
             Matriks Ai = Matriks.copy(A);
@@ -160,15 +160,15 @@ public class Sistem_Persamaan_Linier {
                 Ai.data[j][i] = b[j];
             }
             detAi[i] = Determinan.hitungDeterminan(Ai);
-            sb.append("det(A[").append(i + 1).append("]) = ").append(String.format("%.3f", detAi[i])).append("\n");
+            sb.append("\ndet(A[").append(i + 1).append("]) = ").append(String.format("%.3f", detAi[i]));
         }
 
-        sb.append("\nSPL (Cramer) memiliki solusi unik:\n");
+        sb.append("SPL (Cramer) memiliki solusi unik:");
         for (int i = 0; i < n; i++) {
             solusi[i] = detAi[i] / detA;
-            sb.append("x").append(i + 1).append(" = det(A[").append(i + 1).append("]) / det(A) = ")
+            sb.append("\nx").append(i + 1).append(" = det(A[").append(i + 1).append("]) / det(A) = ")
                     .append(String.format("%.3f", detAi[i])).append(" / ").append(String.format("%.3f", detA))
-                    .append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
+                    .append(" = ").append(String.format("%.3f", solusi[i]));
         }
 
         return sb.toString();
@@ -197,15 +197,15 @@ public class Sistem_Persamaan_Linier {
         }
 
         StringBuilder sb = new StringBuilder();
-        sb.append("=== Metode Invers ===\n");
-        sb.append("det(A) = ").append(String.format("%.3f", detA)).append("\n\n");
+        sb.append("=== Metode Invers ===");
+        sb.append("\ndet(A) = ").append(String.format("%.3f", detA)).append("\n");
 
         sb.append("Matriks A⁻¹:\n");
         for (int i = 0; i < n; i++) {
+            sb.append("\n");
             for (int j = 0; j < n; j++) {
                 sb.append(String.format("%.3f", Ainv.data[i][j])).append("\t");
             }
-            sb.append("\n");
         }
 
         // Hitung solusi x = A⁻¹ * b
@@ -218,16 +218,16 @@ public class Sistem_Persamaan_Linier {
             solusi[i] = sum;
         }
 
-        sb.append("\nSPL (Invers) memiliki solusi unik:\n");
+        sb.append("SPL (Invers) memiliki solusi unik:");
         for (int i = 0; i < n; i++) {
-            sb.append("x").append(i + 1).append(" = ");
+            sb.append("\nx").append(i + 1).append(" = ");
             for (int j = 0; j < n; j++) {
                 sb.append(String.format("%.3f", Ainv.data[i][j]))
                         .append("*(").append(String.format("%.3f", b[j])).append(")");
                 if (j < n - 1)
                     sb.append(" + ");
             }
-            sb.append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
+            sb.append(" = ").append(String.format("%.3f", solusi[i]));
         }
 
         return sb.toString();
@@ -293,9 +293,9 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Format hasil
-        StringBuilder result = new StringBuilder("SPL memiliki banyak solusi:\n");
+        StringBuilder result = new StringBuilder("SPL memiliki banyak solusi:");
         for (int j = 0; j < nVar; j++) {
-            result.append("x").append(j + 1).append(" = ").append(expr[j]).append("\n");
+            result.append("\nx").append(j + 1).append(" = ").append(expr[j]);
         }
         result.append("dengan ");
         paramName = 'r';

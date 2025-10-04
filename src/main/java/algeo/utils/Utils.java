@@ -80,7 +80,7 @@ public class Utils {
             }
 
             Path file = output_path.resolve(nama_file);
-            Files.writeString(file, String.format("%.3f", hasil));
+            Files.writeString(file, hasil);
 
             System.out.println("Hasil berhasil disimpan ke: " + file.toString());
         } catch (Exception e) {
@@ -88,36 +88,48 @@ public class Utils {
         }
     }
 
-    public static void writeMatriksToFile(String nama_file, String nama_folder, Matriks matriks) {
-        if (matriks == null) {
-            System.out.println("Matriks null tidak dapat ditulis ke file.");
-            return;
-        }
+    public static void writeMatriksToFile(String nama_file, String nama_folder, int operasi, Matriks matriks) {
         try {
-            StringBuilder hasil_builder = new StringBuilder();
-            for (int i = 0; i < matriks.getRow(); i++) {
-                for (int j = 0; j < matriks.getCol(); j++) {
-                    hasil_builder.append(String.format("%.3f", matriks.data[i][j]));
-                    if (j < matriks.getCol() - 1) {
-                        hasil_builder.append(" ");
-                    }
-                }
-                if (i < matriks.getRow() - 1) {
-                    hasil_builder.append("\n");
-                }
-            }
-            String hasil_final = hasil_builder.toString();
-
-            String project_path = new File("").getAbsolutePath();
-            Path path = Path.of(project_path, nama_folder);
+            String folder_path = new File("").getAbsolutePath();
+            Path path = Path.of(folder_path, nama_folder);
 
             if (!Files.exists(path)) {
                 Files.createDirectories(path);
             }
 
             Path file = path.resolve(nama_file);
-            Files.writeString(file, hasil_final);
+            if (matriks == null) {
+                switch (operasi) {
+                    case 3:
+                        Files.writeString(path, "Matriks tidak memiliki inverse.\n");
+                        break;
+                    case 4:
+                        Files.writeString(path, "Matriks tidak memiliki interpolasi polinomial.\n");
+                        break;
+                    case 5:
+                        Files.writeString(path, "Matriks tidak memiliki interpolasi Spline Bezier.");
+                        break;
+                    default:
+                        Files.writeString(path, "Operasi gagal atau matriks tidak valid.");
+                        break;
+                }
+            } else {
+                StringBuilder hasil_builder = new StringBuilder();
+                for (int i = 0; i < matriks.getRow(); i++) {
+                    for (int j = 0; j < matriks.getCol(); j++) {
+                        hasil_builder.append(String.format("%.3f", matriks.data[i][j]));
+                        if (j < matriks.getCol() - 1) {
+                            hasil_builder.append(" ");
+                        }
+                    }
+                    if (i < matriks.getRow() - 1) {
+                        hasil_builder.append("\n");
+                    }
+                }
+                String hasil_final = hasil_builder.toString();
 
+                Files.writeString(file, hasil_final);
+            }
             System.out.println("Hasil berhasil disimpan ke: " + path.toString());
         } catch (Exception e) {
             System.out.println(e);
