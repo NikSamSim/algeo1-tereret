@@ -115,7 +115,7 @@ public class Matriks_Balikan {
 
                     temp.subtractRowMultiple(k, pivot_row_temp, factor);
                     result.subtractRowMultiple(k, pivot_row_result, factor);
-                    System.out.println("\nKurangi R" + (k + 1) + " dengan " + factor + "*R" + (i + 1) + ":");
+                    System.out.printf("\nKurangi R%d dengan %.3f*R%d\n", (k + 1), factor, (i + 1));
                     printTwoMatrix(temp, result);
                 }
             }
