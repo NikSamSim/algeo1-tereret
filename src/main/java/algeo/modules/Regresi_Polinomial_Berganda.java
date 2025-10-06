@@ -1,57 +1,63 @@
 package algeo.modules;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Regresi_Polinomial_Berganda {
 
+    public static List<String> steps = new ArrayList<>();
+
     public static Matriks regresiPolinomial(PolynomialFeatures pf, Matriks y) {
+        steps.clear(); // reset steps setiap kali dipanggil
+
         Matriks X = pf.X;
         List<int[]> monomials = pf.monomials;
 
-        System.out.println("Matriks X:");
-        X.printMatriks();
+        steps.add("Matriks X:");
+        steps.add(X.toString());
 
         // X^T
         Matriks XT = Matriks.transpose(X);
-        System.out.println("Matriks X^T:");
-        XT.printMatriks();
+        steps.add("Matriks X^T:");
+        steps.add(XT.toString());
 
         // X^T * X
         Matriks XTX = Matriks.multiply(XT, X);
-        System.out.println("Matriks X^T * X:");
-        XTX.printMatriks();
+        steps.add("Matriks X^T * X:");
+        steps.add(XTX.toString());
 
         // Invers dari X^T * X
         Matriks XTXInv = Matriks_Balikan.hitungBalikan(XTX);
-        System.out.println("Invers (X^T * X)^-1:");
-        XTXInv.printMatriks();
+        if (XTXInv == null) {
+            steps.add("Invers (X^T * X)^-1: Tidak bisa dihitung (matriks singular)");
+            return null;
+        }
+        steps.add("Invers (X^T * X)^-1:");
+        steps.add(XTXInv.toString());
 
         // X^T * y
         Matriks XTy = Matriks.multiply(XT, y);
-        System.out.println("Matriks X^T * y:");
-        XTy.printMatriks();
+        steps.add("Matriks X^T * y:");
+        steps.add(XTy.toString());
 
         // beta = (X^T X)^(-1) * X^T * y
         Matriks beta = Matriks.multiply(XTXInv, XTy);
-        System.out.println("Koefisien beta:");
-        beta.printMatriks();
+        steps.add("Koefisien beta:");
+        steps.add(beta.toString());
 
         // Print Persamaan
         String persamaan = buildPersamaan(beta, monomials);
-        System.out.println("Persamaan regresi: " + persamaan);
-        System.out.println("======================");
+        steps.add("Persamaan regresi: " + persamaan);
+        steps.add("======================");
 
         return beta;
     }
 
     public static Matriks regresiPolinomial(Matriks dataX, Matriks y, int derajat) {
-        // bikin pf langsung dari helper
         PolynomialFeatures pf = Regresi_Polinomial_Helper.buatMatriksX(dataX, derajat);
-        // panggil fungsi utama biar ga duplikasi kode
         return regresiPolinomial(pf, y);
     }
 
-    // Kembaliin fungsi dalam bentuk string, untuk output.
     public static String buildPersamaan(Matriks beta, List<int[]> monomials) {
         StringBuilder sb = new StringBuilder("y(x) = ");
 
@@ -59,20 +65,16 @@ public class Regresi_Polinomial_Berganda {
             double coef = beta.data[i][0];
             int[] eksponen = monomials.get(i);
 
-            if (coef == 0)
-                continue; // lewati kalau koef nol
+            if (coef == 0) continue;
 
-            // Tambahin tanda plus/minus
             if (sb.length() > 6 && coef > 0) {
                 sb.append(" + ");
             } else if (coef < 0) {
                 sb.append(" - ");
             }
 
-            // Koefisien (tanpa tanda minus karena udah ditulis di atas)
             sb.append(String.format("%.4f", Math.abs(coef)));
 
-            // Variabel dengan pangkat
             for (int j = 0; j < eksponen.length; j++) {
                 int pangkat = eksponen[j];
                 if (pangkat > 0) {
@@ -87,23 +89,45 @@ public class Regresi_Polinomial_Berganda {
         return sb.toString();
     }
 
-    // Fungsi untuk prediksi nilai y dengan input xt (array nilai variabel
-    // independen)
     public static double prediksi(Matriks beta, List<int[]> monomials, double[] xt) {
         double yt = 0.0;
+        StringBuilder sbPrediksi = new StringBuilder();
+        sbPrediksi.append("Prediksi untuk input [");
+
+        for (int j = 0; j < xt.length; j++) {
+            sbPrediksi.append("x").append(j+1).append("=").append(xt[j]);
+            if (j < xt.length - 1) sbPrediksi.append(", ");
+        }
+        sbPrediksi.append("]:\n");
 
         for (int i = 0; i < beta.getRow(); i++) {
             double coef = beta.data[i][0];
             int[] eksponen = monomials.get(i);
 
-            // Hitung nilai monomial = xt1^e1 * xt2^e2 * ... * xtk^ek
             double nilaiMonomial = 1.0;
+            StringBuilder term = new StringBuilder(String.format("%.4f", coef));
+
             for (int j = 0; j < eksponen.length; j++) {
-                nilaiMonomial *= Math.pow(xt[j], eksponen[j]);
+                int pangkat = eksponen[j];
+                if (pangkat > 0) {
+                    nilaiMonomial *= Math.pow(xt[j], pangkat);
+                    term.append("*x").append(j+1);
+                    if (pangkat > 1) {
+                        term.append("^").append(pangkat);
+                    }
+                }
             }
 
-            yt += coef * nilaiMonomial;
+            double kontribusi = coef * nilaiMonomial;
+            yt += kontribusi;
+
+            sbPrediksi.append("  ").append(term)
+                    .append(" = ").append(String.format("%.4f", kontribusi))
+                    .append("\n");
         }
+
+        sbPrediksi.append("=> y = ").append(String.format("%.4f", yt));
+        steps.add(sbPrediksi.toString());
 
         return yt;
     }

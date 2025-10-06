@@ -138,7 +138,7 @@ public class App {
                     }
                     break;
                 case 2:
-                    result_det = Determinan.hitungDeterminan(matriks);
+                    result_det = Determinan.determinanReduksi(matriks);
                     System.out.println("\nHasil Determinan: ");
                     System.out.printf("%.3f\n", result_det);
                     break;

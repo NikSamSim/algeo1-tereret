@@ -142,7 +142,7 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung determinan utama
-        double detA = Determinan.hitungDeterminan(A);
+        double detA = Determinan.determinanReduksi(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik.";
         }
@@ -159,7 +159,7 @@ public class Sistem_Persamaan_Linier {
             for (int j = 0; j < n; j++) {
                 Ai.data[j][i] = b[j];
             }
-            detAi[i] = Determinan.hitungDeterminan(Ai);
+            detAi[i] = Determinan.determinanReduksi(Ai);
             sb.append("\ndet(A[").append(i + 1).append("]) = ").append(String.format("%.3f", detAi[i]));
         }
 
@@ -185,7 +185,7 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung determinan
-        double detA = Determinan.hitungDeterminan(A);
+        double detA = Determinan.determinanReduksi(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik (matriks singular).";
         }

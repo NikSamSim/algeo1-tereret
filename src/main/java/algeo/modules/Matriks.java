@@ -138,11 +138,12 @@ public class Matriks {
 
     public static void printResult(double[] coefficients, double x) {
         System.out.println("=== HASIL AKHIR ===");
-        double result = 0;
+        double result = 0.0;
         for (int i = 0; i < coefficients.length; i++) {
-            result += coefficients[i] * Math.pow(x, coefficients.length - i - 1);
+            result += coefficients[i] * Math.pow(x, i);
         }
-        System.out.println("f(" + x + ") = " + result);
+        System.out.printf("f(%.2f) = %.3f%n", x, result);
+        ;
     }
 
     // Menukar dua baris matriks
@@ -313,4 +314,31 @@ public class Matriks {
         }
         return sb.toString();
     }
+
+    public static String toPolynomialString(double[] coef) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = coef.length - 1; i >= 0; i--) {
+            double c = coef[i];
+            if (Math.abs(c) < 1e-9)
+                continue; // skip kalau koef nol
+
+            if (sb.length() > 0 && c >= 0)
+                sb.append(" + ");
+            else if (c < 0)
+                sb.append(" - ");
+
+            double absC = Math.abs(c);
+            if (!(Math.abs(absC - 1.0) < 1e-9 && i > 0)) {
+                sb.append(String.format("%.3f", absC));
+            }
+
+            if (i > 0) {
+                sb.append("x");
+                if (i > 1)
+                    sb.append("^" + i);
+            }
+        }
+        return sb.toString();
+    }
+
 }
