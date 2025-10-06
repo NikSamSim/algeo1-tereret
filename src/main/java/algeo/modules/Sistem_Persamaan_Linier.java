@@ -57,11 +57,11 @@ public class Sistem_Persamaan_Linier {
         double[] solusi = new double[nVar];
         for (int i = nVar - 1; i >= 0; i--) {
             double sum = A.data[i][nVar];
-            StringBuilder step = new StringBuilder("x" + (i+1) + " = " + sum);
+            StringBuilder step = new StringBuilder("x" + (i + 1) + " = " + sum);
             for (int j = i + 1; j < nVar; j++) {
                 if (Math.abs(A.data[i][j]) > 1e-9) {
                     sum -= A.data[i][j] * solusi[j];
-                    step.append(" - (" + A.data[i][j] + " * x" + (j+1) + ")");
+                    step.append(" - (" + A.data[i][j] + " * x" + (j + 1) + ")");
                 }
             }
             solusi[i] = sum / A.data[i][i];
@@ -72,7 +72,7 @@ public class Sistem_Persamaan_Linier {
         StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:\n");
         for (int i = 0; i < nVar; i++) {
             sb.append("x").append(i + 1).append(" = ")
-              .append(String.format("%.3f", solusi[i])).append("\n");
+                    .append(String.format("%.3f", solusi[i])).append("\n");
         }
         result.solusi = sb.toString();
 
@@ -125,7 +125,7 @@ public class Sistem_Persamaan_Linier {
         StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:\n");
         for (int i = 0; i < nVar; i++) {
             sb.append("x").append(i + 1).append(" = ")
-              .append(String.format("%.3f", A.data[i][nVar])).append("\n");
+                    .append(String.format("%.3f", A.data[i][nVar])).append("\n");
         }
         result.solusi = sb.toString();
         return result;
@@ -142,7 +142,7 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung determinan utama
-        double detA = Determinan.hitungDeterminan(A);
+        double detA = Determinan.determinanReduksi(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik.";
         }
@@ -159,14 +159,16 @@ public class Sistem_Persamaan_Linier {
             for (int j = 0; j < n; j++) {
                 Ai.data[j][i] = b[j];
             }
-            detAi[i] = Determinan.hitungDeterminan(Ai);
-            sb.append("det(A[").append(i+1).append("]) = ").append(String.format("%.3f", detAi[i])).append("\n");
+            detAi[i] = Determinan.determinanReduksi(Ai);
+            sb.append("det(A[").append(i + 1).append("]) = ").append(String.format("%.3f", detAi[i])).append("\n");
         }
 
         sb.append("\nSPL (Cramer) memiliki solusi unik:\n");
         for (int i = 0; i < n; i++) {
             solusi[i] = detAi[i] / detA;
-            sb.append("x").append(i+1).append(" = det(A[").append(i+1).append("]) / det(A) = ").append(String.format("%.3f", detAi[i])).append(" / ").append(String.format("%.3f", detA)).append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
+            sb.append("x").append(i + 1).append(" = det(A[").append(i + 1).append("]) / det(A) = ")
+                    .append(String.format("%.3f", detAi[i])).append(" / ").append(String.format("%.3f", detA))
+                    .append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
         }
 
         return sb.toString();
@@ -183,7 +185,7 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung determinan
-        double detA = Determinan.hitungDeterminan(A);
+        double detA = Determinan.determinanReduksi(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik (matriks singular).";
         }
@@ -218,11 +220,12 @@ public class Sistem_Persamaan_Linier {
 
         sb.append("\nSPL (Invers) memiliki solusi unik:\n");
         for (int i = 0; i < n; i++) {
-            sb.append("x").append(i+1).append(" = ");
+            sb.append("x").append(i + 1).append(" = ");
             for (int j = 0; j < n; j++) {
                 sb.append(String.format("%.3f", Ainv.data[i][j]))
-                .append("*(").append(String.format("%.3f", b[j])).append(")");
-                if (j < n-1) sb.append(" + ");
+                        .append("*(").append(String.format("%.3f", b[j])).append(")");
+                if (j < n - 1)
+                    sb.append(" + ");
             }
             sb.append(" = ").append(String.format("%.3f", solusi[i])).append("\n");
         }
@@ -253,7 +256,8 @@ public class Sistem_Persamaan_Linier {
         // Variabel bebas
         List<Integer> freeVars = new ArrayList<>();
         for (int j = 0; j < nVar; j++) {
-            if (!isPivot[j]) freeVars.add(j);
+            if (!isPivot[j])
+                freeVars.add(j);
         }
 
         // Simbol parameter
@@ -263,7 +267,7 @@ public class Sistem_Persamaan_Linier {
             expr[j] = String.valueOf(paramName++);
         }
 
-        // Hitung ekspresi 
+        // Hitung ekspresi
         for (int j = nVar - 1; j >= 0; j--) {
             if (isPivot[j]) {
                 int i = pivotRow[j];
@@ -276,13 +280,15 @@ public class Sistem_Persamaan_Linier {
                     if (Math.abs(A.data[i][k]) > 1e-9) {
                         double coeff = -A.data[i][k];
                         if (expr[k] != null) {
-                            if (sb.length() > 0) sb.append(" + ");
+                            if (sb.length() > 0)
+                                sb.append(" + ");
                             sb.append(String.format("%.3f", coeff)).append("*(").append(expr[k]).append(")");
                         }
                     }
                 }
                 expr[j] = sb.toString();
-                if (expr[j].isEmpty()) expr[j] = "0";
+                if (expr[j].isEmpty())
+                    expr[j] = "0";
             }
         }
 
@@ -294,8 +300,9 @@ public class Sistem_Persamaan_Linier {
         result.append("dengan ");
         paramName = 'r';
         for (int idx = 0; idx < freeVars.size(); idx++) {
-            result.append((char)(paramName + idx)).append(" ∈ R");
-            if (idx < freeVars.size() - 1) result.append(", ");
+            result.append((char) (paramName + idx)).append(" ∈ R");
+            if (idx < freeVars.size() - 1)
+                result.append(", ");
         }
         return result.toString();
     }

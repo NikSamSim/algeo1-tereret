@@ -25,7 +25,7 @@ public class Matriks_Balikan {
             return null;
         }
 
-        double det = Determinan.hitungDeterminan(matriks);
+        double det = Determinan.determinanReduksi(matriks);
         if (Matriks.isZero(det)) {
             System.out.println("Matrix singular tidak memiliki inverse");
             return null;
