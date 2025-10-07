@@ -15,50 +15,57 @@ public class App {
         System.out.println("=== MATRIX CALCULATOR ===");
         Scanner scanner = new Scanner(System.in);
         Matriks matriks = null;
+        boolean gunakanMatriksYangSama = false;
 
         while (true) {
-            System.out.println("\nMenu Utama");
-            System.out.println("1. Input Matriks dari Terminal");
-            System.out.println("2. Input Matriks dari File (.txt)");
-            System.out.println("3. Keluar");
-            System.out.print("Pilih opsi (1-3): ");
+            // Hanya tampilkan menu input jika tidak menggunakan matriks yang sama
+            if (!gunakanMatriksYangSama) {
+                System.out.println("\nMenu Utama");
+                System.out.println("1. Input Matriks dari Terminal");
+                System.out.println("2. Input Matriks dari File (.txt)");
+                System.out.println("3. Keluar");
+                System.out.print("Pilih opsi (1-3): ");
 
-            int pilihan = scanner.nextInt();
-            String path;
-            scanner.nextLine();
-            switch (pilihan) {
-                case 1:
-                    System.out.println("\n--- Mode Input Manual ---");
-                    matriks = Utils.makeMatriks();
-                    break;
-                case 2:
-                    System.out.println("\n--- Mode Input dari File ---");
-                    System.out.print("Masukkan path file (contoh: data/points.txt): ");
-                    path = scanner.nextLine();
-                    matriks = Utils.readFiles(path);
-                    break;
-                case 3:
-                    System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
-                    return;
-                default:
-                    System.out.println("\nPilihan tidak valid. Silakan coba lagi.");
+                int pilihan = scanner.nextInt();
+                String path;
+                scanner.nextLine();
+                switch (pilihan) {
+                    case 1:
+                        System.out.println("\n--- Mode Input Manual ---");
+                        matriks = Utils.makeMatriks();
+                        break;
+                    case 2:
+                        System.out.println("\n--- Mode Input dari File ---");
+                        System.out.print("Masukkan path file (contoh: data/points.txt): ");
+                        path = scanner.nextLine();
+                        matriks = Utils.readFiles(path);
+                        break;
+                    case 3:
+                        System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
+                        scanner.close();
+                        return;
+                    default:
+                        System.out.println("\nPilihan tidak valid. Silakan coba lagi.");
+                        continue;
+                }
+
+                if (matriks == null) {
+                    System.out.println("\nGagal membuat matriks. Kembali ke menu utama.");
                     continue;
-
+                }
+            } else {
+                // Reset flag setelah digunakan
+                gunakanMatriksYangSama = false;
             }
 
-            if (matriks == null) {
-                System.out.println("\nGagal membuat matriks. Kembali ke menu utama.");
-                continue;
-            }
-
-            System.out.println("\n======================");
+            System.out.println("\n" + "-".repeat(60));
             System.out.println("Matriks Anda:");
             matriks.printMatriks();
-            System.out.println("======================");
+            System.out.println("\n" + "-".repeat(60));
 
             System.out.println("\nPilih operasi");
             System.out.println("1. Sistem Persamaan Linear");
-            System.out.println("2. Determinan Matrks");
+            System.out.println("2. Determinan Matriks");
             System.out.println("3. Invers Matriks");
             System.out.println("4. Interpolasi Polinomial");
             System.out.println("5. Interpolasi Splina Bezier Kubik");
@@ -71,6 +78,7 @@ public class App {
             String hasil_spl = "";
             double result_det = -999;
             int metode = 0;
+
             switch (operasi) {
                 case 1:
                     System.out.println("\nMetode Penyelesaian SPL:");
@@ -79,7 +87,7 @@ public class App {
                     System.out.println("3. Kaidah Cramer");
                     System.out.println("4. Metode Matriks Balikan");
 
-                    System.out.println("\nPilih Metode Penyelesaian : ");
+                    System.out.print("\nPilih Metode Penyelesaian: ");
 
                     try {
                         metode = scanner.nextInt();
@@ -94,8 +102,10 @@ public class App {
                         for (String langkah : hasil_gauss.langkah) {
                             System.out.println(langkah);
                         }
+                        System.out.println("\n" + "-".repeat(60));
                         System.out.println("Hasil:");
                         System.out.println(hasil_gauss.solusi);
+                        System.out.println("\n" + "-".repeat(60));
                         hasil_spl = hasil_gauss.solusi;
                     } else if (metode == 2) {
                         Sistem_Persamaan_Linier.SPLResult hasil_gauss_jordan = Sistem_Persamaan_Linier
@@ -103,8 +113,10 @@ public class App {
                         for (String langkah : hasil_gauss_jordan.langkah) {
                             System.out.println(langkah);
                         }
+                        System.out.println("\n" + "-".repeat(60));
                         System.out.println("\nHasil:");
                         System.out.println(hasil_gauss_jordan.solusi);
+                        System.out.println("\n" + "-".repeat(60));
                         hasil_spl = hasil_gauss_jordan.solusi;
                     } else if (metode == 3 || metode == 4) {
                         if (matriks.getRow() == matriks.getCol() - 1) {
@@ -120,14 +132,18 @@ public class App {
 
                             if (metode == 3) {
                                 String hasil_cramer = Sistem_Persamaan_Linier.solveCramer(A, b);
+                                System.out.println("\n" + "-".repeat(60));
                                 System.out.println("\nHasil:");
                                 System.out.println(hasil_cramer);
+                                System.out.println("\n" + "-".repeat(60));
                                 hasil_spl = hasil_cramer;
                             } else {
                                 System.out.println("\n=== SPL dengan Metode Matriks Balikan ===");
                                 String hasil_inverse = Sistem_Persamaan_Linier.solveInverse(A, b);
+                                System.out.println("\n" + "-".repeat(60));
                                 System.out.println("\nHasil:");
                                 System.out.println(hasil_inverse);
+                                System.out.println("\n" + "-".repeat(60));
                                 hasil_spl = hasil_inverse;
                             }
                         } else {
@@ -138,12 +154,13 @@ public class App {
                         System.out.println("Pilihan tidak tersedia!");
                     }
                     break;
+
                 case 2:
                     System.out.println("\nMetode Penyelesaian Determinan:");
                     System.out.println("1. Ekspansi Kofaktor");
                     System.out.println("2. Reduksi Baris");
 
-                    System.out.println("\nPilih Metode Penyelesaian : ");
+                    System.out.print("\nPilih Metode Penyelesaian: ");
                     try {
                         metode = scanner.nextInt();
                     } catch (InputMismatchException e) {
@@ -160,15 +177,18 @@ public class App {
                         System.out.println("Pilihan tidak tersedia!");
                     }
 
+                    System.out.println("\n" + "-".repeat(60));
                     System.out.println("\nHasil Determinan: ");
                     System.out.printf("%.3f\n", result_det);
+                    System.out.println("\n" + "-".repeat(60));
                     break;
+
                 case 3:
                     System.out.println("\nMetode Penyelesaian Inverse:");
                     System.out.println("1. Matriks Adjoin");
                     System.out.println("2. Eliminasi Gauss-Jordan");
 
-                    System.out.println("\nPilih Metode Penyelesaian : ");
+                    System.out.print("\nPilih Metode Penyelesaian: ");
                     try {
                         metode = scanner.nextInt();
                     } catch (InputMismatchException e) {
@@ -179,42 +199,30 @@ public class App {
 
                     if (metode == 1) {
                         hasil = Matriks_Balikan.balikanAdjoin(matriks);
-                        System.out.println("\nHasil Matriks Balikan: ");
-                        hasil.printMatriks();
                     } else if (metode == 2) {
                         hasil = Matriks_Balikan.balikanEliminasi(matriks);
-                        System.out.println("\nHasil Matriks Balikan: ");
-                        hasil.printMatriks();
                     } else {
                         System.out.println("Pilihan tidak tersedia!");
                     }
 
+                    if (hasil != null) {
+                        System.out.println("\n" + "-".repeat(60));
+                        System.out.println("\nHasil Matriks Balikan: ");
+                        hasil.printMatriks();
+                        System.out.println("\n" + "-".repeat(60));
+                    }
                     break;
-                /*
-                 * case 4:
-                 * 
-                 * hasil = Interpolasi.Interpolasi_Polinomial(matriks);
-                 * System.out.println("\nHasil Interpolasi Polinomial: ");
-                 * hasil.printMatriks();
-                 * break;
-                 * case 5:
-                 * System.out.println("\n");
-                 * hasil = Interpolasi.Interpolasi_Spline_Bezier(matriks);
-                 * System.out.println("\nHasil Interpolasi Spline Bezier: ");
-                 * hasil.printMatriks();
-                 * break;
-                 * case 6:
-                 * break;
-                 */
                 default:
                     System.out.println("Pilihan salah!");
                     break;
             }
 
+            // Tanya apakah ingin menyimpan hasil
+            System.out.println("\n" + "=".repeat(60));
             System.out.println("\nApakah Anda ingin menyimpan hasil ke file?");
             System.out.println("1. Ya");
             System.out.println("2. Tidak");
-            System.out.println("Pilihan penyimpanan: ");
+            System.out.print("Pilihan penyimpanan: ");
             int simpan = scanner.nextInt();
             scanner.nextLine();
 
@@ -222,21 +230,46 @@ public class App {
                 System.out.print("\nMasukkan nama file tujuan (contoh: hasil.txt): ");
                 String nama_file = scanner.nextLine();
                 System.out.print("Masukkan nama folder tujuan (contoh: output): ");
-                String nama_foler = scanner.nextLine();
+                String nama_folder = scanner.nextLine();
 
                 if (operasi == 1) {
-                    Utils.writeToFile(nama_file, nama_foler, hasil_spl);
+                    Utils.writeToFile(nama_file, nama_folder, hasil_spl);
                 } else if (operasi == 2) {
                     String hasil_akhir = String.valueOf(result_det);
-                    Utils.writeToFile(nama_file, nama_foler, hasil_akhir);
+                    Utils.writeToFile(nama_file, nama_folder, hasil_akhir);
                 } else if (operasi >= 3 && operasi <= 5) {
-                    Utils.writeMatriksToFile(nama_file, nama_foler, operasi, hasil);
-                } /*
-                   * } else { // operasi == 6
-                   * }
-                   */
+                    Utils.writeMatriksToFile(nama_file, nama_folder, operasi, hasil);
+                }
+
+                System.out.println("Hasil berhasil disimpan!");
             } else if (simpan > 2 || simpan < 1) {
                 System.out.println("\nPilihan tidak valid!");
+            }
+
+            // Tanya apakah ingin menggunakan matriks yang sama
+            System.out.println("\n" + "=".repeat(60));
+            System.out.println("Apakah Anda ingin melakukan operasi lain dengan matriks yang sama?");
+            System.out.println("1. Ya, gunakan matriks yang sama");
+            System.out.println("2. Tidak, input matriks baru");
+            System.out.println("3. Keluar");
+            System.out.print("Pilihan Anda: ");
+
+            int lanjut = scanner.nextInt();
+            scanner.nextLine();
+
+            if (lanjut == 1) {
+                gunakanMatriksYangSama = true;
+                System.out.println("\nMenggunakan matriks yang sama untuk operasi berikutnya...");
+            } else if (lanjut == 2) {
+                gunakanMatriksYangSama = false;
+                System.out.println("\nKembali ke menu input matriks...");
+            } else if (lanjut == 3) {
+                System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
+                scanner.close();
+                return;
+            } else {
+                System.out.println("\nPilihan tidak valid. Kembali ke menu utama.");
+                gunakanMatriksYangSama = false;
             }
         }
     }
