@@ -20,11 +20,6 @@ public class Matriks_Balikan {
     }
 
     public static void printTwoMatrix(Matriks matriksKiri, Matriks matriksKanan) {
-        if (matriksKiri.getRow() != matriksKanan.getRow()) {
-            System.out.println("Kedua matriks harus memiliki jumlah baris yang sama untuk dicetak berdampingan.");
-            return;
-        }
-
         int baris = matriksKiri.getRow();
 
         for (int i = 0; i < baris; i++) {
@@ -47,6 +42,10 @@ public class Matriks_Balikan {
             System.out.println("Matriks harus persegi untuk memiliki inverse.");
             return null;
         }
+
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("MENGHITUNG DETERMINAN DENGAN METODE ELIMINASI GAUSS-JORDAN");
+        System.out.println("=".repeat(60));
 
         int n = matriks.getCol();
         Matriks result = Matriks.identity(n); // Matriks yang akan menjadi hasil awalnya dari matriks identitas
@@ -147,6 +146,10 @@ public class Matriks_Balikan {
 
     // Fungsi untuk menghitung invers matriks menggunakan adjoin
     public static Matriks balikanAdjoin(Matriks matriks) {
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("MENGHITUNG INVERSE DENGAN METODE MATRIKS ADJOIN");
+        System.out.println("=".repeat(60));
+
         System.out.println("\n--- Matriks Awal ---");
         matriks.printMatriks();
 

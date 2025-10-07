@@ -88,15 +88,117 @@ public class Determinan {
         }
 
         if (hasZeroRow(matriks) || hasZeroColumn(matriks)) {
+            System.out.println("Matriks memiliki baris/kolom nol, determinan = 0\n");
             return 0;
         }
 
         int n = matriks.getCol();
+
+        // Tampilkan header
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("MENGHITUNG DETERMINAN DENGAN METODE EKSPANSI KOFAKTOR");
+        System.out.println("=".repeat(60));
+
+        // Tampilkan matriks awal
+        System.out.println("\nMatriks Awal:");
+        matriks.printMatriks();
+
+        // Tampilkan rumus
+        System.out.println("\nRumus: det(A) = Σ a[0][j] × C[0][j]");
+        System.out.println("Ekspansi kofaktor sepanjang baris pertama\n");
+
         double determinan = 0;
 
+        // Hitung setiap suku
         for (int j = 0; j < n; j++) {
-            double kofaktor = Matriks.hitungKofaktor(matriks, 0, j);
-            determinan += matriks.data[0][j] * kofaktor;
+            System.out.println("─".repeat(60));
+            System.out.printf("Suku ke-%d: a[0][%d] * C[0][%d]\n", (j + 1), j, j);
+            System.out.println("─".repeat(60));
+
+            // Elemen
+            double elemen = matriks.data[0][j];
+            System.out.printf("Elemen     : a[0][%d] = %.3f\n", j, elemen);
+
+            // Tanda
+            double tanda = Math.pow(-1, j);
+            System.out.printf("Tanda      : (-1)^%d = %+.0f\n", j, tanda);
+
+            // Minor
+            System.out.printf("\nMinor M[0][%d] (hapus baris 0, kolom %d):\n", j, j);
+            Matriks minor = Matriks.subMatriks(matriks, 0, j);
+            minor.printMatriks();
+
+            // Hitung kofaktor (rekursif tanpa tampilan)
+            double kofaktor = hitungKofaktor(matriks, 0, j);
+            double detMinor = kofaktor / tanda;
+
+            System.out.printf("\ndet(M[0][%d]) = %.3f\n", j, detMinor);
+            System.out.printf("Kofaktor   : C[0][%d] = %+.0f * %.3f = %.3f\n",
+                    j, tanda, detMinor, kofaktor);
+
+            // Kontribusi
+            double kontribusi = elemen * kofaktor;
+            System.out.printf("Kontribusi : %.3f * %.3f = %.3f\n\n",
+                    elemen, kofaktor, kontribusi);
+
+            determinan += kontribusi;
+        }
+
+        // Hasil akhir
+        System.out.println("HASIL AKHIR:");
+        System.out.print("det(A) = ");
+
+        for (int j = 0; j < n; j++) {
+            double elemen = matriks.data[0][j];
+            double kofaktor = hitungKofaktor(matriks, 0, j);
+            double kontribusi = elemen * kofaktor;
+
+            if (j > 0) {
+                if (kontribusi >= 0) {
+                    System.out.print(" + ");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.printf("(%.3f)", kontribusi);
+        }
+
+        System.out.printf("\n       = %.3f\n", determinan);
+
+        return determinan;
+    }
+
+    public static double hitungKofaktor(Matriks matriks, int baris, int kolom) {
+        int n = matriks.getCol();
+
+        if (n == 1) {
+            return 1;
+        }
+
+        // Buat submatriks (minor)
+        Matriks sub_matriks = Matriks.subMatriks(matriks, baris, kolom);
+
+        // Hitung determinan minor
+        double minor = determinanKofaktorSilent(sub_matriks);
+
+        // Kofaktor = (-1)^(baris+kolom) × minor
+        double tanda = Math.pow(-1, baris + kolom);
+        return tanda * minor;
+    }
+
+    private static double determinanKofaktorSilent(Matriks matriks) {
+        int n = matriks.getRow();
+
+        if (n == 1) {
+            return matriks.data[0][0];
+        }
+
+        double determinan = 0;
+        for (int j = 0; j < n; j++) {
+            double tanda = Math.pow(-1, j);
+            Matriks minor = Matriks.subMatriks(matriks, 0, j);
+            double detMinor = determinanKofaktorSilent(minor); // rekursi
+            determinan += matriks.data[0][j] * tanda * detMinor;
         }
 
         return determinan;
@@ -113,6 +215,14 @@ public class Determinan {
         int n = matriks.getCol();
         double det = 1.0;
 
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("MENGHITUNG DETERMINAN DENGAN METODE REDUKSI BARIS");
+        System.out.println("=".repeat(60));
+        Matriks temp = Matriks.copy(matriks);
+        int swap_count = 0;
+        System.out.println("\nMatriks Awal:");
+        temp.printMatriks();
+
         // EDGE CASES
         if (isDiagonalMatrix(matriks) || isUpperTriangular(matriks) || isLowerTriangular(matriks)) {
             for (int i = 0; i < n; i++) {
@@ -122,12 +232,6 @@ public class Determinan {
         } else if (hasZeroRow(matriks) || hasZeroColumn(matriks)) {
             return 0;
         }
-
-        Matriks temp = Matriks.copy(matriks);
-        int swap_count = 0;
-
-        System.out.println("\nMatriks Awal:");
-        temp.printMatriks();
 
         for (int i = 0; i < n; i++) {
             int pivot_row = i;

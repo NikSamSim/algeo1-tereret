@@ -387,24 +387,6 @@ public class Matriks {
         return matriks_kofaktor;
     }
 
-    public static double hitungKofaktor(Matriks matriks, int baris, int kolom) {
-        int n = matriks.getCol();
-
-        if (n == 1) {
-            return 1;
-        }
-
-        // Buat submatriks (minor)
-        Matriks sub_matriks = subMatriks(matriks, baris, kolom);
-
-        // Hitung determinan minor
-        double minor = Determinan.determinanKofaktor(sub_matriks);
-
-        // Kofaktor = (-1)^(baris+kolom) × minor
-        double tanda = Math.pow(-1, baris + kolom);
-        return tanda * minor;
-    }
-
     // Membuat submatriks dengan menghapus baris i dan kolom j
     public static Matriks subMatriks(Matriks matriks, int baris_hapus, int kolom_hapus) {
         int n = matriks.getCol();
