@@ -42,7 +42,7 @@ public class Matriks_Balikan {
         }
     }
 
-    public static Matriks hitungBalikan(Matriks matriks) {
+    public static Matriks balikanEliminasi(Matriks matriks) {
         if (!Matriks.isSquareMatrix(matriks)) {
             System.out.println("Matriks harus persegi untuk memiliki inverse.");
             return null;
@@ -143,5 +143,46 @@ public class Matriks_Balikan {
 
         // Cek apakah hasilnya identity
         return checkIdentity(product);
+    }
+
+    // Fungsi untuk menghitung invers matriks menggunakan adjoin
+    public static Matriks balikanAdjoin(Matriks matriks) {
+        System.out.println("\n--- Matriks Awal ---");
+        matriks.printMatriks();
+
+        System.out.println("\n--- Menghitung Determinan ---");
+        double det = Determinan.determinanKofaktor(matriks);
+        System.out.printf("Determinan Matriks : %.3f", det);
+
+        if (Math.abs(det) < 1e-10) {
+            System.out.println("Matriks singular tidak memiliki invers!");
+            return null;
+        }
+
+        System.out.println("\n--- Menghitung Matriks Kofaktor ---");
+        Matriks kofaktor = Matriks.matriksKofaktor(matriks);
+        System.out.println("Hasil Matriks Kofaktor: ");
+        kofaktor.printMatriks();
+
+        System.out.println("\n--- Matriks Adjoin ---");
+        Matriks adjoin = Matriks.transpose(kofaktor);
+        adjoin.printMatriks();
+
+        int n = matriks.getCol();
+        Matriks invers = new Matriks(n, n);
+
+        System.out.println("\n--- Menghitung Matriks Balikan ---");
+        System.out.println("Rumus: A⁻¹ = (1/det(A)) * adj(A)");
+        System.out.printf("       A⁻¹ = (1/%.6f) * adj(A)\n", det);
+        System.out.printf("       A⁻¹ = %.6f * adj(A)\n", 1.0 / det);
+
+        // Invers = (1/det) × adj(A)
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                invers.data[i][j] = adjoin.data[i][j] / det;
+            }
+        }
+
+        return invers;
     }
 }

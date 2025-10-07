@@ -95,88 +95,11 @@ public class Determinan {
         double determinan = 0;
 
         for (int j = 0; j < n; j++) {
-            double kofaktor = hitungKofaktor(matriks, 0, j);
+            double kofaktor = Matriks.hitungKofaktor(matriks, 0, j);
             determinan += matriks.data[0][j] * kofaktor;
         }
 
         return determinan;
-    }
-
-    public static double hitungKofaktor(Matriks matriks, int baris, int kolom) {
-        int n = matriks.getCol();
-
-        if (n == 1) {
-            return 1;
-        }
-
-        // Buat submatriks (minor)
-        Matriks sub_matriks = buatSubMatriks(matriks, baris, kolom);
-
-        // Hitung determinan minor
-        double minor = determinanKofaktor(sub_matriks);
-
-        // Kofaktor = (-1)^(baris+kolom) × minor
-        double tanda = Math.pow(-1, baris + kolom);
-        return tanda * minor;
-    }
-
-    // Fungsi untuk membuat submatriks dengan menghapus baris i dan kolom j
-    public static Matriks buatSubMatriks(Matriks matriks, int baris_hapus, int kolom_hapus) {
-        int n = matriks.getCol();
-        Matriks sub_matriks = new Matriks(n - 1, n - 1);
-
-        int baris_sub = 0;
-        // Loop untuk setiap baris matriks asli
-        for (int i = 0; i < n; i++) {
-            // Skip baris yang akan dihapus
-            if (i == baris_hapus)
-                continue;
-
-            int kolom_sub = 0;
-            // Loop untuk setiap kolom matriks asli
-            for (int j = 0; j < n; j++) {
-                // Skip kolom yang akan dihapus
-                if (j == kolom_hapus)
-                    continue;
-
-                // Salin elemen ke submatriks
-                sub_matriks.data[baris_sub][kolom_sub] = matriks.data[i][j];
-                kolom_sub++;
-            }
-            baris_sub++;
-        }
-
-        return sub_matriks;
-    }
-
-    // Fungsi untuk membuat matriks kofaktor lengkap
-    public static Matriks buatMatriksKofaktor(Matriks matriks) {
-        int n = matriks.getCol();
-        Matriks matriks_kofaktor = new Matriks(n, n);
-
-        // Hitung kofaktor untuk setiap elemen
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                matriks_kofaktor.data[i][j] = hitungKofaktor(matriks, i, j);
-            }
-        }
-
-        return matriks_kofaktor;
-    }
-
-    // Fungsi untuk transpose matriks
-    public static double[][] transposeMatriks(double[][] matriks) {
-        int baris = matriks.length;
-        int kolom = matriks[0].length;
-        double[][] transpose = new double[kolom][baris];
-
-        for (int i = 0; i < baris; i++) {
-            for (int j = 0; j < kolom; j++) {
-                transpose[j][i] = matriks[i][j];
-            }
-        }
-
-        return transpose;
     }
 
     // Menghitng determinan

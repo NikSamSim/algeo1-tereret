@@ -341,4 +341,96 @@ public class Matriks {
         return sb.toString();
     }
 
+    // Membuat matriks kofaktor lengkap
+    public static Matriks matriksKofaktor(Matriks matriks) {
+        int n = matriks.getCol();
+        Matriks matriks_kofaktor = new Matriks(n, n);
+
+        // Hitung kofaktor untuk setiap elemen
+        System.out.println("\nPerhitungan Kofaktor:\n");
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                double tanda = Math.pow(-1, i + j);
+                Matriks minor = Matriks.subMatriks(matriks, i, j);
+                double detMinor = Determinan.determinanKofaktor(minor);
+                double kof = tanda * detMinor;
+
+                System.out.printf("C[%d][%d]:\n", i, j);
+                System.out.printf("  Tanda      = %+.0f\n", tanda);
+
+                if (minor.getRow() == 1) {
+                    System.out.printf("  Minor      = [%.3f]\n", minor.data[0][0]);
+                } else if (minor.getRow() == 2) {
+                    System.out.printf("  Minor      = matriks 2x2:\n");
+                    System.out.print("               ");
+                    for (int x = 0; x < minor.getRow(); x++) {
+                        if (x > 0)
+                            System.out.print("               ");
+                        System.out.print("[ ");
+                        for (int y = 0; y < minor.getCol(); y++) {
+                            System.out.printf("%.3f ", minor.data[x][y]);
+                        }
+                        System.out.println("]");
+                    }
+                } else {
+                    System.out.printf("  Minor      = matriks %dx%d\n", minor.getRow(), minor.getCol());
+                }
+
+                System.out.printf("  det(Minor) = %.3f\n", detMinor);
+                System.out.printf("  Kofaktor   = %+.0f * %.3f = %.3f\n\n", tanda, detMinor, kof);
+
+                matriks_kofaktor.data[i][j] = kof;
+            }
+        }
+
+        return matriks_kofaktor;
+    }
+
+    public static double hitungKofaktor(Matriks matriks, int baris, int kolom) {
+        int n = matriks.getCol();
+
+        if (n == 1) {
+            return 1;
+        }
+
+        // Buat submatriks (minor)
+        Matriks sub_matriks = subMatriks(matriks, baris, kolom);
+
+        // Hitung determinan minor
+        double minor = Determinan.determinanKofaktor(sub_matriks);
+
+        // Kofaktor = (-1)^(baris+kolom) × minor
+        double tanda = Math.pow(-1, baris + kolom);
+        return tanda * minor;
+    }
+
+    // Membuat submatriks dengan menghapus baris i dan kolom j
+    public static Matriks subMatriks(Matriks matriks, int baris_hapus, int kolom_hapus) {
+        int n = matriks.getCol();
+        Matriks sub_matriks = new Matriks(n - 1, n - 1);
+
+        int baris_sub = 0;
+        // Loop untuk setiap baris matriks asli
+        for (int i = 0; i < n; i++) {
+            // Skip baris yang akan dihapus
+            if (i == baris_hapus)
+                continue;
+
+            int kolom_sub = 0;
+            // Loop untuk setiap kolom matriks asli
+            for (int j = 0; j < n; j++) {
+                // Skip kolom yang akan dihapus
+                if (j == kolom_hapus)
+                    continue;
+
+                // Salin elemen ke submatriks
+                sub_matriks.data[baris_sub][kolom_sub] = matriks.data[i][j];
+                kolom_sub++;
+            }
+            baris_sub++;
+        }
+
+        return sub_matriks;
+    }
 }

@@ -191,7 +191,7 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung invers menggunakan Gauss-Jordan
-        Matriks Ainv = Matriks_Balikan.hitungBalikan(A);
+        Matriks Ainv = Matriks_Balikan.balikanEliminasi(A);
         if (Ainv == null) {
             return "Gagal menghitung invers matriks. SPL tidak dapat diselesaikan dengan metode ini.";
         }

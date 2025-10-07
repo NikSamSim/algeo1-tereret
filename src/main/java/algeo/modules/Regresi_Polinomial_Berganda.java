@@ -27,7 +27,7 @@ public class Regresi_Polinomial_Berganda {
         steps.add(XTX.toString());
 
         // Invers dari X^T * X
-        Matriks XTXInv = Matriks_Balikan.hitungBalikan(XTX);
+        Matriks XTXInv = Matriks_Balikan.balikanEliminasi(XTX);
         if (XTXInv == null) {
             steps.add("Invers (X^T * X)^-1: Tidak bisa dihitung (matriks singular)");
             return null;
@@ -65,7 +65,8 @@ public class Regresi_Polinomial_Berganda {
             double coef = beta.data[i][0];
             int[] eksponen = monomials.get(i);
 
-            if (coef == 0) continue;
+            if (coef == 0)
+                continue;
 
             if (sb.length() > 6 && coef > 0) {
                 sb.append(" + ");
@@ -95,8 +96,9 @@ public class Regresi_Polinomial_Berganda {
         sbPrediksi.append("Prediksi untuk input [");
 
         for (int j = 0; j < xt.length; j++) {
-            sbPrediksi.append("x").append(j+1).append("=").append(xt[j]);
-            if (j < xt.length - 1) sbPrediksi.append(", ");
+            sbPrediksi.append("x").append(j + 1).append("=").append(xt[j]);
+            if (j < xt.length - 1)
+                sbPrediksi.append(", ");
         }
         sbPrediksi.append("]:\n");
 
@@ -111,7 +113,7 @@ public class Regresi_Polinomial_Berganda {
                 int pangkat = eksponen[j];
                 if (pangkat > 0) {
                     nilaiMonomial *= Math.pow(xt[j], pangkat);
-                    term.append("*x").append(j+1);
+                    term.append("*x").append(j + 1);
                     if (pangkat > 1) {
                         term.append("^").append(pangkat);
                     }

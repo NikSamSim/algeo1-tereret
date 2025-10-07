@@ -70,6 +70,7 @@ public class App {
             Matriks hasil = null;
             String hasil_spl = "";
             double result_det = -999;
+            int metode = 0;
             switch (operasi) {
                 case 1:
                     System.out.println("\nMetode Penyelesaian SPL:");
@@ -79,7 +80,7 @@ public class App {
                     System.out.println("4. Metode Matriks Balikan");
 
                     System.out.println("\nPilih Metode Penyelesaian : ");
-                    int metode;
+
                     try {
                         metode = scanner.nextInt();
                     } catch (InputMismatchException e) {
@@ -138,28 +139,73 @@ public class App {
                     }
                     break;
                 case 2:
-                    result_det = Determinan.determinanReduksi(matriks);
+                    System.out.println("\nMetode Penyelesaian Determinan:");
+                    System.out.println("1. Ekspansi Kofaktor");
+                    System.out.println("2. Reduksi Baris");
+
+                    System.out.println("\nPilih Metode Penyelesaian : ");
+                    try {
+                        metode = scanner.nextInt();
+                    } catch (InputMismatchException e) {
+                        System.out.println("\nInput harus berupa angka.");
+                        scanner.nextLine();
+                        continue;
+                    }
+
+                    if (metode == 1) {
+                        result_det = Determinan.determinanKofaktor(matriks);
+                    } else if (metode == 2) {
+                        result_det = Determinan.determinanReduksi(matriks);
+                    } else {
+                        System.out.println("Pilihan tidak tersedia!");
+                    }
+
                     System.out.println("\nHasil Determinan: ");
                     System.out.printf("%.3f\n", result_det);
                     break;
                 case 3:
-                    hasil = Matriks_Balikan.hitungBalikan(matriks);
-                    System.out.println("\nHasil Matriks Balikan: ");
-                    hasil.printMatriks();
+                    System.out.println("\nMetode Penyelesaian Inverse:");
+                    System.out.println("1. Matriks Adjoin");
+                    System.out.println("2. Eliminasi Gauss-Jordan");
+
+                    System.out.println("\nPilih Metode Penyelesaian : ");
+                    try {
+                        metode = scanner.nextInt();
+                    } catch (InputMismatchException e) {
+                        System.out.println("\nInput harus berupa angka.");
+                        scanner.nextLine();
+                        continue;
+                    }
+
+                    if (metode == 1) {
+                        hasil = Matriks_Balikan.balikanAdjoin(matriks);
+                        System.out.println("\nHasil Matriks Balikan: ");
+                        hasil.printMatriks();
+                    } else if (metode == 2) {
+                        hasil = Matriks_Balikan.balikanEliminasi(matriks);
+                        System.out.println("\nHasil Matriks Balikan: ");
+                        hasil.printMatriks();
+                    } else {
+                        System.out.println("Pilihan tidak tersedia!");
+                    }
+
                     break;
-                case 4:
-                    hasil = Interpolasi.Interpolasi_Polinomial(matriks);
-                    System.out.println("\nHasil Interpolasi Polinomial: ");
-                    hasil.printMatriks();
-                    break;
-                case 5:
-                    System.out.println("\n");
-                    hasil = Interpolasi.Interpolasi_Spline_Bezier(matriks);
-                    System.out.println("\nHasil Interpolasi Spline Bezier: ");
-                    hasil.printMatriks();
-                    break;
-                case 6:
-                    break;
+                /*
+                 * case 4:
+                 * 
+                 * hasil = Interpolasi.Interpolasi_Polinomial(matriks);
+                 * System.out.println("\nHasil Interpolasi Polinomial: ");
+                 * hasil.printMatriks();
+                 * break;
+                 * case 5:
+                 * System.out.println("\n");
+                 * hasil = Interpolasi.Interpolasi_Spline_Bezier(matriks);
+                 * System.out.println("\nHasil Interpolasi Spline Bezier: ");
+                 * hasil.printMatriks();
+                 * break;
+                 * case 6:
+                 * break;
+                 */
                 default:
                     System.out.println("Pilihan salah!");
                     break;
