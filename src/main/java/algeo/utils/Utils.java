@@ -8,21 +8,21 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Utils {
-    public static Matriks makeMatriks() {
-        Scanner my_matriks = new Scanner(System.in);
+    private static Scanner globalScanner = new Scanner(System.in);
 
+    public static Matriks makeMatriks() {
         System.out.print("Masukkan jumlah baris: ");
-        int baris = my_matriks.nextInt();
+        int baris = globalScanner.nextInt();
 
         System.out.print("Masukkan jumlah kolom: ");
-        int kolom = my_matriks.nextInt();
+        int kolom = globalScanner.nextInt();
 
         Matriks matriks_baru = new Matriks(baris, kolom);
         System.out.print("\nMasukkan elemen-elemen matriks: \n");
         for (int i = 0; i < baris; i++) {
             for (int j = 0; j < kolom; j++) {
                 System.out.print("Elemen [" + i + "][" + j + "]: ");
-                matriks_baru.data[i][j] = my_matriks.nextDouble();
+                matriks_baru.data[i][j] = globalScanner.nextDouble();
             }
         }
 
@@ -33,12 +33,14 @@ public class Utils {
         Path file_path = Path.of(path_string);
         try {
             String content = Files.readString(file_path).trim();
+
+            content = content.replace(',', '.');
+
             String[] rows = content.split("\n");
 
             if (rows.length == 0 || rows[0].trim().isEmpty()) {
                 System.out.println("File kosong atau tidak berisi data yang valid.");
                 return null;
-
             }
 
             String[] first_rows_cols = rows[0].trim().split("\\s+");
@@ -56,18 +58,39 @@ public class Utils {
                 }
 
                 for (int j = 0; j < num_cols; j++) {
-                    data[i][j] = Double.parseDouble(elements[j]);
+                    try {
+                        // Cek apakah dalam format pecahan (misal: 3/4)
+                        if (elements[j].contains("/")) {
+                            String[] fraction = elements[j].split("/");
+                            if (fraction.length == 2) {
+                                double numerator = Double.parseDouble(fraction[0]);
+                                double denominator = Double.parseDouble(fraction[1]);
+                                if (denominator == 0) {
+                                    System.out.println(
+                                            "Error: Pembagian dengan nol pada baris " + (i + 1) + ", kolom " + (j + 1));
+                                    return null;
+                                }
+                                data[i][j] = numerator / denominator;
+                            } else {
+                                System.out.println(
+                                        "Format pecahan tidak valid pada baris " + (i + 1) + ", kolom " + (j + 1));
+                                return null;
+                            }
+                        } else {
+                            data[i][j] = Double.parseDouble(elements[j]);
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Format angka tidak valid pada baris " + (i + 1) + ", kolom " + (j + 1)
+                                + ": " + elements[j]);
+                        return null;
+                    }
                 }
             }
             return new Matriks(data);
         } catch (IOException e) {
-            System.out.println("File tidak ditemukan!");
-            return null;
-        } catch (NumberFormatException e) {
-            System.out.println("Terdapat format angka yang tidak valid di dalam file.");
+            System.out.println("File tidak ditemukan: " + path_string);
             return null;
         }
-
     }
 
     public static void writeToFile(String nama_file, String nama_folder, String hasil) {
@@ -84,7 +107,7 @@ public class Utils {
 
             System.out.println("Hasil berhasil disimpan ke: " + file.toString());
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("Error saat menyimpan file: " + e.getMessage());
         }
     }
 
@@ -98,21 +121,24 @@ public class Utils {
             }
 
             Path file = path.resolve(nama_file);
+
             if (matriks == null) {
+                String errorMsg = "";
                 switch (operasi) {
                     case 3:
-                        Files.writeString(path, "Matriks tidak memiliki inverse.\n");
+                        errorMsg = "Matriks tidak memiliki inverse.\n";
                         break;
                     case 4:
-                        Files.writeString(path, "Matriks tidak memiliki interpolasi polinomial.\n");
+                        errorMsg = "Matriks tidak memiliki interpolasi polinomial.\n";
                         break;
                     case 5:
-                        Files.writeString(path, "Matriks tidak memiliki interpolasi Spline Bezier.");
+                        errorMsg = "Matriks tidak memiliki interpolasi Spline Bezier.\n";
                         break;
                     default:
-                        Files.writeString(path, "Operasi gagal atau matriks tidak valid.");
+                        errorMsg = "Operasi gagal atau matriks tidak valid.\n";
                         break;
                 }
+                Files.writeString(file, errorMsg);
             } else {
                 StringBuilder hasil_builder = new StringBuilder();
                 for (int i = 0; i < matriks.getRow(); i++) {
@@ -130,10 +156,9 @@ public class Utils {
 
                 Files.writeString(file, hasil_final);
             }
-            System.out.println("Hasil berhasil disimpan ke: " + path.toString());
+            System.out.println("Hasil berhasil disimpan ke: " + file.toString());
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("Error saat menyimpan file: " + e.getMessage());
         }
     }
-
 }

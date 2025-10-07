@@ -61,7 +61,7 @@ public class App {
             System.out.println("\n" + "-".repeat(60));
             System.out.println("Matriks Anda:");
             matriks.printMatriks();
-            System.out.println("\n" + "-".repeat(60));
+            System.out.println("-".repeat(60));
 
             System.out.println("\nPilih operasi");
             System.out.println("1. Sistem Persamaan Linear");
@@ -105,7 +105,7 @@ public class App {
                         System.out.println("\n" + "-".repeat(60));
                         System.out.println("Hasil:");
                         System.out.println(hasil_gauss.solusi);
-                        System.out.println("\n" + "-".repeat(60));
+                        System.out.println("-".repeat(60));
                         hasil_spl = hasil_gauss.solusi;
                     } else if (metode == 2) {
                         Sistem_Persamaan_Linier.SPLResult hasil_gauss_jordan = Sistem_Persamaan_Linier
@@ -116,7 +116,7 @@ public class App {
                         System.out.println("\n" + "-".repeat(60));
                         System.out.println("\nHasil:");
                         System.out.println(hasil_gauss_jordan.solusi);
-                        System.out.println("\n" + "-".repeat(60));
+                        System.out.println("-".repeat(60));
                         hasil_spl = hasil_gauss_jordan.solusi;
                     } else if (metode == 3 || metode == 4) {
                         if (matriks.getRow() == matriks.getCol() - 1) {
@@ -135,15 +135,15 @@ public class App {
                                 System.out.println("\n" + "-".repeat(60));
                                 System.out.println("\nHasil:");
                                 System.out.println(hasil_cramer);
-                                System.out.println("\n" + "-".repeat(60));
+                                System.out.println("-".repeat(60));
                                 hasil_spl = hasil_cramer;
                             } else {
                                 System.out.println("\n=== SPL dengan Metode Matriks Balikan ===");
                                 String hasil_inverse = Sistem_Persamaan_Linier.solveInverse(A, b);
                                 System.out.println("\n" + "-".repeat(60));
-                                System.out.println("\nHasil:");
+                                System.out.println("Hasil:");
                                 System.out.println(hasil_inverse);
-                                System.out.println("\n" + "-".repeat(60));
+                                System.out.println("-".repeat(60));
                                 hasil_spl = hasil_inverse;
                             }
                         } else {
@@ -178,9 +178,9 @@ public class App {
                     }
 
                     System.out.println("\n" + "-".repeat(60));
-                    System.out.println("\nHasil Determinan: ");
+                    System.out.println("Hasil Determinan: ");
                     System.out.printf("%.3f\n", result_det);
-                    System.out.println("\n" + "-".repeat(60));
+                    System.out.println("-".repeat(60));
                     break;
 
                 case 3:
@@ -209,7 +209,7 @@ public class App {
                         System.out.println("\n" + "-".repeat(60));
                         System.out.println("\nHasil Matriks Balikan: ");
                         hasil.printMatriks();
-                        System.out.println("\n" + "-".repeat(60));
+                        System.out.println("-".repeat(60));
                     }
                     break;
                 default:
@@ -219,7 +219,7 @@ public class App {
 
             // Tanya apakah ingin menyimpan hasil
             System.out.println("\n" + "=".repeat(60));
-            System.out.println("\nApakah Anda ingin menyimpan hasil ke file?");
+            System.out.println("Apakah Anda ingin menyimpan hasil ke file?");
             System.out.println("1. Ya");
             System.out.println("2. Tidak");
             System.out.print("Pilihan penyimpanan: ");
@@ -264,8 +264,8 @@ public class App {
                 gunakanMatriksYangSama = false;
                 System.out.println("\nKembali ke menu input matriks...");
             } else if (lanjut == 3) {
-                System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
                 scanner.close();
+                System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
                 return;
             } else {
                 System.out.println("\nPilihan tidak valid. Kembali ke menu utama.");
