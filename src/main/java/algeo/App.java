@@ -8,7 +8,9 @@ import algeo.modules.PolynomialFeatures;
 import algeo.modules.Regresi_Polinomial_Berganda;
 import algeo.modules.Regresi_Polinomial_Helper;
 import algeo.modules.Sistem_Persamaan_Linier;
-import algeo.modules.EliminationResult;
+import algeo.modules.Regresi_Polinomial_Berganda;
+import algeo.modules.Regresi_Polinomial_Helper;
+import algeo.modules.PolynomialFeatures;
 import algeo.utils.Utils;
 
 import java.util.InputMismatchException;
@@ -52,8 +54,10 @@ public class App {
                 case 6:
                     prosesRegresi();
                     break;
+                case 6:
+                    prosesRegresi();
                 default:
-                    System.out.println("✗ Pilihan tidak valid!");
+                    System.out.println("Pilihan tidak valid!");
             }
 
             // Tanya lanjut atau tidak
