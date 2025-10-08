@@ -401,7 +401,7 @@ public class App {
 
                 try {
                     double x = Double.parseDouble(input.replace(',', '.'));
-                    double y = Interpolasi.Nilai_Interpolasi_Polinomial(points, x);
+                    double y = Interpolasi.nilaiInterpolasiPolinomial(points, x);
 
                     System.out.println("\n" + "-".repeat(60));
                     System.out.printf("Hasil: f(%.3f) = %.6f\n", x, y);
@@ -454,7 +454,7 @@ public class App {
         System.out.println("PROSES INTERPOLASI SPLINA BÉZIER KUBIK");
         System.out.println("═".repeat(60));
 
-        Interpolasi.EliminationResult hasilBezier = Interpolasi.Interpolasi_Spline_Bezier(points);
+        Interpolasi.EliminationResult hasilBezier = Interpolasi.interpolasiSplineBezier(points);
 
         // Tampilkan langkah-langkah
         for (String langkah : hasilBezier.langkah) {

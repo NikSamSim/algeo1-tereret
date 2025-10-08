@@ -43,8 +43,8 @@ public class Interpolasi {
         return new EliminationResult(Jawaban, steps, "Interpolasi Polinomial Berganda");
     }
 
-    public static double Nilai_Interpolasi_Polinomial(Matriks titik2, double x) {
-        EliminationResult hasil = Interpolasi_Polinomial(titik2);
+    public static double nilaiInterpolasiPolinomial(Matriks titik2, double x) {
+        EliminationResult hasil = interpolasiPolinomial(titik2);
 
         double[] coefArray = hasil.hasil.getColArray(0);
 
