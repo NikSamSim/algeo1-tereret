@@ -8,6 +8,7 @@ import algeo.modules.PolynomialFeatures;
 import algeo.modules.Regresi_Polinomial_Berganda;
 import algeo.modules.Regresi_Polinomial_Helper;
 import algeo.modules.Sistem_Persamaan_Linier;
+import algeo.modules.EliminationResult;
 import algeo.utils.Utils;
 
 import java.util.InputMismatchException;
@@ -352,18 +353,18 @@ public class App {
         System.out.println("-".repeat(60));
 
         // Proses interpolasi
-        Interpolasi.EliminationResult hasil = Interpolasi.interpolasiPolinomial(points);
+        EliminationResult result = Interpolasi.interpolasiPolinomial(points);
 
         // Tampilkan langkah-langkah
         System.out.println("\n" + "═".repeat(60));
         System.out.println("PROSES INTERPOLASI POLINOMIAL");
         System.out.println("═".repeat(60));
-        for (String langkah : hasil.langkah) {
+        for (String langkah : result.langkah) {
             System.out.println(langkah);
         }
 
         // Ambil koefisien dari hasil
-        double[] coefficients = hasil.hasil.getColArray(0);
+        double[] coefficients = result.hasil.getColArray(0);
 
         // Tampilkan hasil
         System.out.println("\n" + "-".repeat(60));
@@ -454,15 +455,15 @@ public class App {
         System.out.println("PROSES INTERPOLASI SPLINA BÉZIER KUBIK");
         System.out.println("═".repeat(60));
 
-        Interpolasi.EliminationResult hasilBezier = Interpolasi.interpolasiSplineBezier(points);
+        EliminationResult hasil_bezier = Interpolasi.interpolasiSplineBezier(points);
 
         // Tampilkan langkah-langkah
-        for (String langkah : hasilBezier.langkah) {
+        for (String langkah : hasil_bezier.langkah) {
             System.out.println(langkah);
         }
 
         // Hasil berupa titik kontrol internal (B1, B2, ..., Bn-1)
-        Matriks control_points = hasilBezier.hasil;
+        Matriks control_points = hasil_bezier.hasil;
 
         // Tampilkan hasil
         System.out.println("\n" + "-".repeat(60));
