@@ -54,8 +54,6 @@ public class App {
                 case 6:
                     prosesRegresi();
                     break;
-                case 6:
-                    prosesRegresi();
                 default:
                     System.out.println("Pilihan tidak valid!");
             }
