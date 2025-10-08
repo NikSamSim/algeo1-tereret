@@ -5,6 +5,9 @@ import algeo.modules.Interpolasi;
 import algeo.modules.Matriks;
 import algeo.modules.Matriks_Balikan;
 import algeo.modules.Sistem_Persamaan_Linier;
+import algeo.modules.Regresi_Polinomial_Berganda;
+import algeo.modules.Regresi_Polinomial_Helper;
+import algeo.modules.PolynomialFeatures;
 import algeo.utils.Utils;
 
 import java.util.InputMismatchException;
@@ -212,6 +215,58 @@ public class App {
                         System.out.println("-".repeat(60));
                     }
                     break;
+                case 6:
+                    System.out.println("\n=== REGRESI POLINOMIAL BERGANDA ===");
+
+                    int n2 = matriks.getRow();
+                    int m2 = matriks.getCol() - 1; // kolom terakhir dianggap Y
+                    Matriks dataX2 = new Matriks(n2, m2);
+                    Matriks y2 = new Matriks(n2, 1);
+
+                    // Pisahkan X dan Y dari matriks input
+                    for (int i = 0; i < n2; i++) {
+                        for (int j = 0; j < m2; j++) {
+                            dataX2.data[i][j] = matriks.data[i][j];
+                        }
+                        y2.data[i][0] = matriks.data[i][m2];
+                    }
+
+                    // Tanyakan derajat polinomial
+                    System.out.print("Masukkan derajat polinomial: ");
+                    int derajat2 = scanner.nextInt();
+
+                    // Hitung regresi
+                    PolynomialFeatures pf2 = Regresi_Polinomial_Helper.buatMatriksX(dataX2, derajat2);
+                    Matriks beta2 = Regresi_Polinomial_Berganda.regresiPolinomial(pf2, y2);
+
+                    // Tampilkan langkah-langkah
+                    System.out.println("\n=== HASIL REGRESI POLINOMIAL BERGANDA ===");
+                    for (String step : Regresi_Polinomial_Berganda.steps) {
+                        System.out.println(step);
+                    }
+
+                    // Simpan hasil untuk opsi simpan file
+                    hasil = beta2;
+
+                    // Loop prediksi
+                    while (true) {
+                        System.out.print("\nIngin menghitung nilai prediksi? (y/n): ");
+                        String pilihPrediksi = scanner.next();
+                        if (pilihPrediksi.equalsIgnoreCase("n")) break;
+
+                        double[] xt = new double[m2];
+                        System.out.println("Masukkan nilai variabel prediksi:");
+                        for (int j = 0; j < m2; j++) {
+                            System.out.printf("x%d: ", j + 1);
+                            String input = scanner.next().replace(',', '.');
+                            xt[j] = Double.parseDouble(input);
+                        }
+
+                        double yPred = Regresi_Polinomial_Berganda.prediksi(beta2, pf2.monomials, xt);
+                        System.out.printf("Hasil prediksi: ŷ = %.6f%n", yPred);
+                    }
+                    break;
+
                 default:
                     System.out.println("Pilihan salah!");
                     break;

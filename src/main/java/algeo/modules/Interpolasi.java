@@ -5,9 +5,7 @@ import java.util.List;
 
 public class Interpolasi {
 
-    // =========================
-    // Interpolasi Polinomial
-    // =========================
+
     public static EliminationResult Interpolasi_Polinomial(Matriks titik2) {
         List<String> steps = new ArrayList<>();
         steps.add("=== INTERPOLASI POLINOMIAL ===");
@@ -44,7 +42,7 @@ public class Interpolasi {
         return new EliminationResult(Jawaban, steps, "Interpolasi Polinomial Berganda");
     }
 
-    public static double Nilai_Interpolasi_Polinomial(Matriks titik2, double x) {
+    public static double nilaiInterpolasiPolinomial(Matriks titik2, double x) {
         EliminationResult hasil = Interpolasi_Polinomial(titik2);
 
         double[] coefArray = hasil.hasil.getColArray(0);
@@ -67,10 +65,8 @@ public class Interpolasi {
         return jawaban;
     }
 
-    // =========================
-    // Interpolasi Spline Bezier
-    // =========================
-    public static EliminationResult Interpolasi_Spline_Bezier(Matriks titik2) {
+
+    public static EliminationResult interpolasiSplinaBezier(Matriks titik2) {
         List<String> steps = new ArrayList<>();
 
         int n = titik2.getRow() - 1;
