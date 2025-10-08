@@ -8,9 +8,8 @@ public class Interpolasi {
     // =========================
     // Interpolasi Polinomial
     // =========================
-    public static EliminationResult Interpolasi_Polinomial(Matriks titik2) {
+    public static EliminationResult interpolasiPolinomial(Matriks titik2) {
         List<String> steps = new ArrayList<>();
-        steps.add("=== INTERPOLASI POLINOMIAL ===");
 
         Matriks matriks = new Matriks(titik2.getRow(), titik2.getRow() + 1);
 
@@ -70,7 +69,7 @@ public class Interpolasi {
     // =========================
     // Interpolasi Spline Bezier
     // =========================
-    public static EliminationResult Interpolasi_Spline_Bezier(Matriks titik2) {
+    public static EliminationResult interpolasiSplineBezier(Matriks titik2) {
         List<String> steps = new ArrayList<>();
 
         int n = titik2.getRow() - 1;
