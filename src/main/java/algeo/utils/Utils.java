@@ -3,162 +3,592 @@ package algeo.utils;
 import algeo.modules.Matriks;
 import java.util.Scanner;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Date;
 
+ 
 public class Utils {
-    private static Scanner globalScanner = new Scanner(System.in);
 
-    public static Matriks makeMatriks() {
-        System.out.print("Masukkan jumlah baris: ");
-        int baris = globalScanner.nextInt();
+    // ===== KONVERSI STRING KE DOUBLE =====
+    public static double parseAngka(String input) throws NumberFormatException {
+        input = input.trim();
+        input = input.replace(",", ".");
 
-        System.out.print("Masukkan jumlah kolom: ");
-        int kolom = globalScanner.nextInt();
+        if (input.contains("/")) {
+            String[] pecahan = input.split("/");
+            if (pecahan.length != 2) throw new NumberFormatException();
+            double pembilang = Double.parseDouble(pecahan[0]);
+            double penyebut = Double.parseDouble(pecahan[1]);
+            if (penyebut == 0) throw new NumberFormatException("Penyebut tidak boleh 0");
+            return pembilang / penyebut;
+        }
 
-        Matriks matriks_baru = new Matriks(baris, kolom);
-        System.out.print("\nMasukkan elemen-elemen matriks: \n");
-        for (int i = 0; i < baris; i++) {
-            for (int j = 0; j < kolom; j++) {
-                System.out.print("Elemen [" + i + "][" + j + "]: ");
-                matriks_baru.data[i][j] = globalScanner.nextDouble();
+        return Double.parseDouble(input);
+    }
+
+    // ===== INPUT MANUAL MATRIKS =====
+    public static Matriks inputManualMatriks(Scanner sc) {
+        System.out.println("\n=== Input Matriks ===");
+
+        int row = 0, col = 0;
+        while (true) {
+            try {
+                System.out.print("Masukkan jumlah baris: ");
+                row = Integer.parseInt(sc.nextLine().trim());
+                if (row <= 0) throw new NumberFormatException();
+
+                System.out.print("Masukkan jumlah kolom: ");
+                col = Integer.parseInt(sc.nextLine().trim());
+                if (col <= 1) throw new NumberFormatException();
+
+                break;
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Masukkan bilangan bulat positif yang valid!");
             }
         }
 
-        return matriks_baru;
+        double[][] data = new double[row][col];
+        System.out.println("\nMasukkan elemen-elemen matriks (pisahkan dengan spasi):");
+        System.out.println("Contoh baris: 1 -1 2 -1 5/2\n");
+
+        for (int i = 0; i < row; i++) {
+            while (true) {
+                System.out.print("Baris " + (i + 1) + ": ");
+                String line = sc.nextLine().trim();
+
+                String[] tokens = line.split("\\s+");
+                if (tokens.length != col) {
+                    System.out.println("Jumlah elemen tidak sesuai! Harus ada " + col + " elemen.");
+                    continue;
+                }
+
+                try {
+                    for (int j = 0; j < col; j++) {
+                        data[i][j] = parseAngka(tokens[j]);
+                    }
+                    break;
+                }
+                catch (NumberFormatException e) {
+                    System.out.println("Input tidak valid! Pastikan angka dalam format benar (misal 2/3, 0.75, atau 0,5).");
+                }
+            }
+        }
+
+        return new Matriks(row, col);
     }
 
-    public static Matriks readFiles(String path_string) {
-        Path file_path = Path.of(path_string);
+    // ===== INPUT MATRIKS DARI BERKAS .TXT =====
+    public static Matriks inputMatriksDariFile(Scanner sc) {
+        System.out.println("\n=== Input Matriks dari Berkas (.txt) ===");
+        System.out.print("Masukkan path atau nama file (contoh: data.txt): ");
+        String filePath = sc.nextLine().trim();
+
+        Path path = Path.of(filePath);
+        if (!Files.exists(path)) {
+            System.out.println("File tidak ditemukan: " + filePath);
+            return null;
+        }
+
         try {
-            String content = Files.readString(file_path).trim();
-
-            content = content.replace(',', '.');
-
-            String[] rows = content.split("\n");
-
-            if (rows.length == 0 || rows[0].trim().isEmpty()) {
-                System.out.println("File kosong atau tidak berisi data yang valid.");
+            List<String> lines = Files.readAllLines(path);
+            if (lines.isEmpty()) {
+                System.out.println("File kosong!");
                 return null;
             }
 
-            String[] first_rows_cols = rows[0].trim().split("\\s+");
-            int num_rows = rows.length;
-            int num_cols = first_rows_cols.length;
+            int row = lines.size();
+            String[] firstRow = lines.get(0).trim().split("\\s+");
+            int col = firstRow.length;
 
-            double[][] data = new double[num_rows][num_cols];
+            double[][] data = new double[row][col];
 
-            for (int i = 0; i < num_rows; i++) {
-                String[] elements = rows[i].trim().split("\\s+");
+            for (int i = 0; i < row; i++) {
+                String line = lines.get(i).trim();
+                if (line.isEmpty()) continue;
 
-                if (elements.length != num_cols) {
-                    System.out.println("Jumlah kolom tidak konsisten pada baris " + (i + 1));
-                    return null;
-                }
-
-                for (int j = 0; j < num_cols; j++) {
-                    try {
-                        // Cek apakah dalam format pecahan (misal: 3/4)
-                        if (elements[j].contains("/")) {
-                            String[] fraction = elements[j].split("/");
-                            if (fraction.length == 2) {
-                                double numerator = Double.parseDouble(fraction[0]);
-                                double denominator = Double.parseDouble(fraction[1]);
-                                if (denominator == 0) {
-                                    System.out.println(
-                                            "Error: Pembagian dengan nol pada baris " + (i + 1) + ", kolom " + (j + 1));
-                                    return null;
-                                }
-                                data[i][j] = numerator / denominator;
-                            } else {
-                                System.out.println(
-                                        "Format pecahan tidak valid pada baris " + (i + 1) + ", kolom " + (j + 1));
-                                return null;
-                            }
-                        } else {
-                            data[i][j] = Double.parseDouble(elements[j]);
-                        }
-                    } catch (NumberFormatException e) {
-                        System.out.println("Format angka tidak valid pada baris " + (i + 1) + ", kolom " + (j + 1)
-                                + ": " + elements[j]);
-                        return null;
-                    }
+                String[] tokens = line.split("\\s+");
+                for (int j = 0; j < col; j++) {
+                    data[i][j] = parseAngka(tokens[j]);
                 }
             }
-            return new Matriks(data);
-        } catch (IOException e) {
-            System.out.println("File tidak ditemukan: " + path_string);
+
+            System.out.println("Matriks berhasil dibaca dari file!\n");
+            return new Matriks(row, col);
+
+        }
+        catch (IOException e) {
+            System.out.println("Terjadi kesalahan saat membaca file: " + e.getMessage());
+            return null;
+        }
+        catch (NumberFormatException e) {
+            System.out.println("Format angka dalam file tidak valid! Pastikan angka menggunakan format benar (misal 2/3, 0.5, atau 0,5).");
             return null;
         }
     }
 
-    public static void writeToFile(String nama_file, String nama_folder, String hasil) {
-        try {
-            String project_path = new File("").getAbsolutePath();
-            Path output_path = Path.of(project_path, nama_folder);
+    // ===== INPUT TITIK INTERPOLASI (MANUAL) =====
+    public static Matriks inputTitikInterpolasiManual(Scanner sc) {
+        System.out.println("\n=== Input Titik-titik Sampel untuk Interpolasi ===");
 
-            if (!Files.exists(output_path)) {
-                Files.createDirectories(output_path);
+        int n = 0;
+        while (true) {
+            try {
+                System.out.print("Masukkan jumlah titik sampel: ");
+                n = Integer.parseInt(sc.nextLine().trim());
+                if (n < 2) {
+                    System.out.println("Minimal harus ada 2 titik untuk interpolasi!");
+                    continue;
+                }
+                break;
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Masukkan bilangan bulat yang valid!");
+            }
+        }
+
+        double[][] data = new double[n][2];
+        System.out.println("\nMasukkan pasangan titik (x y) satu per satu:");
+        System.out.println("Contoh: 1 2.5  atau  2/3 1,5\n");
+
+        for (int i = 0; i < n; i++) {
+            while (true) {
+                System.out.print("Titik ke-" + (i + 1) + " (x y): ");
+                String line = sc.nextLine().trim();
+                String[] tokens = line.split("\\s+");
+                if (tokens.length != 2) {
+                    System.out.println("Harus terdiri dari dua nilai (x dan y)!");
+                    continue;
+                }
+                try {
+                    double x = parseAngka(tokens[0]);
+                    double y = parseAngka(tokens[1]);
+                    data[i][0] = x;
+                    data[i][1] = y;
+                    break;
+                }
+                catch (NumberFormatException e) {
+                    System.out.println("Input tidak valid! Gunakan format angka yang benar (misal 1,5 atau 2/3).");
+                }
+            }
+        }
+
+        return new Matriks(n, 2);
+    }
+
+    // ===== INPUT TITIK INTERPOLASI DARI BERKAS .TXT =====
+    public static Matriks inputTitikInterpolasiDariFile(Scanner sc) {
+        System.out.println("\n=== Input Titik-titik Interpolasi dari Berkas (.txt) ===");
+        System.out.print("Masukkan path atau nama file (contoh: interpolasi_data.txt): ");
+        String filePath = sc.nextLine().trim();
+
+        Path path = Path.of(filePath);
+        if (!Files.exists(path)) {
+            System.out.println("File tidak ditemukan: " + filePath);
+            return null;
+        }
+
+        try {
+            var lines = Files.readAllLines(path);
+            if (lines.isEmpty()) {
+                System.out.println("File kosong!");
+                return null;
             }
 
-            Path file = output_path.resolve(nama_file);
-            Files.writeString(file, hasil);
+            List<String> validLines = new ArrayList<>();
+            for (String line : lines) {
+                if (!line.trim().isEmpty()) validLines.add(line.trim());
+            }
 
-            System.out.println("Hasil berhasil disimpan ke: " + file.toString());
-        } catch (Exception e) {
-            System.out.println("Error saat menyimpan file: " + e.getMessage());
+            int n = validLines.size();
+            double[][] data = new double[n][2];
+
+            for (int i = 0; i < n; i++) {
+                String[] tokens = validLines.get(i).split("\\s+");
+                if (tokens.length != 2) {
+                    System.out.println("Baris ke-" + (i + 1) + " tidak valid (harus 2 nilai: x y)");
+                    return null;
+                }
+                data[i][0] = parseAngka(tokens[0]);
+                data[i][1] = parseAngka(tokens[1]);
+            }
+
+            System.out.println("Berhasil membaca " + n + " titik sampel dari file!\n");
+            return new Matriks(n, 2);
+
+        }
+        catch (IOException e) {
+            System.out.println("Terjadi kesalahan saat membaca file: " + e.getMessage());
+            return null;
+        }
+        catch (NumberFormatException e) {
+            System.out.println("Format angka dalam file tidak valid! Pastikan semua elemen dalam format benar (misal 2/3, 0.75, atau 0,5).");
+            return null;
         }
     }
 
-    public static void writeMatriksToFile(String nama_file, String nama_folder, int operasi, Matriks matriks) {
+    // ===== STRUCT UNTUK REGRESI =====
+    public static class RegresiInput {
+        public Matriks dataX;
+        public Matriks y;
+        public int derajat;
+
+        public RegresiInput(Matriks dataX, Matriks y, int derajat) {
+            this.dataX = dataX;
+            this.y = y;
+            this.derajat = derajat;
+        }
+    }
+
+    // ===== INPUT MANUAL REGRESI POLINOMIAL BERGANDA =====
+    public static RegresiInput inputManualRegresi(Scanner sc) {
+        System.out.println("\n=== Input Manual Regresi Polinomial Berganda ===");
+
+        int n = 0, k = 0, derajat = 0;
+
+        while (true) {
+            try {
+                System.out.print("Masukkan jumlah titik sampel (n): ");
+                n = Integer.parseInt(sc.nextLine().trim());
+                if (n <= 0) throw new NumberFormatException();
+                break;
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Masukkan bilangan bulat positif yang valid!");
+            }
+        }
+
+        while (true) {
+            try {
+                System.out.print("Masukkan jumlah variabel independen (k, maksimal 5): ");
+                k = Integer.parseInt(sc.nextLine().trim());
+                if (k <= 0 || k > 5) throw new NumberFormatException();
+                break;
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Masukkan angka antara 1 hingga 5!");
+            }
+        }
+
+        while (true) {
+            try {
+                System.out.print("Masukkan derajat regresi (m): ");
+                derajat = Integer.parseInt(sc.nextLine().trim());
+                if (derajat < 0) throw new NumberFormatException();
+                break;
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Masukkan derajat regresi yang valid (>= 0)!");
+            }
+        }
+
+        double[][] dataX = new double[n][k];
+        double[][] dataY = new double[n][1];
+
+        System.out.println("\nMasukkan titik-titik sampel (x1 x2 ... xk y):");
+        System.out.println("Contoh: 3 4.5 2/3 (jika k=2 berarti x1=3, x2=4.5, y=2/3)\n");
+
+        for (int i = 0; i < n; i++) {
+            while (true) {
+                System.out.print("Titik ke-" + (i + 1) + ": ");
+                String line = sc.nextLine().trim();
+                if (line.isEmpty()) {
+                    System.out.println("Baris tidak boleh kosong!");
+                    continue;
+                }
+
+                String[] tokens = line.split("\\s+");
+                if (tokens.length != k + 1) {
+                    System.out.println("Jumlah elemen harus " + (k + 1) + " (k variabel + 1 nilai y)");
+                    continue;
+                }
+
+                try {
+                    for (int j = 0; j < k; j++) {
+                        dataX[i][j] = parseAngka(tokens[j]);
+                    }
+                    dataY[i][0] = parseAngka(tokens[k]);
+                    break;
+                } catch (NumberFormatException e) {
+                    System.out.println("Format angka tidak valid. Gunakan format seperti 2/3, 0.75, atau 1,25");
+                }
+            }
+        }
+
+        System.out.println("\nData berhasil dibaca!");
+        System.out.println("Jumlah titik: " + n + ", Jumlah variabel: " + k + ", Derajat: " + derajat);
+        return new RegresiInput(new Matriks(dataX), new Matriks(dataY), derajat);
+    }
+
+    // ===== INPUT REGRESI POLINOMIAL BERGANDA DARI FILE .TXT =====
+    public static RegresiInput inputRegresiDariFile(Scanner sc) {
+        System.out.println("\n=== Input Regresi Polinomial Berganda dari File (.txt) ===");
+        System.out.print("Masukkan path atau nama file (contoh: data/regresi_1.txt): ");
+        String filePath = sc.nextLine().trim();
+
+        Path path = Path.of(filePath);
+        if (!Files.exists(path)) {
+            System.out.println("File tidak ditemukan: " + filePath);
+            return null;
+        }
+
         try {
-            String folder_path = new File("").getAbsolutePath();
-            Path path = Path.of(folder_path, nama_folder);
+            List<String> lines = Files.readAllLines(path);
 
-            if (!Files.exists(path)) {
-                Files.createDirectories(path);
+            List<String> validLines = new ArrayList<>();
+            for (String line : lines) {
+                if (!line.trim().isEmpty()) validLines.add(line.trim());
             }
 
-            Path file = path.resolve(nama_file);
-
-            if (matriks == null) {
-                String errorMsg = "";
-                switch (operasi) {
-                    case 3:
-                        errorMsg = "Matriks tidak memiliki inverse.\n";
-                        break;
-                    case 4:
-                        errorMsg = "Matriks tidak memiliki interpolasi polinomial.\n";
-                        break;
-                    case 5:
-                        errorMsg = "Matriks tidak memiliki interpolasi Spline Bezier.\n";
-                        break;
-                    default:
-                        errorMsg = "Operasi gagal atau matriks tidak valid.\n";
-                        break;
-                }
-                Files.writeString(file, errorMsg);
-            } else {
-                StringBuilder hasil_builder = new StringBuilder();
-                for (int i = 0; i < matriks.getRow(); i++) {
-                    for (int j = 0; j < matriks.getCol(); j++) {
-                        hasil_builder.append(String.format("%.3f", matriks.data[i][j]));
-                        if (j < matriks.getCol() - 1) {
-                            hasil_builder.append(" ");
-                        }
-                    }
-                    if (i < matriks.getRow() - 1) {
-                        hasil_builder.append("\n");
-                    }
-                }
-                String hasil_final = hasil_builder.toString();
-
-                Files.writeString(file, hasil_final);
+            if (validLines.isEmpty()) {
+                System.out.println("File kosong!");
+                return null;
             }
-            System.out.println("Hasil berhasil disimpan ke: " + file.toString());
-        } catch (Exception e) {
-            System.out.println("Error saat menyimpan file: " + e.getMessage());
+
+            String derajatLine = validLines.get(validLines.size() - 1);
+            int derajat;
+            try {
+                derajat = Integer.parseInt(derajatLine);
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Baris terakhir harus berupa derajat (bilangan bulat).");
+                return null;
+            }
+
+            int n = validLines.size() - 1;
+            if (n <= 0) {
+                System.out.println("File tidak berisi data titik sampel!");
+                return null;
+            }
+
+            String[] firstTokens = validLines.get(0).split("\\s+");
+            if (firstTokens.length < 2) {
+                System.out.println("Format file tidak valid! Setiap baris harus memiliki minimal 2 nilai (x dan y).");
+                return null;
+            }
+            int k = firstTokens.length - 1;
+
+            double[][] dataX = new double[n][k];
+            double[][] dataY = new double[n][1];
+
+            for (int i = 0; i < n; i++) {
+                String[] tokens = validLines.get(i).split("\\s+");
+                if (tokens.length != k + 1) {
+                    System.out.println("Baris ke-" + (i + 1) + " memiliki jumlah elemen berbeda dari baris pertama!");
+                    return null;
+                }
+
+                for (int j = 0; j < k; j++) {
+                    dataX[i][j] = parseAngka(tokens[j]);
+                }
+                dataY[i][0] = parseAngka(tokens[k]);
+            }
+
+            System.out.println("Berhasil membaca file regresi!");
+            System.out.println("Jumlah titik sampel: " + n + ", Jumlah variabel: " + k + ", Derajat: " + derajat);
+            return new RegresiInput(new Matriks(dataX), new Matriks(dataY), derajat);
+
+        }
+        catch (IOException e) {
+            System.out.println("Terjadi kesalahan saat membaca file: " + e.getMessage());
+            return null;
+        }
+        catch (NumberFormatException e) {
+            System.out.println("Format angka dalam file tidak valid! Gunakan format seperti 2/3, 0.75, atau 1,25.");
+            return null;
+        }
+    }
+
+     public static void writeSPLToFile(String metode, Matriks input, String hasilSPL, String baseFilename) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("=== HASIL PENYELESAIAN SISTEM PERSAMAAN LINIER ===\n\n");
+        sb.append("Metode penyelesaian: ").append(metode).append("\n\n");
+
+        sb.append("Input matriks augmented:\n");
+        for (int i = 0; i < input.getRow(); i++) {
+            for (int j = 0; j < input.getCol(); j++) {
+                sb.append(String.format("%.3f", input.data[i][j])).append("\t");
+            }
+            sb.append("\n");
+        }
+
+        sb.append("\nHasil SPL:\n").append(hasilSPL).append("\n");
+
+        try {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
+
+            File file = new File("output/" + filename);
+            try (PrintWriter out = new PrintWriter(file)) {
+                out.print(sb.toString());
+            }
+
+            System.out.println("Hasil SPL berhasil disimpan ke file: output/" + filename);
+        }
+        catch (Exception e) {
+            System.out.println("Gagal menyimpan hasil ke file: " + e.getMessage());
+        }
+    }
+
+    public static void writeDeterminantToFile(String metode, Matriks input, double hasil, String baseFilename) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("=== HASIL PERHITUNGAN DETERMINAN ===\n\n");
+        sb.append("Metode: ").append(metode).append("\n\n");
+
+        sb.append("Input matriks:\n");
+        for (int i = 0; i < input.getRow(); i++) {
+            for (int j = 0; j < input.getCol(); j++) {
+                sb.append(String.format("%.3f", input.data[i][j])).append("\t");
+            }
+            sb.append("\n");
+        }
+
+        sb.append("\nHasil determinan:\n");
+        sb.append(String.format("det(A) = %.3f\n", hasil));
+
+        try {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
+
+            File file = new File("output/" + filename);
+            try (PrintWriter out = new PrintWriter(file)) {
+                out.print(sb.toString());
+            }
+
+            System.out.println("Hasil determinan berhasil disimpan ke file: output/" + filename);
+        }
+        catch (Exception e) {
+            System.out.println("Gagal menyimpan hasil determinan ke file: " + e.getMessage());
+        }
+    }
+
+    public static void writeInverseToFile(String metode, Matriks input, Matriks hasil, String baseFilename) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("=== HASIL PERHITUNGAN MATRIKS BALIKAN ===\n\n");
+        sb.append("Metode: ").append(metode).append("\n\n");
+
+        sb.append("Input matriks:\n");
+        for (int i = 0; i < input.getRow(); i++) {
+            for (int j = 0; j < input.getCol(); j++) {
+                sb.append(String.format("%.3f", input.data[i][j])).append("\t");
+            }
+            sb.append("\n");
+        }
+
+        if (hasil != null) {
+            sb.append("\nMatriks balikan (A⁻¹):\n");
+            for (int i = 0; i < hasil.getRow(); i++) {
+                for (int j = 0; j < hasil.getCol(); j++) {
+                    sb.append(String.format("%.3f", hasil.data[i][j])).append("\t");
+                }
+                sb.append("\n");
+            }
+        } else {
+            sb.append("\nMatriks tidak memiliki invers (singular).\n");
+        }
+
+        try {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
+
+            File file = new File("output/" + filename);
+            try (PrintWriter out = new PrintWriter(file)) {
+                out.print(sb.toString());
+            }
+
+            System.out.println("Hasil matriks balikan berhasil disimpan ke file: output/" + filename);
+        }
+        catch (Exception e) {
+            System.out.println("Gagal menyimpan hasil matriks balikan ke file: " + e.getMessage());
+        }
+    }
+
+    public static void writeInterpolasiToFile(String metode, Matriks titik2, String persamaan) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("=== HASIL INTERPOLASI ===\n\n");
+        sb.append("Metode: ").append(metode).append("\n\n");
+
+        sb.append("Titik sampel (x, y):\n");
+        for (int i = 0; i < titik2.getRow(); i++) {
+            double x = titik2.data[i][0];
+            double y = titik2.data[i][1];
+            sb.append(String.format("(%.3f, %.3f)\n", x, y));
+        }
+
+        double minX = titik2.data[0][0];
+        double maxX = titik2.data[0][0];
+        for (int i = 1; i < titik2.getRow(); i++) {
+            if (titik2.data[i][0] < minX) minX = titik2.data[i][0];
+            if (titik2.data[i][0] > maxX) maxX = titik2.data[i][0];
+        }
+        sb.append("\nDomain interpolasi: [").append(String.format("%.3f", minX)).append(", ").append(String.format("%.3f", maxX)).append("]\n");
+
+        sb.append("\nPersamaan hasil:\n");
+        sb.append(persamaan).append("\n");
+
+        try {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String filename = "hasil_interpolasi_" + timestamp + ".txt";
+
+            File file = new File("output/" + filename);
+            try (PrintWriter out = new PrintWriter(file)) {
+                out.print(sb.toString());
+            }
+
+            System.out.println("Hasil interpolasi berhasil disimpan ke file: output/" + filename);
+        }
+        catch (Exception e) {
+            System.out.println("Gagal menyimpan hasil interpolasi ke file: " + e.getMessage());
+        }
+    }
+
+    public static void saveRegresiToFile(Matriks dataX, Matriks y, String persamaan) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("=== HASIL REGRESI POLINOMIAL BERGANDA ===\n\n");
+
+        sb.append("Input yang digunakan:\n");
+        sb.append(String.format("%-15s", "y"));
+        for (int j = 0; j < dataX.getCol(); j++) {
+            sb.append(String.format("%-15s", "x" + (j + 1)));
+        }
+        sb.append("\n");
+
+        for (int i = 0; i < dataX.getRow(); i++) {
+            sb.append(String.format("%-15.3f", y.data[i][0]));
+            for (int j = 0; j < dataX.getCol(); j++) {
+                sb.append(String.format("%-15.3f", dataX.data[i][j]));
+            }
+            sb.append("\n");
+        }
+
+        sb.append("\nPersamaan hasil:\n");
+        sb.append(persamaan).append("\n");
+
+        try {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String filename = "hasil_regresi_" + timestamp + ".txt";
+
+            File file = new File("output/" + filename);
+            try (PrintWriter out = new PrintWriter(file)) {
+                out.print(sb.toString());
+            }
+
+            System.out.println("Hasil regresi berhasil disimpan ke file: output/" + filename);
+        }
+        catch (Exception e) {
+            System.out.println("Gagal menyimpan hasil regresi ke file: " + e.getMessage());
         }
     }
 }
