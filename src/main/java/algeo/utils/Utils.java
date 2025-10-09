@@ -406,7 +406,7 @@ public class Utils {
         }
     }
 
-     public static void writeSPLToFile(String metode, Matriks input, String hasilSPL, String baseFilename) {
+    public static void writeSPLToFile(String baseFilename, String folderName, String metode, Matriks input, String[] hasilSPL) {
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== HASIL PENYELESAIAN SISTEM PERSAMAAN LINIER ===\n\n");
@@ -420,25 +420,28 @@ public class Utils {
             sb.append("\n");
         }
 
-        sb.append("\nHasil SPL:\n").append(hasilSPL).append("\n");
+        sb.append("\nHasil SPL:\n");
+        for (String line : hasilSPL) {
+            sb.append(line).append("\n");
+        }
 
         try {
             String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
             String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
+            File file = new File(folderName + "/" + filename);
 
-            File file = new File("output/" + filename);
             try (PrintWriter out = new PrintWriter(file)) {
                 out.print(sb.toString());
             }
 
-            System.out.println("Hasil SPL berhasil disimpan ke file: output/" + filename);
-        }
-        catch (Exception e) {
+            System.out.println("Hasil SPL berhasil disimpan ke file: " + folderName + "/" + filename);
+        } catch (Exception e) {
             System.out.println("Gagal menyimpan hasil ke file: " + e.getMessage());
         }
     }
 
-    public static void writeDeterminantToFile(String metode, Matriks input, double hasil, String baseFilename) {
+
+    public static void writeDeterminantToFile(String baseFilename, String folderName, String metode, Matriks input, double hasil) {
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== HASIL PERHITUNGAN DETERMINAN ===\n\n");
@@ -458,20 +461,19 @@ public class Utils {
         try {
             String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
             String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
+            File file = new File(folderName + "/" + filename);
 
-            File file = new File("output/" + filename);
             try (PrintWriter out = new PrintWriter(file)) {
                 out.print(sb.toString());
             }
 
-            System.out.println("Hasil determinan berhasil disimpan ke file: output/" + filename);
-        }
-        catch (Exception e) {
+            System.out.println("Hasil determinan berhasil disimpan ke file: " + folderName + "/" + filename);
+        } catch (Exception e) {
             System.out.println("Gagal menyimpan hasil determinan ke file: " + e.getMessage());
         }
     }
 
-    public static void writeInverseToFile(String metode, Matriks input, Matriks hasil, String baseFilename) {
+    public static void writeInverseToFile(String baseFilename, String folderName, String metode, Matriks input, Matriks hasil) {
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== HASIL PERHITUNGAN MATRIKS BALIKAN ===\n\n");
@@ -501,19 +503,26 @@ public class Utils {
             String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
             String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
 
-            File file = new File("output/" + filename);
+            File file = new File(folderName + "/" + filename);
             try (PrintWriter out = new PrintWriter(file)) {
                 out.print(sb.toString());
             }
 
-            System.out.println("Hasil matriks balikan berhasil disimpan ke file: output/" + filename);
-        }
-        catch (Exception e) {
+            System.out.println("Hasil matriks balikan berhasil disimpan ke file: " + folderName + "/" + filename);
+        } catch (Exception e) {
             System.out.println("Gagal menyimpan hasil matriks balikan ke file: " + e.getMessage());
         }
     }
 
-    public static void writeInterpolasiToFile(String metode, Matriks titik2, String persamaan) {
+    public static void writeInterpolationToFile(
+            String baseFilename,
+            String folderName,
+            String metode,
+            Matriks titik2,
+            double[] coefficients,
+            double xMin,
+            double xMax) {
+
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== HASIL INTERPOLASI ===\n\n");
@@ -526,68 +535,110 @@ public class Utils {
             sb.append(String.format("(%.3f, %.3f)\n", x, y));
         }
 
-        double minX = titik2.data[0][0];
-        double maxX = titik2.data[0][0];
-        for (int i = 1; i < titik2.getRow(); i++) {
-            if (titik2.data[i][0] < minX) minX = titik2.data[i][0];
-            if (titik2.data[i][0] > maxX) maxX = titik2.data[i][0];
-        }
-        sb.append("\nDomain interpolasi: [").append(String.format("%.3f", minX)).append(", ").append(String.format("%.3f", maxX)).append("]\n");
+        sb.append("\nDomain interpolasi: [")
+            .append(String.format("%.3f", xMin))
+            .append(", ")
+            .append(String.format("%.3f", xMax))
+            .append("]\n");
 
         sb.append("\nPersamaan hasil:\n");
-        sb.append(persamaan).append("\n");
+        sb.append("f(x) = ");
+
+        for (int i = 0; i < coefficients.length; i++) {
+            double coef = coefficients[i];
+            if (i > 0) sb.append(coef >= 0 ? " + " : " - ");
+            sb.append(String.format("%.3f", Math.abs(coef)));
+            if (i > 0) sb.append("*x^").append(i);
+        }
+        sb.append("\n");
 
         try {
             String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-            String filename = "hasil_interpolasi_" + timestamp + ".txt";
+            String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
 
-            File file = new File("output/" + filename);
+            File file = new File(folderName + "/" + filename);
             try (PrintWriter out = new PrintWriter(file)) {
                 out.print(sb.toString());
             }
 
-            System.out.println("Hasil interpolasi berhasil disimpan ke file: output/" + filename);
+            System.out.println("Hasil interpolasi berhasil disimpan ke file: " + folderName + "/" + filename);
         }
         catch (Exception e) {
             System.out.println("Gagal menyimpan hasil interpolasi ke file: " + e.getMessage());
         }
     }
 
-    public static void saveRegresiToFile(Matriks dataX, Matriks y, String persamaan) {
+    public static void writeBezierToFile(
+            String baseFilename,
+            String folderName,
+            Matriks controlPoints) {
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("=== HASIL INTERPOLASI SPLINE BEZIER ===\n\n");
+        sb.append("Titik kontrol internal:\n");
+
+        for (int i = 0; i < controlPoints.getRow(); i++) {
+            double x = controlPoints.data[i][0];
+            double y = controlPoints.data[i][1];
+            sb.append(String.format("C%d = (%.3f, %.3f)\n", (i + 1), x, y));
+        }
+
+        try {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
+
+            File file = new File(folderName + "/" + filename);
+            try (PrintWriter out = new PrintWriter(file)) {
+                out.print(sb.toString());
+            }
+
+            System.out.println("Hasil Bezier berhasil disimpan ke file: " + folderName + "/" + filename);
+        }
+        catch (Exception e) {
+            System.out.println("Gagal menyimpan hasil Bezier ke file: " + e.getMessage());
+        }
+    }
+
+    public static void writeRegressionToFile(String baseFilename, String folderName, Matriks input_data, int degree, double[] coefficients) {
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== HASIL REGRESI POLINOMIAL BERGANDA ===\n\n");
 
         sb.append("Input yang digunakan:\n");
-        sb.append(String.format("%-15s", "y"));
-        for (int j = 0; j < dataX.getCol(); j++) {
-            sb.append(String.format("%-15s", "x" + (j + 1)));
-        }
-        sb.append("\n");
-
-        for (int i = 0; i < dataX.getRow(); i++) {
-            sb.append(String.format("%-15.3f", y.data[i][0]));
-            for (int j = 0; j < dataX.getCol(); j++) {
-                sb.append(String.format("%-15.3f", dataX.data[i][j]));
+        for (int i = 0; i < input_data.getRow(); i++) {
+            for (int j = 0; j < input_data.getCol(); j++) {
+                sb.append(String.format("%.3f", input_data.data[i][j])).append("\t");
             }
             sb.append("\n");
         }
 
+        sb.append("\nDerajat polinomial: ").append(degree).append("\n");
+
         sb.append("\nPersamaan hasil:\n");
-        sb.append(persamaan).append("\n");
+
+        sb.append("y = ");
+        for (int i = 0; i < coefficients.length; i++) {
+            double coef = coefficients[i];
+            if (i > 0) {
+                sb.append(coef >= 0 ? " + " : " - ");
+            }
+            sb.append(String.format("%.3f", Math.abs(coef)));
+            if (i > 0) sb.append("*x^").append(i);
+        }
+        sb.append("\n");
 
         try {
             String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-            String filename = "hasil_regresi_" + timestamp + ".txt";
+            String filename = baseFilename.replace(".txt", "") + "_" + timestamp + ".txt";
 
-            File file = new File("output/" + filename);
+            File file = new File(folderName + "/" + filename);
             try (PrintWriter out = new PrintWriter(file)) {
                 out.print(sb.toString());
             }
 
-            System.out.println("Hasil regresi berhasil disimpan ke file: output/" + filename);
-        }
-        catch (Exception e) {
+            System.out.println("Hasil regresi berhasil disimpan ke file: " + folderName + "/" + filename);
+        } catch (Exception e) {
             System.out.println("Gagal menyimpan hasil regresi ke file: " + e.getMessage());
         }
     }
