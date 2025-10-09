@@ -8,9 +8,8 @@ import algeo.modules.PolynomialFeatures;
 import algeo.modules.Regresi_Polinomial_Berganda;
 import algeo.modules.Regresi_Polinomial_Helper;
 import algeo.modules.Sistem_Persamaan_Linier;
-import algeo.modules.Regresi_Polinomial_Berganda;
-import algeo.modules.Regresi_Polinomial_Helper;
-import algeo.modules.PolynomialFeatures;
+import algeo.modules.EliminationResult;
+import algeo.modules.Method;
 import algeo.utils.Utils;
 
 import java.util.InputMismatchException;
@@ -124,12 +123,12 @@ public class App {
             if (input_type != null && !input_type.isEmpty()) {
                 System.out.println("Format: " + input_type);
             }
-            matriks = Utils.makeMatriks();
+            matriks = Utils.inputManualMatriks(scanner); //here
         } else if (inputMode == 2) {
             System.out.println("\n--- Input dari File ---");
-            System.out.print("Masukkan path file (contoh: " + example_file + "): ");
-            String path = scanner.nextLine();
-            matriks = Utils.readFiles(path);
+            //System.out.print("Masukkan path file (contoh: " + example_file + "): ");
+            //String path = scanner.nextLine();
+            matriks = Utils.inputMatriksDariFile(scanner); //here
         } else {
             System.out.println("Pilihan input tidak valid!");
             return null;
@@ -341,9 +340,26 @@ public class App {
         // Pilih input
         int inputMode = menuInput();
 
-        Matriks points = Utils.inputPoints("test/polinomial_1.txt", 10, 3);
+        // here Matriks points = Utils.inputPoints("test/polinomial_1.txt", 10, 3);
+        Matriks points = null;
+
+        if (inputMode == 1) {
+            // Input manual
+            points = Utils.inputTitikInterpolasiManual(scanner);
+        } else if (inputMode == 2) {
+            // Input dari file
+            points = Utils.inputTitikInterpolasiDariFile(scanner);
+        } else {
+            System.out.println("Mode input tidak valid!");
+            return;
+        }
+
         if (points == null)
             return;
+
+        // Matriks points = Utils.inputTitikInterpolasiManual(scanner);
+        // if (points == null)
+        //     return;
 
         // Tampilkan input
         System.out.println("\n" + "-".repeat(60));
@@ -428,7 +444,23 @@ public class App {
         // Pilih input
         int inputMode = menuInput();
 
-        Matriks points = Utils.inputPoints("test/bezier_1.txt", 10, 3);
+        //Matriks points = Utils.inputPoints("test/bezier_1.txt", 10, 3);
+        Matriks points = null;
+
+        if (inputMode == 1) {
+            points = Utils.inputTitikInterpolasiManual(scanner);
+        }
+        else if (inputMode == 2) {
+            points = Utils.inputTitikInterpolasiDariFile(scanner);
+        }
+        else {
+            System.out.println("✗ Mode input tidak valid!");
+            return;
+        }
+
+        if (points == null)
+            return;
+
         if (points == null)
             return;
 
@@ -488,31 +520,41 @@ public class App {
         System.out.println("REGRESI POLINOMIAL BERGANDA");
         System.out.println("═".repeat(60));
 
-        // Input data regresi
-        Object[] result = inputRegressionData("test/regresi_1.txt");
-        if (result == null)
+        // Pilih mode input: 1 = manual, 2 = file
+        int inputMode = menuInput();
+
+        Utils.RegresiInput input = null;
+        if (inputMode == 1) {
+            input = Utils.inputManualRegresi(scanner);
+        } else if (inputMode == 2) {
+            input = Utils.inputRegresiDariFile(scanner);
+        } else {
+            System.out.println("Mode input tidak valid!");
             return;
+        }
 
-        Matriks data = (Matriks) result[0];
-        int degree = (Integer) result[1];
+        if (input == null) return; // gagal baca input
 
-        // Validasi
-        int numVars = data.getCol() - 1;
+        Matriks dataX = input.dataX;
+        Matriks y = input.y;
+        int degree = input.derajat;
+
+        // Validasi ukuran
+        int numVars = dataX.getCol();
+        int numSamples = dataX.getRow();
+
         if (numVars > 3) {
             System.out.println("Jumlah variabel maksimal 3!");
             return;
         }
-
         if (numVars < 1) {
             System.out.println("Minimal 1 variabel!");
             return;
         }
-
         if (degree > 4) {
             System.out.println("Derajat maksimal 4!");
             return;
         }
-
         if (degree < 1) {
             System.out.println("Derajat minimal 1!");
             return;
@@ -523,21 +565,12 @@ public class App {
         System.out.println("Data Regresi:");
         System.out.println("Jumlah variabel: " + numVars);
         System.out.println("Derajat polinom: " + degree);
-        System.out.println("Jumlah sampel: " + data.getRow());
-        System.out.println("\nData:");
-        data.printMatriks();
+        System.out.println("Jumlah sampel: " + numSamples);
+        System.out.println("\nMatriks X:");
+        dataX.printMatriks();
+        System.out.println("\nMatriks y:");
+        y.printMatriks();
         System.out.println("-".repeat(60));
-
-        // Pisahkan X dan y dari data
-        Matriks dataX = new Matriks(data.getRow(), numVars);
-        Matriks y = new Matriks(data.getRow(), 1);
-
-        for (int i = 0; i < data.getRow(); i++) {
-            for (int j = 0; j < numVars; j++) {
-                dataX.data[i][j] = data.data[i][j];
-            }
-            y.data[i][0] = data.data[i][numVars]; // kolom terakhir = y
-        }
 
         // Proses regresi
         System.out.println("\n" + "═".repeat(60));
@@ -547,7 +580,7 @@ public class App {
         Regresi_Polinomial_Berganda.steps.clear();
         Matriks beta = Regresi_Polinomial_Berganda.regresiPolinomial(dataX, y, degree);
 
-        // Tampilkan langkah-langkah
+        // Tampilkan langkah-langkah (jika ada)
         for (String langkah : Regresi_Polinomial_Berganda.steps) {
             System.out.println(langkah);
         }
@@ -557,7 +590,7 @@ public class App {
             return;
         }
 
-        // Ambil polynomial features untuk mendapatkan monomials
+        // Ambil polynomial features untuk membangun persamaan
         PolynomialFeatures pf = Regresi_Polinomial_Helper.buatMatriksX(dataX, degree);
 
         // Tampilkan hasil
@@ -578,13 +611,10 @@ public class App {
         if (prediksi == 1) {
             while (true) {
                 System.out.print("\nMasukkan nilai variabel (format: x1 x2 ... xn) atau ketik 'selesai': ");
-                String input = scanner.nextLine().trim();
+                String line = scanner.nextLine().trim();
+                if (line.equalsIgnoreCase("selesai")) break;
 
-                if (input.equalsIgnoreCase("selesai")) {
-                    break;
-                }
-
-                String[] parts = input.split("\\s+");
+                String[] parts = line.split("\\s+");
                 if (parts.length != numVars) {
                     System.out.println("✗ Harus memasukkan " + numVars + " nilai variabel!");
                     continue;
@@ -607,16 +637,16 @@ public class App {
                         System.out.println(langkah);
                     }
                     System.out.println("-".repeat(60));
-
                 } catch (NumberFormatException e) {
                     System.out.println("✗ Format angka tidak valid!");
                 }
             }
         }
 
-        // Simpan hasil
-        // simpanHasilRegresi();
+        // Simpan hasil (gunakan matriks X, derajat, dan koefisien)
+        simpanHasilRegresi(dataX, degree, beta.getColArray(0));
     }
+
 
     // === FUNGSI SIMPAN HASIL ===
     private static void simpanHasilSPL(String metode, Matriks input, String solusi) {
