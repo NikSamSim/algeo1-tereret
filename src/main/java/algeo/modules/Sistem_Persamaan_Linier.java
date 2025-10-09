@@ -142,7 +142,7 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung determinan utama
-        double detA = Determinan.determinanReduksi(A);
+        double detA = Determinan.determinanReduksiSilent(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik.";
         }
@@ -159,7 +159,7 @@ public class Sistem_Persamaan_Linier {
             for (int j = 0; j < n; j++) {
                 Ai.data[j][i] = b[j];
             }
-            detAi[i] = Determinan.determinanReduksi(Ai);
+            detAi[i] = Determinan.determinanReduksiSilent(Ai);
             sb.append("\ndet(A[").append(i + 1).append("]) = ").append(String.format("%.3f", detAi[i]));
         }
 
@@ -185,13 +185,13 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Hitung determinan
-        double detA = Determinan.determinanReduksi(A);
+        double detA = Determinan.determinanReduksiSilent(A);
         if (Math.abs(detA) < 1e-9) {
             return "Determinan nol, SPL tidak memiliki solusi unik (matriks singular).";
         }
 
         // Hitung invers menggunakan Gauss-Jordan
-        Matriks Ainv = Matriks_Balikan.balikanEliminasi(A);
+        Matriks Ainv = Matriks_Balikan.balikanEliminasiSilent(A);
         if (Ainv == null) {
             return "Gagal menghitung invers matriks. SPL tidak dapat diselesaikan dengan metode ini.";
         }
@@ -261,10 +261,11 @@ public class Sistem_Persamaan_Linier {
         }
 
         // Simbol parameter
-        char paramName = 'r';
         String[] expr = new String[nVar];
+        int paramIndex = 1;
         for (int j : freeVars) {
-            expr[j] = String.valueOf(paramName++);
+            expr[j] = "s" + paramIndex;
+            paramIndex++;
         }
 
         // Hitung ekspresi
@@ -297,10 +298,9 @@ public class Sistem_Persamaan_Linier {
         for (int j = 0; j < nVar; j++) {
             result.append("\nx").append(j + 1).append(" = ").append(expr[j]);
         }
-        result.append("dengan ");
-        paramName = 'r';
+        result.append("\ndengan ");
         for (int idx = 0; idx < freeVars.size(); idx++) {
-            result.append((char) (paramName + idx)).append(" ∈ R");
+            result.append("s").append(idx + 1).append(" ∈ R");
             if (idx < freeVars.size() - 1)
                 result.append(", ");
         }

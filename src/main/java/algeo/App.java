@@ -28,7 +28,7 @@ public class App {
             int operasi = menuOperasi();
 
             if (operasi == 7) {
-                System.out.println("\n✓ Terima kasih telah menggunakan program ini. Sampai jumpa!");
+                System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
                 scanner.close();
                 return;
             }
@@ -66,7 +66,7 @@ public class App {
 
             int lanjut = getIntInput();
             if (lanjut != 1) {
-                System.out.println("\n✓ Terima kasih telah menggunakan program ini. Sampai jumpa!");
+                System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
                 scanner.close();
                 return;
             }
@@ -119,16 +119,20 @@ public class App {
         Matriks matriks = null;
 
         if (inputMode == 1) {
-            System.out.println("\n--- Input Manual ---");
+            System.out.println("\n" + "-".repeat(60));
+            System.out.println("INPUT MANUAL");
+            System.out.println("-".repeat(60));
             if (input_type != null && !input_type.isEmpty()) {
                 System.out.println("Format: " + input_type);
             }
-            matriks = Utils.inputManualMatriks(scanner); //here
+            matriks = Utils.inputManualMatriks(scanner); // here
         } else if (inputMode == 2) {
-            System.out.println("\n--- Input dari File ---");
-            //System.out.print("Masukkan path file (contoh: " + example_file + "): ");
-            //String path = scanner.nextLine();
-            matriks = Utils.inputMatriksDariFile(scanner); //here
+            System.out.println("\n" + "-".repeat(60));
+            System.out.println("INPUT DARI FILE");
+            System.out.println("-".repeat(60));
+            // System.out.print("Masukkan path file (contoh: " + example_file + "): ");
+            // String path = scanner.nextLine();
+            matriks = Utils.inputMatriksDariFile(scanner); // here
         } else {
             System.out.println("Pilihan input tidak valid!");
             return null;
@@ -170,7 +174,7 @@ public class App {
         System.out.println("\n" + "-".repeat(60));
         System.out.println("Matriks SPL (Augmented):");
         matriks.printMatriks();
-        System.out.println("-".repeat(60));
+        System.out.println("-".repeat(60) + "\n");
 
         // Proses sesuai metode
         String hasil_spl = "";
@@ -213,7 +217,7 @@ public class App {
         }
 
         // Tampilkan hasil
-        System.out.println("\n" + "-".repeat(60));
+        System.out.println("-".repeat(60));
         System.out.println("HASIL PENYELESAIAN SPL");
         System.out.println("-".repeat(60));
         System.out.println(hasil_spl);
@@ -254,7 +258,7 @@ public class App {
 
         // Tampilkan input
         System.out.println("\n" + "-".repeat(60));
-        System.out.println("Matriks Anda:");
+        System.out.println("Matriks Awal:");
         matriks.printMatriks();
         System.out.println("-".repeat(60));
 
@@ -308,7 +312,7 @@ public class App {
 
         // Tampilkan input
         System.out.println("\n" + "-".repeat(60));
-        System.out.println("Matriks Anda:");
+        System.out.println("Matriks Awal:");
         matriks.printMatriks();
         System.out.println("-".repeat(60));
 
@@ -359,7 +363,7 @@ public class App {
 
         // Matriks points = Utils.inputTitikInterpolasiManual(scanner);
         // if (points == null)
-        //     return;
+        // return;
 
         // Tampilkan input
         System.out.println("\n" + "-".repeat(60));
@@ -444,16 +448,14 @@ public class App {
         // Pilih input
         int inputMode = menuInput();
 
-        //Matriks points = Utils.inputPoints("test/bezier_1.txt", 10, 3);
+        // Matriks points = Utils.inputPoints("test/bezier_1.txt", 10, 3);
         Matriks points = null;
 
         if (inputMode == 1) {
             points = Utils.inputTitikInterpolasiManual(scanner);
-        }
-        else if (inputMode == 2) {
+        } else if (inputMode == 2) {
             points = Utils.inputTitikInterpolasiDariFile(scanner);
-        }
-        else {
+        } else {
             System.out.println("✗ Mode input tidak valid!");
             return;
         }
@@ -533,7 +535,8 @@ public class App {
             return;
         }
 
-        if (input == null) return; // gagal baca input
+        if (input == null)
+            return; // gagal baca input
 
         Matriks dataX = input.dataX;
         Matriks y = input.y;
@@ -612,7 +615,8 @@ public class App {
             while (true) {
                 System.out.print("\nMasukkan nilai variabel (format: x1 x2 ... xn) atau ketik 'selesai': ");
                 String line = scanner.nextLine().trim();
-                if (line.equalsIgnoreCase("selesai")) break;
+                if (line.equalsIgnoreCase("selesai"))
+                    break;
 
                 String[] parts = line.split("\\s+");
                 if (parts.length != numVars) {
@@ -646,7 +650,6 @@ public class App {
         // Simpan hasil (gunakan matriks X, derajat, dan koefisien)
         simpanHasilRegresi(dataX, degree, beta.getColArray(0));
     }
-
 
     // === FUNGSI SIMPAN HASIL ===
     private static void simpanHasilSPL(String metode, Matriks input, String solusi) {

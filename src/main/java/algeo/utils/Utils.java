@@ -57,7 +57,7 @@ public class Utils {
             }
         }
 
-        double[][] data = new double[row][col];
+        Matriks matriks = new Matriks(row, col);
         System.out.println("\nMasukkan elemen-elemen matriks (pisahkan dengan spasi):");
         System.out.println("Contoh baris: 1 -1 2 -1 5/2\n");
 
@@ -74,7 +74,7 @@ public class Utils {
 
                 try {
                     for (int j = 0; j < col; j++) {
-                        data[i][j] = parseAngka(tokens[j]);
+                        matriks.data[i][j] = parseAngka(tokens[j]);
                     }
                     break;
                 } catch (NumberFormatException e) {
@@ -84,7 +84,7 @@ public class Utils {
             }
         }
 
-        return new Matriks(row, col);
+        return matriks;
     }
 
     // ===== INPUT MATRIKS DARI BERKAS .TXT =====
@@ -110,7 +110,7 @@ public class Utils {
             String[] firstRow = lines.get(0).trim().split("\\s+");
             int col = firstRow.length;
 
-            double[][] data = new double[row][col];
+            Matriks matriks = new Matriks(row, col);
 
             for (int i = 0; i < row; i++) {
                 String line = lines.get(i).trim();
@@ -119,12 +119,12 @@ public class Utils {
 
                 String[] tokens = line.split("\\s+");
                 for (int j = 0; j < col; j++) {
-                    data[i][j] = parseAngka(tokens[j]);
+                    matriks.data[i][j] = parseAngka(tokens[j]);
                 }
             }
 
-            System.out.println("Matriks berhasil dibaca dari file!\n");
-            return new Matriks(row, col);
+            System.out.println("Matriks berhasil dibaca dari file!");
+            return matriks;
 
         } catch (IOException e) {
             System.out.println("Terjadi kesalahan saat membaca file: " + e.getMessage());
@@ -155,7 +155,7 @@ public class Utils {
             }
         }
 
-        double[][] data = new double[n][2];
+        Matriks matriks = new Matriks(n, 2);
         System.out.println("\nMasukkan pasangan titik (x y) satu per satu:");
         System.out.println("Contoh: 1 2.5  atau  2/3 1,5\n");
 
@@ -171,8 +171,8 @@ public class Utils {
                 try {
                     double x = parseAngka(tokens[0]);
                     double y = parseAngka(tokens[1]);
-                    data[i][0] = x;
-                    data[i][1] = y;
+                    matriks.data[i][0] = x;
+                    matriks.data[i][1] = y;
                     break;
                 } catch (NumberFormatException e) {
                     System.out.println("Input tidak valid! Gunakan format angka yang benar (misal 1,5 atau 2/3).");
@@ -180,7 +180,7 @@ public class Utils {
             }
         }
 
-        return new Matriks(n, 2);
+        return matriks;
     }
 
     // ===== INPUT TITIK INTERPOLASI DARI BERKAS .TXT =====
@@ -209,7 +209,7 @@ public class Utils {
             }
 
             int n = validLines.size();
-            double[][] data = new double[n][2];
+            Matriks matriks = new Matriks(n, 2);
 
             for (int i = 0; i < n; i++) {
                 String[] tokens = validLines.get(i).split("\\s+");
@@ -217,12 +217,12 @@ public class Utils {
                     System.out.println("Baris ke-" + (i + 1) + " tidak valid (harus 2 nilai: x y)");
                     return null;
                 }
-                data[i][0] = parseAngka(tokens[0]);
-                data[i][1] = parseAngka(tokens[1]);
+                matriks.data[i][0] = parseAngka(tokens[0]);
+                matriks.data[i][1] = parseAngka(tokens[1]);
             }
 
             System.out.println("Berhasil membaca " + n + " titik sampel dari file!\n");
-            return new Matriks(n, 2);
+            return matriks;
 
         } catch (IOException e) {
             System.out.println("Terjadi kesalahan saat membaca file: " + e.getMessage());

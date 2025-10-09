@@ -4,12 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Method {
-    
 
     // Eliminasi Gauss → REF
     public static EliminationResult gauss(Matriks M) {
         List<String> steps = new ArrayList<>();
         int rowM = 0, colM = 0;
+
+        System.out.println("-".repeat(60));
+        System.out.println("ELIMINASI GAUSS");
+        System.out.println("-".repeat(60));
 
         while (rowM < M.getRow() && colM < M.getCol()) {
             // Cari pivot
@@ -60,6 +63,10 @@ public class Method {
         // Jalankan Gauss untuk dapatkan REF
         EliminationResult gaussRes = gauss(M);
         List<String> steps = new ArrayList<>(gaussRes.langkah);
+
+        System.out.println("-".repeat(60));
+        System.out.println("ELIMINASI GAUSS-JORDAN");
+        System.out.println("-".repeat(60));
 
         // Eliminasi ke atas
         for (int i = M.getRow() - 1; i >= 0; i--) {

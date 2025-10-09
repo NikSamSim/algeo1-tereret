@@ -347,13 +347,13 @@ public class Matriks {
         Matriks matriks_kofaktor = new Matriks(n, n);
 
         // Hitung kofaktor untuk setiap elemen
-        System.out.println("\nPerhitungan Kofaktor:\n");
+        System.out.println("\nPerhitungan Kofaktor:");
 
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 double tanda = Math.pow(-1, i + j);
                 Matriks minor = Matriks.subMatriks(matriks, i, j);
-                double detMinor = Determinan.determinanKofaktor(minor);
+                double detMinor = Determinan.determinanReduksiSilent(minor);
                 double kof = tanda * detMinor;
 
                 System.out.printf("C[%d][%d]:\n", i, j);
