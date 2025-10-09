@@ -26,23 +26,14 @@ public class Regresi_Polinomial_Berganda {
         steps.add("Matriks X^T * X:");
         steps.add(XTX.toString());
 
-        // Invers dari X^T * X
-        Matriks XTXInv = Matriks_Balikan.balikanEliminasi(XTX);
-        if (XTXInv == null) {
-            steps.add("Invers (X^T * X)^-1: Tidak bisa dihitung (matriks singular)");
-            return null;
-        }
-        steps.add("Invers (X^T * X)^-1:");
-        steps.add(XTXInv.toString());
-
         // X^T * y
         Matriks XTy = Matriks.multiply(XT, y);
         steps.add("Matriks X^T * y:");
         steps.add(XTy.toString());
 
-        // beta = (X^T X)^(-1) * X^T * y
-        Matriks beta = Matriks.multiply(XTXInv, XTy);
-        steps.add("Koefisien beta:");
+        // Solve beta dengan Gauss-Jordan
+        Matriks beta = solveBeta(XTX, XTy);
+        steps.add("Koefisien beta (Gauss-Jordan):");
         steps.add(beta.toString());
 
         // Print Persamaan
@@ -65,7 +56,7 @@ public class Regresi_Polinomial_Berganda {
             double coef = beta.data[i][0];
             int[] eksponen = monomials.get(i);
 
-            if (coef == 0)
+            if (Math.abs(coef) < 1e-12)
                 continue;
 
             if (sb.length() > 6 && coef > 0) {
@@ -132,6 +123,60 @@ public class Regresi_Polinomial_Berganda {
         steps.add(sbPrediksi.toString());
 
         return yt;
+    }
+
+    // ------------------ Gauss-Jordan Solver ------------------
+    public static Matriks solveBeta(Matriks A, Matriks B) {
+        int n = A.getRow();
+        Matriks AB = new Matriks(n, n + 1);
+
+        // Gabungkan A|B
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                AB.data[i][j] = A.data[i][j];
+            }
+            AB.data[i][n] = B.data[i][0];
+        }
+
+        // Gauss-Jordan elimination
+        for (int i = 0; i < n; i++) {
+            // Pivot
+            double pivot = AB.data[i][i];
+            if (Math.abs(pivot) < 1e-12) {
+                // Cari baris non-zero
+                for (int k = i + 1; k < n; k++) {
+                    if (Math.abs(AB.data[k][i]) > 1e-12) {
+                        double[] tmp = AB.data[i];
+                        AB.data[i] = AB.data[k];
+                        AB.data[k] = tmp;
+                        pivot = AB.data[i][i];
+                        break;
+                    }
+                }
+            }
+
+            // Normalize pivot
+            for (int j = 0; j <= n; j++) {
+                AB.data[i][j] /= pivot;
+            }
+
+            // Eliminasi baris lain
+            for (int k = 0; k < n; k++) {
+                if (k == i) continue;
+                double factor = AB.data[k][i];
+                for (int j = 0; j <= n; j++) {
+                    AB.data[k][j] -= factor * AB.data[i][j];
+                }
+            }
+        }
+
+        // Ambil beta dari kolom terakhir
+        Matriks beta = new Matriks(n, 1);
+        for (int i = 0; i < n; i++) {
+            beta.data[i][0] = AB.data[i][n];
+        }
+
+        return beta;
     }
 
 }
