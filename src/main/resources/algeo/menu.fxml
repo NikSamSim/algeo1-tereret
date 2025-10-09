@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15.0" alignment="CENTER" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="algeo.MenuController" prefWidth="400.0" prefHeight="400.0">
+    <Button fx:id="splButton" text="Sistem Persamaan Linear" onAction="#handleSPL" minWidth="250.0">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Button>
+    <Button fx:id="determinanButton" text="Determinan Matriks" onAction="#handleDeterminan" minWidth="250.0">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Button>
+    <Button fx:id="inversButton" text="Invers Matriks" onAction="#handleInvers" minWidth="250.0">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Button>
+    <Button fx:id="interpolasiButton" text="Interpolasi" onAction="#handleInterpolasi" minWidth="250.0">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Button>
+    <Button fx:id="regresiButton" text="Regresi Polinomial Berganda" onAction="#handleRegresi" minWidth="250.0">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Button>
+    <Button fx:id="keluarButton" text="Keluar" onAction="#handleKeluar" minWidth="250.0">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Button>
+</VBox>

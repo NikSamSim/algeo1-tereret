@@ -1,0 +1,21 @@
+package algeo.modules;
+
+public class ModuleContoh {
+
+    public ModuleContoh() {
+        System.out.println("Objek ModuleContoh berhasil dibuat!");
+    }
+
+    public void halo() {
+        System.out.println("Halo dari ModuleContoh!");
+    }
+
+    public String getPesan() {
+        return "Hai dari modul contoh!";
+    }
+
+    // Contoh fungsi lain yang bisa kamu ubah nanti
+    public int tambah(int a, int b) {
+        return a + b;
+    }
+}
