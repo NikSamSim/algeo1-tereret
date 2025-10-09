@@ -5,10 +5,12 @@ import java.util.List;
 
 public class Interpolasi {
 
-    // =========================
-    // Interpolasi Polinomial
-    // =========================
+    // ===== INTERPOLASI POLINOMIAL =====
     public static EliminationResult interpolasiPolinomial(Matriks titik2) {
+        System.out.println("\n" + "═".repeat(60));
+        System.out.println("INTERPOLASI POLINOMIAL");
+        System.out.println("═".repeat(60));
+
         List<String> steps = new ArrayList<>();
 
         Matriks matriks = new Matriks(titik2.getRow(), titik2.getRow() + 1);
@@ -66,10 +68,11 @@ public class Interpolasi {
         return jawaban;
     }
 
-    // =========================
-    // Interpolasi Spline Bezier
-    // =========================
+    // ===== INTERPOLASI SPLINE BEZIER =====
     public static EliminationResult interpolasiSplineBezier(Matriks titik2) {
+        System.out.println("\n" + "═".repeat(60));
+        System.out.println("INTERPOLASI SPLINE BEZIER");
+        System.out.println("═".repeat(60));
         List<String> steps = new ArrayList<>();
 
         int n = titik2.getRow() - 1;

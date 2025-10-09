@@ -9,11 +9,9 @@ import algeo.modules.Regresi_Polinomial_Berganda;
 import algeo.modules.Regresi_Polinomial_Helper;
 import algeo.modules.Sistem_Persamaan_Linier;
 import algeo.modules.EliminationResult;
-import algeo.modules.Method;
 import algeo.utils.Utils;
 
 import java.util.InputMismatchException;
-import java.util.List;
 import java.util.Scanner;
 
 public class App {
@@ -27,7 +25,7 @@ public class App {
         while (true) {
             int operasi = menuOperasi();
 
-            if (operasi == 7) {
+            if (operasi == 6) {
                 System.out.println("\nTerima kasih telah menggunakan program ini. Sampai jumpa!");
                 scanner.close();
                 return;
@@ -45,12 +43,9 @@ public class App {
                     prosesInvers();
                     break;
                 case 4:
-                    prosesInterpolasiPolinomial();
+                    prosesInterpolasi();
                     break;
                 case 5:
-                    prosesInterpolasiBezier();
-                    break;
-                case 6:
                     prosesRegresi();
                     break;
                 default:
@@ -82,11 +77,10 @@ public class App {
         System.out.println("1. Sistem Persamaan Linear (SPL)");
         System.out.println("2. Determinan Matriks");
         System.out.println("3. Invers Matriks");
-        System.out.println("4. Interpolasi Polinomial");
-        System.out.println("5. Interpolasi Splina Bézier Kubik");
-        System.out.println("6. Regresi Polinomial Berganda");
-        System.out.println("7. Keluar");
-        System.out.print("Masukkan pilihan Anda (1-7): ");
+        System.out.println("4. Interpolasi");
+        System.out.println("5. Regresi Polinomial Berganda");
+        System.out.println("6. Keluar");
+        System.out.print("Masukkan pilihan Anda (1-6): ");
 
         return getIntInput();
     }
@@ -148,9 +142,9 @@ public class App {
     // === PEMROSESAN TIAP OPERASI ===
 
     private static void prosesSPL() {
-        System.out.println("\n" + "+".repeat(60));
+        System.out.println("\n\n" + "═".repeat(60));
         System.out.println("SISTEM PERSAMAAN LINEAR (SPL)");
-        System.out.println("+".repeat(60));
+        System.out.println("═".repeat(60));
 
         // Pilih metode
         String[] metodeList = {
@@ -181,18 +175,31 @@ public class App {
         String namaMetode = metodeList[metode - 1];
 
         if (metode == 1) {
+            System.out.println("═".repeat(60));
+            System.out.println("SPL DENGAN METODE ELIMINASI GAUSS");
+            System.out.println("═".repeat(60));
             Sistem_Persamaan_Linier.SPLResult hasil = Sistem_Persamaan_Linier.solveGauss(matriks);
             for (String langkah : hasil.langkah) {
                 System.out.println(langkah);
             }
             hasil_spl = hasil.solusi;
         } else if (metode == 2) {
+            System.out.println("═".repeat(60));
+            System.out.println("SPL DENGAN METODE ELIMINASI GAUSS-JORDAN");
+            System.out.println("═".repeat(60));
             Sistem_Persamaan_Linier.SPLResult hasil = Sistem_Persamaan_Linier.solveGaussJordan(matriks);
             for (String langkah : hasil.langkah) {
                 System.out.println(langkah);
             }
             hasil_spl = hasil.solusi;
         } else if (metode == 3 || metode == 4) {
+            System.out.println("═".repeat(60));
+            if (metode == 3) {
+                System.out.println("SPL DENGAN KAIDAH CRAMER");
+            } else {
+                System.out.println("SPL DENGAN METODE MATRIKS BALIKAN");
+            }
+            System.out.println("═".repeat(60));
             // Pisahkan A dan b
             if (matriks.getRow() != matriks.getCol() - 1) {
                 System.out.println(namaMetode + " hanya untuk SPL dengan jumlah persamaan = jumlah variabel!");
@@ -217,11 +224,11 @@ public class App {
         }
 
         // Tampilkan hasil
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         System.out.println("HASIL PENYELESAIAN SPL");
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         System.out.println(hasil_spl);
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
 
         // Tanya simpan
         simpanHasilSPL(namaMetode, matriks, hasil_spl);
@@ -229,7 +236,7 @@ public class App {
 
     // PEMROSESAN DETERMINAN
     private static void prosesDeterminan() {
-        System.out.println("\n" + "═".repeat(60));
+        System.out.println("\n\n" + "═".repeat(60));
         System.out.println("DETERMINAN MATRIKS");
         System.out.println("═".repeat(60));
 
@@ -273,18 +280,18 @@ public class App {
         }
 
         // Tampilkan hasil
-        System.out.println("\n" + "-".repeat(60));
+        System.out.println("\n" + "─".repeat(60));
         System.out.println("HASIL DETERMINAN");
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         System.out.printf("det(A) = %.3f\n", result);
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
 
         // Tanya simpan
         simpanHasilDeterminan(namaMetode, matriks, result);
     }
 
     private static void prosesInvers() {
-        System.out.println("\n" + "═".repeat(60));
+        System.out.println("\n\n" + "═".repeat(60));
         System.out.println("INVERS MATRIKS");
         System.out.println("═".repeat(60));
 
@@ -327,20 +334,46 @@ public class App {
         }
 
         // Tampilkan hasil
-        System.out.println("\n" + "-".repeat(60));
+        System.out.println("\n" + "─".repeat(60));
         System.out.println("HASIL INVERS MATRIKS");
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         hasil.printMatriks();
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         // Tanya simpan
         simpanHasilInvers(namaMetode, matriks, hasil);
     }
 
-    private static void prosesInterpolasiPolinomial() {
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("INTERPOLASI POLINOMIAL");
+    private static void prosesInterpolasi() {
+        System.out.println("\n\n" + "═".repeat(60));
+        System.out.println("INTERPOLASI");
         System.out.println("═".repeat(60));
 
+        // Pilih jenis interpolasi
+        String[] jenisInterpolasi = {
+                "Interpolasi Polinomial",
+                "Interpolasi Splina Bézier Kubik"
+        };
+
+        System.out.println("\n" + "-".repeat(60));
+        System.out.println("PILIH JENIS INTERPOLASI");
+        System.out.println("-".repeat(60));
+        for (int i = 0; i < jenisInterpolasi.length; i++) {
+            System.out.println((i + 1) + ". " + jenisInterpolasi[i]);
+        }
+        System.out.print("Masukkan pilihan Anda (1-2): ");
+
+        int jenis = getIntInput();
+
+        if (jenis == 1) {
+            prosesInterpolasiPolinomial();
+        } else if (jenis == 2) {
+            prosesInterpolasiBezier();
+        } else {
+            System.out.println("Pilihan tidak valid!");
+        }
+    }
+
+    private static void prosesInterpolasiPolinomial() {
         // Pilih input
         int inputMode = menuInput();
 
@@ -389,12 +422,12 @@ public class App {
         double[] coefficients = result.hasil.getColArray(0);
 
         // Tampilkan hasil
-        System.out.println("\n" + "-".repeat(60));
+        System.out.println("\n" + "─".repeat(60));
         System.out.println("HASIL INTERPOLASI POLINOMIAL");
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         System.out.println("Persamaan Polinomial:");
         System.out.println(Matriks.toPolynomialString(coefficients));
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
 
         // Domain interpolasi
         double xMin = points.data[0][0];
@@ -406,7 +439,7 @@ public class App {
                 xMax = points.data[i][0];
         }
         System.out.printf("Domain Interpolasi: [%.3f, %.3f]\n", xMin, xMax);
-        System.out.println("═".repeat(60));
+        System.out.println("─".repeat(60));
 
         // Tanya apakah mau evaluasi di titik tertentu
         System.out.println("\n" + "-".repeat(60));
@@ -431,7 +464,7 @@ public class App {
                     System.out.println("-".repeat(60));
 
                 } catch (NumberFormatException e) {
-                    System.out.println("✗ Input tidak valid!");
+                    System.out.println("Input tidak valid!");
                 }
             }
         }
@@ -441,10 +474,6 @@ public class App {
     }
 
     private static void prosesInterpolasiBezier() {
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("INTERPOLASI POLINOMIAL BERGANDA");
-        System.out.println("═".repeat(60));
-
         // Pilih input
         int inputMode = menuInput();
 
@@ -456,24 +485,21 @@ public class App {
         } else if (inputMode == 2) {
             points = Utils.inputTitikInterpolasiDariFile(scanner);
         } else {
-            System.out.println("✗ Mode input tidak valid!");
+            System.out.println("Mode input tidak valid!");
             return;
         }
-
-        if (points == null)
-            return;
 
         if (points == null)
             return;
 
         // Validasi jumlah titik
         if (points.getRow() > 10) {
-            System.out.println("✗ Error: Jumlah titik maksimal 10!");
+            System.out.println("Jumlah titik maksimal 10!");
             return;
         }
 
         if (points.getRow() < 3) {
-            System.out.println("✗ Error: Minimal 3 titik untuk interpolasi Bézier!");
+            System.out.println("Minimal 3 titik untuk interpolasi Bézier!");
             return;
         }
 
@@ -502,15 +528,15 @@ public class App {
         Matriks control_points = hasil_bezier.hasil;
 
         // Tampilkan hasil
-        System.out.println("\n" + "-".repeat(60));
+        System.out.println("\n" + "─".repeat(60));
         System.out.println("HASIL INTERPOLASI SPLINA BÉZIER KUBIK");
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         System.out.println("\nTitik-titik Kontrol Internal:");
         for (int i = 0; i < control_points.getRow(); i++) {
             System.out.printf("B%d = (%.3f, %.3f)\n",
                     i + 1, control_points.data[i][0], control_points.data[i][1]);
         }
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
 
         // Simpan hasil
         simpanHasilBezier(control_points);
@@ -518,10 +544,6 @@ public class App {
 
     // PROSES REGRESI
     private static void prosesRegresi() {
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("REGRESI POLINOMIAL BERGANDA");
-        System.out.println("═".repeat(60));
-
         // Pilih mode input: 1 = manual, 2 = file
         int inputMode = menuInput();
 
@@ -537,6 +559,10 @@ public class App {
 
         if (input == null)
             return; // gagal baca input
+
+        System.out.println("\n\n" + "═".repeat(60));
+        System.out.println("REGRESI POLINOMIAL BERGANDA");
+        System.out.println("═".repeat(60));
 
         Matriks dataX = input.dataX;
         Matriks y = input.y;
@@ -597,14 +623,14 @@ public class App {
         PolynomialFeatures pf = Regresi_Polinomial_Helper.buatMatriksX(dataX, degree);
 
         // Tampilkan hasil
-        System.out.println("\n" + "-".repeat(60));
+        System.out.println("\n" + "─".repeat(60));
         System.out.println("HASIL REGRESI POLINOMIAL BERGANDA");
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
         System.out.println("Persamaan Regresi:");
         System.out.println(Regresi_Polinomial_Berganda.buildPersamaan(beta, pf.monomials));
         System.out.println("\nKoefisien Beta:");
         beta.printMatriks();
-        System.out.println("-".repeat(60));
+        System.out.println("─".repeat(60));
 
         // Tanya apakah mau prediksi
         System.out.println("\n" + "-".repeat(60));
@@ -632,7 +658,6 @@ public class App {
 
                     // Prediksi
                     Regresi_Polinomial_Berganda.steps.clear();
-                    double yt = Regresi_Polinomial_Berganda.prediksi(beta, pf.monomials, xt);
 
                     System.out.println("\n" + "-".repeat(60));
                     System.out.println("HASIL PREDIKSI:");
