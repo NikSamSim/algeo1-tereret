@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="605.0" prefWidth="386.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="algeo.gui.controller.SPLController">
+   <top>
+      <AnchorPane prefHeight="150.0" prefWidth="386.0" BorderPane.alignment="CENTER" />
+   </top>
+   <bottom>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+   </bottom>
+   <center>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button layoutX="124.0" layoutY="70.0" mnemonicParsing="false" text="Eliminasi Gauss-Jordan" onAction="#gunakanGaussJordan"/>
+            <Button layoutX="145.0" layoutY="23.0" mnemonicParsing="false" text="Eliminasi Gauss" onAction="#gunakanGauss"/>
+            <Button layoutX="146.0" layoutY="115.0" mnemonicParsing="false" text="Kaidah Cramer" onAction="#gunakanCramer"/>
+            <Button layoutX="147.0" layoutY="161.0" mnemonicParsing="false" text="Metode Invers" onAction="#gunakanInvers"/>
+            <Button layoutX="163.0" layoutY="215.0" mnemonicParsing="false" text="Kembali" onAction="#kembaliKeMenu"/>
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>
