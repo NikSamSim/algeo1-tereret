@@ -245,6 +245,9 @@ public class App {
                         System.out.println(step);
                     }
 
+                    // Tampilkan galat per baris (%Error)
+                    Regresi_Polinomial_Berganda.cekGalatPerBaris(dataX2, y2, beta2, pf2.monomials);
+
                     // Simpan hasil untuk opsi simpan file
                     hasil = beta2;
 
@@ -265,9 +268,10 @@ public class App {
                         double yPred = Regresi_Polinomial_Berganda.prediksi(beta2, pf2.monomials, xt);
                         System.out.printf("Hasil prediksi: ŷ = %.6f%n", yPred);
                     }
+                    
+                    break;
 
 
-    break;
 
                 default:
                     System.out.println("Pilihan salah!");

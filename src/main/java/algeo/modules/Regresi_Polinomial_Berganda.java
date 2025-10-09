@@ -5,6 +5,45 @@ import java.util.List;
 
 public class Regresi_Polinomial_Berganda {
 
+    public static void cekGalatPerBaris(Matriks dataX, Matriks y, Matriks beta, List<int[]> monomials) {
+        System.out.println("\n=== CEK GALAT PER BARIS ===");
+        double totalGalatKuadrat = 0.0;
+        double totalPersenGalat = 0.0;
+
+        System.out.printf("%-8s %-12s %-12s %-12s %-12s\n",
+                "Baris", "y_asli", "y_pred", "Galat", "%Error");
+        System.out.println("-----------------------------------------------------------");
+
+        for (int i = 0; i < dataX.getRow(); i++) {
+            // Ambil baris ke-i sebagai input x1, x2, ...
+            double[] xt = new double[dataX.getCol()];
+            for (int j = 0; j < dataX.getCol(); j++) {
+                xt[j] = dataX.data[i][j];
+            }
+
+            // Hitung prediksi dan galat
+            double y_pred = prediksi(beta, monomials, xt);
+            double y_asli = y.data[i][0];
+            double galat = y_asli - y_pred;
+            double galatKuadrat = galat * galat;
+            totalGalatKuadrat += galatKuadrat;
+
+            double persenGalat = Math.abs(galat / y_asli) * 100.0;
+            totalPersenGalat += persenGalat;
+
+            // Tampilkan hasil per baris
+            System.out.printf("%-8d %-12.4f %-12.4f %-12.4f %-12.2f%%\n",
+                    i + 1, y_asli, y_pred, galat, persenGalat);
+        }
+
+        double rmse = Math.sqrt(totalGalatKuadrat / dataX.getRow());
+        double rataPersenGalat = totalPersenGalat / dataX.getRow();
+
+        System.out.println("-----------------------------------------------------------");
+        System.out.printf("RMSE = %.4f\n", rmse);
+        System.out.printf("Rata-rata %%Error = %.2f%%\n", rataPersenGalat);
+    }
+
     public static List<String> steps = new ArrayList<>();
 
     public static Matriks regresiPolinomial(PolynomialFeatures pf, Matriks y) {
