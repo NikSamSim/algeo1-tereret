@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="algeo.gui.MainViewController">
+
+    <!-- ===== Top: Title Bar ===== -->
+    <top>
+        <Label text="Polynomial Calculator"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </Label>
+    </top>
+
+    <!-- ===== Left: Menu Buttons ===== -->
+    <left>
+        <VBox spacing="10" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button fx:id="btnDeterminant" text="Determinant" onAction="#handleDeterminant"/>
+            <Button fx:id="btnInverse" text="Inverse" onAction="#handleInverse"/>
+            <Button fx:id="btnInterpolation" text="Interpolation" onAction="#handleInterpolation"/>
+            <Button fx:id="btnRegression" text="Regression" onAction="#handleRegression"/>
+        </VBox>
+    </left>
+
+    <!-- ===== Center: Input and Result Area ===== -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Input" style="-fx-font-weight: bold;" />
+            <Label text="Matrix/Data Points:" />
+            <TextField fx:id="txtInput" promptText="Enter matrix or data points" />
+
+            <HBox spacing="10">
+                <RadioButton fx:id="radioManual" text="Manual" toggleGroup="$inputMode" selected="true" />
+                <RadioButton fx:id="radioFile" text="File" toggleGroup="$inputMode" />
+            </HBox>
+
+            <Button fx:id="btnCalculate" text="Calculate" onAction="#handleCalculate"/>
+
+            <Label text="Result" style="-fx-font-weight: bold;" />
+            <TextArea fx:id="txtResult" prefRowCount="6" editable="false" />
+
+            <Button fx:id="btnSave" text="Save to File" onAction="#handleSave"/>
+        </VBox>
+    </center>
+</BorderPane>

@@ -2,7 +2,6 @@ package algeo;
 
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Button;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
@@ -11,12 +10,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 
-public class Controller {
+public class SPLController {
     @FXML
-    private Button start;
-
-    @FXML
-    private void startHandler(ActionEvent event) {
+    private void handleBack(ActionEvent event) {
         try {
             Parent menuRoot = FXMLLoader.load(getClass().getResource("/algeo/menu.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -26,4 +22,5 @@ public class Controller {
             alert.showAndWait();
         }
     }
+    // Add SPL logic and UI handlers here
 }
