@@ -553,7 +553,7 @@ public class Utils {
         }
     }
 
-    public static void saveRegresiToFile(Matriks dataX, Matriks y, String persamaan) {
+    public static void writeRegresiToFile(Matriks dataX, Matriks y, String persamaan) {
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== HASIL REGRESI POLINOMIAL BERGANDA ===\n\n");
