@@ -183,8 +183,9 @@ public class Sistem_Persamaan_Linier {
     public static SPLResult solveInverse(Matriks augmented) {
         SPLResult result = new SPLResult();
         int n = augmented.getRow();
+        int m = augmented.getCol();
 
-        if (n != augmented.getCol() - 1) {
+        if (m != n+1) {
             result.solusi = "Metode Invers hanya untuk SPL dengan jumlah persamaan = jumlah variabel!";
             return result;
         }
@@ -192,16 +193,33 @@ public class Sistem_Persamaan_Linier {
         Matriks A = new Matriks(n, n);
         double[] b = new double[n];
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n - 1; j++) {
+            for (int j = 0; j < n; j++) {
                 A.data[i][j] = augmented.data[i][j];
             }
-            b[i] = augmented.data[i][n];
+            b[i] = augmented.data[i][m-1];
         }
 
-        result.langkah.add("Langkah 1: Hitung A⁻¹");
+        result.langkah.add("\nLangkah 1: Matriks A dan vektor b");
+        for (int i = 0; i < n; i++) {
+            StringBuilder rowA = new StringBuilder();
+            for (int j = 0; j < n; j++) rowA.append(String.format("%10.3f", A.data[i][j]));
+            rowA.append("  |  ").append(String.format("%10.3f", b[i]));
+            result.langkah.add(rowA.toString());
+        }
+
+        result.langkah.add("\nLangkah 2: Hitung det(A)");
+        double detA;
+        detA = Determinan.determinanReduksiSilent(A);
+        result.langkah.add(String.format("det(A) = %.3f", detA));
+        if (Math.abs(detA) < 1e-9) {
+            result.solusi = "Matriks singular (det(A)=0), tidak dapat diselesaikan dengan metode invers.";
+            return result;
+        }
+
+        result.langkah.add("\nLangkah 3: Hitung A⁻¹");
         Matriks Ainv = Matriks_Balikan.balikanEliminasiSilent(A);
         if (Ainv == null) {
-            result.solusi = "Matriks singular, tidak dapat diselesaikan.";
+            result.solusi = "Matriks singular (det(A)=0), tidak dapat diselesaikan dengan metode invers.";
             return result;
         }
 
@@ -214,7 +232,7 @@ public class Sistem_Persamaan_Linier {
             result.langkah.add(row.toString());
         }
 
-        result.langkah.add("Langkah 2: Hitung x = A⁻¹ × b");
+        result.langkah.add("\nLangkah 4: Hitung x = A⁻¹ × b");
         double[] solusi = new double[n];
         for (int i = 0; i < n; i++) {
             double sum = 0;
@@ -227,7 +245,7 @@ public class Sistem_Persamaan_Linier {
 
         StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:");
         for (int i = 0; i < n; i++) {
-            sb.append(String.format("\nx%d = %.3f", i + 1, solusi[i]));
+            sb.append(String.format("\n x%d = %.3f", i + 1, solusi[i]));
         }
         result.solusi = sb.toString();
         return result;
