@@ -75,6 +75,8 @@ public class Matriks {
     public void printMatriks() {
         for (int i = 0; i < row; i++) {
             for (int j = 0; j < col; j++) {
+                if (Math.abs(data[i][j]) < 1e-9)
+                    data[i][j] = 0.0;
                 System.out.print(String.format("%.3f ", data[i][j]));
             }
             System.out.println();
