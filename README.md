@@ -42,14 +42,6 @@ mvn clean javafx:run
 
 ---
 
-### Output Default Saat Pertama Dijalankan
-```
-Hai
-Halo Algeo!
-```
-
----
-
 ## Fitur yang Tersedia
 
 Sistem Persamaan Linear (SPL)  
