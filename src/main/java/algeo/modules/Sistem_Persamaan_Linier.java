@@ -192,7 +192,7 @@ public class Sistem_Persamaan_Linier {
         Matriks A = new Matriks(n, n);
         double[] b = new double[n];
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
+            for (int j = 0; j < n - 1; j++) {
                 A.data[i][j] = augmented.data[i][j];
             }
             b[i] = augmented.data[i][n];
