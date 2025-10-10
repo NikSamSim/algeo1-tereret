@@ -94,8 +94,6 @@ public class Determinan {
 
         Matriks temp = Matriks.copy(matriks);
         int swap_count = 0;
-        System.out.println("\nMatriks Awal:");
-        temp.printMatriks();
 
         // EDGE CASES
         if (isDiagonalMatrix(matriks) || isUpperTriangular(matriks) || isLowerTriangular(matriks)) {
@@ -253,10 +251,6 @@ public class Determinan {
         }
 
         int n = matriks.getCol();
-
-        // Tampilkan matriks awal
-        System.out.println("\nMatriks Awal:");
-        matriks.printMatriks();
 
         // Tampilkan rumus
         System.out.println("\nRumus: det(A) = Σ a[0][j] * C[0][j]");

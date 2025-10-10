@@ -50,9 +50,6 @@ public class Matriks_Balikan {
         Matriks result = Matriks.identity(n); // Matriks yang akan menjadi hasil awalnya dari matriks identitas
         Matriks temp = Matriks.copy(matriks);
 
-        System.out.println("\nMatriks Awal: ");
-        printTwoMatrix(temp, result);
-
         // ===== GAUSS-JORDAN ELIMINATION =====
         for (int i = 0; i < n; i++) {
 
@@ -222,12 +219,6 @@ public class Matriks_Balikan {
 
     // ===== BALIKAN DENGAN METODE ADJOIN =====
     public static Matriks balikanAdjoin(Matriks matriks) {
-        System.out.println("\nMatriks Awal:");
-        matriks.printMatriks();
-
-        System.out.println("\n" + "-".repeat(60));
-        System.out.println("MENGHITUNG DETERMINAN");
-        System.out.println("-".repeat(60));
 
         double det = Determinan.determinanReduksiSilent(matriks);
         System.out.printf("det(A) = %.3f\n", det);
