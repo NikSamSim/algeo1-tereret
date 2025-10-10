@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="algeo.gui.controllers.InversController"
+            styleClass="calculation-view">
+
+    <top>
+        <VBox styleClass="header-section" alignment="CENTER" spacing="5">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Invers Matriks" styleClass="header-title"/>
+            <Label text="Perhitungan Matriks Balikan" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="0" styleClass="main-content">
+            
+            <!-- INPUT -->
+            <VBox styleClass="column-panel column-input" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <Label text="INPUT" styleClass="column-title"/>
+                
+                <VBox spacing="15">
+                    <HBox spacing="10">
+                        <Button text="Manual" onAction="#handleInputManual" 
+                                styleClass=".input-btn-active" 
+                                prefWidth="100" minWidth="100" maxWidth="100"/>
+                        <Button text="Load File" onAction="#handleLoadFile" 
+                                styleClass="input-btn" 
+                                prefWidth="100" minWidth="100" maxWidth="100"/>
+                    </HBox>
+                    
+                    <TextArea fx:id="inputArea" VBox.vgrow="ALWAYS" 
+                             wrapText="false"
+                             styleClass="matrix-input"
+                             promptText="Masukkan matriks persegi..."/>
+                </VBox>
+            </VBox>
+
+            <!-- LANGKAH-LANGKAH -->
+            <VBox styleClass="column-panel column-steps" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <Label text="LANGKAH-LANGKAH" styleClass="column-title"/>
+                
+                <ScrollPane VBox.vgrow="ALWAYS" styleClass="steps-scroll" fitToWidth="true">
+                    <TextArea fx:id="stepsArea" 
+                             editable="false"
+                             wrapText="true"
+                             styleClass="steps-area"/>
+                </ScrollPane>
+            </VBox>
+
+            <!-- HASIL -->
+            <VBox styleClass="column-panel" HBox.hgrow="ALWAYS" minWidth="350" maxWidth="450">
+                <padding>
+                    <Insets top="20" right="15" bottom="20" left="15"/>
+                </padding>
+                
+                <VBox spacing="10" VBox.vgrow="ALWAYS">
+                    <!-- Header dengan Save button -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="HASIL" styleClass="column-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Save" onAction="#handleSave" styleClass="btn-save"/>
+                    </HBox>
+                    
+                    <!-- Result TextArea -->
+                    <TextArea fx:id="resultArea" VBox.vgrow="ALWAYS"
+                            editable="false"
+                            wrapText="false"
+                            styleClass="result-area"/>
+                </VBox>
+            </VBox>
+
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER" styleClass="control-bar">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Button text="Hitung" onAction="#handleCalculate" styleClass="btn-primary"/>
+            <Button text="Clear" onAction="#handleClear" styleClass="btn-secondary"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button text="← Menu Utama" onAction="#handleBackToMain" styleClass="btn-back"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

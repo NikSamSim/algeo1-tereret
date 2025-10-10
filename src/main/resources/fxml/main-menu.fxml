@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+
+<VBox alignment="CENTER" spacing="25" styleClass="main-menu"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="algeo.gui.controllers.MainMenuController"
+      prefWidth="600" prefHeight="700">
+    
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="8">
+        <Label text="Algeo Calculator" styleClass="app-title"/>
+        <Label text="Matrix &amp; Algebra Calculator" styleClass="app-subtitle"/>
+    </VBox>
+
+    <VBox spacing="15" alignment="CENTER" maxWidth="500">
+        
+        <HBox styleClass="menu-card" onMouseClicked="#handleSPL" alignment="CENTER_LEFT" spacing="15">
+            <Label text="⚡" styleClass="menu-icon"/>
+            <Label text="Sistem Persamaan Linear" styleClass="menu-text"/>
+        </HBox>
+
+        <HBox styleClass="menu-card" onMouseClicked="#handleDeterminan" alignment="CENTER_LEFT" spacing="15">
+            <Label text="|A|" styleClass="menu-icon"/>
+            <Label text="Determinan Matriks" styleClass="menu-text"/>
+        </HBox>
+
+        <HBox styleClass="menu-card" onMouseClicked="#handleInvers" alignment="CENTER_LEFT" spacing="15">
+            <Label text="A⁻¹" styleClass="menu-icon"/>
+            <Label text="Invers Matriks" styleClass="menu-text"/>
+        </HBox>
+
+        <HBox styleClass="menu-card" onMouseClicked="#handleInterpolasi" alignment="CENTER_LEFT" spacing="15">
+            <Label text="📈" styleClass="menu-icon"/>
+            <Label text="Interpolasi" styleClass="menu-text"/>
+        </HBox>
+
+        <HBox styleClass="menu-card" onMouseClicked="#handleRegresi" alignment="CENTER_LEFT" spacing="15">
+            <Label text="📊" styleClass="menu-icon"/>
+            <Label text="Regresi Polinomial Berganda" styleClass="menu-text"/>
+        </HBox>
+
+    </VBox>
+
+    <Button text="Keluar" onAction="#handleExit" styleClass="exit-button"/>
+
+</VBox>
