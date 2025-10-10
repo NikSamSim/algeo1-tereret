@@ -1,6 +1,6 @@
 package algeo.gui.controllers;
 
-import algeo.gui.utils.SceneManager;
+import algeo.gui.view.SceneManager;
 import algeo.modules.Matriks;
 import algeo.modules.PolynomialFeatures;
 import algeo.modules.Regresi_Polinomial_Berganda;

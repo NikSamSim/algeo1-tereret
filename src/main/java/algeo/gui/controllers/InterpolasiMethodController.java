@@ -1,6 +1,6 @@
 package algeo.gui.controllers;
 
-import algeo.gui.utils.SceneManager;
+import algeo.gui.view.SceneManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

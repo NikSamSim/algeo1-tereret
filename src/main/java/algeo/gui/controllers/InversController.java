@@ -1,6 +1,6 @@
 package algeo.gui.controllers;
 
-import algeo.gui.utils.SceneManager;
+import algeo.gui.view.SceneManager;
 import algeo.modules.Matriks;
 import algeo.modules.Matriks_Balikan;
 import javafx.fxml.FXML;

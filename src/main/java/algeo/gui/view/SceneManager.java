@@ -1,4 +1,4 @@
-package algeo.gui.utils;
+package algeo.gui.view;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

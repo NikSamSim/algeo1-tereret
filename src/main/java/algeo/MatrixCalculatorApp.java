@@ -1,6 +1,6 @@
 package algeo;
 
-import algeo.gui.utils.SceneManager;
+import algeo.gui.view.SceneManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
