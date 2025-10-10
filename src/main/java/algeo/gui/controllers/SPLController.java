@@ -29,6 +29,7 @@ public class SPLController {
 
     private String selectedMethod;
     private Matriks currentMatrix;
+    private Matriks inputMatrix;
     private String finalResult;
 
     @FXML
@@ -92,6 +93,7 @@ public class SPLController {
             }
 
             currentMatrix = parseMatrixFromText(inputText);
+            inputMatrix = Matriks.copy(currentMatrix);
 
             // SECTION 1: INPUT (display in input area - already there)
             StringBuilder inputDisplay = new StringBuilder();
@@ -169,12 +171,10 @@ public class SPLController {
         saveContent.append("═════════════════════════════════\n");
         saveContent.append("SISTEM PERSAMAAN LINIER\n");
         saveContent.append("═════════════════════════════════\n\n");
-        saveContent.append("Metode: ").append(selectedMethod).append("\n");
-        saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
-                .append("\n");
+        saveContent.append("Metode: ").append(selectedMethod).append("\n\n");
 
         saveContent.append("═══ MATRIKS INPUT ═══\n\n");
-        saveContent.append(matrixToString(currentMatrix)).append("\n");
+        saveContent.append(matrixToString(inputMatrix)).append("\n");
 
         saveContent.append(finalResult);
 
