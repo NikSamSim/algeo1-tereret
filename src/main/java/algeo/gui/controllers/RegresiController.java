@@ -100,8 +100,8 @@ public class RegresiController {
     private void handleCalculate() {
         try {
             int degree = Integer.parseInt(degreeField.getText());
-            if (degree < 1 || degree > 4) {
-                showError("Error", "Derajat harus antara 1 dan 4!");
+            if (degree < 1 || degree > 5) {
+                showError("Error", "Derajat harus antara 1 dan 5!");
                 return;
             }
 
@@ -282,13 +282,13 @@ public class RegresiController {
         saveContent.append("═════════════════════════════════\n");
         saveContent.append("REGRESI POLINOMIAL BERGANDA\n");
         saveContent.append("═════════════════════════════════\n\n");
-        saveContent.append(String.format("Variabel: %d | Derajat: %d\n", numVars, currentDegree));
+        saveContent.append(String.format("Variabel: %d | Derajat: %d\n\n", numVars, currentDegree));
 
         saveContent.append("═══ DATA INPUT ═══\n");
         saveContent.append("══ Data (X | y) ══\n");
         for (int i = 0; i < currentDataX.getRow(); i++) {
             for (int j = 0; j < currentDataX.getCol(); j++) {
-                saveContent.append(String.format("%", currentDataX.data[i][j]));
+                saveContent.append(String.format("%10.3f\t", currentDataX.data[i][j]));
             }
             saveContent.append(" |");
             saveContent.append(String.format("%10.3f", currentDataY.data[i][0]));

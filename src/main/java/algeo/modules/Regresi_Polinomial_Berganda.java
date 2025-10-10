@@ -83,12 +83,13 @@ public class Regresi_Polinomial_Berganda {
             if (Math.abs(coef) < 1e-12)
                 continue;
 
-            if (sb.length() > 6 && coef > 0) {
-                sb.append(" + ");
-            } else if (coef < 0) {
-                sb.append(" - ");
+            if (i > 0) {
+                if (sb.length() > 6 && coef > 0) {
+                    sb.append(" + ");
+                } else if (coef < 0) {
+                    sb.append(" - ");
+                }
             }
-
             sb.append(String.format("%.3f", Math.abs(coef)));
 
             for (int j = 0; j < eksponen.length; j++) {
