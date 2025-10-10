@@ -36,7 +36,7 @@ public class Method {
             double pivotValue = M.data[rowM][colM];
             if (pivotValue != 0 && pivotValue != 1) {
                 M.divideRow(rowM, pivotValue);
-                steps.add("Bagikan baris ke-" + (rowM + 1) + " dengan " + String.format("%.3f", 1.0 / pivotValue));
+                steps.add("Kalikan baris ke-" + (rowM + 1) + " dengan " + String.format("%.3f", 1.0 / pivotValue));
                 steps.add(M.toString());
             }
 

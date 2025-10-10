@@ -156,7 +156,9 @@ public class Matriks {
     // Mengalikan baris ke-r dengan skalar
     public void multiplyRow(int r, double scalar) {
         for (int j = 0; j < col; j++) {
-            data[r][j] *= scalar;
+            if (data[r][j] != 0) {
+                data[r][j] *= scalar;
+            }
         }
     }
 

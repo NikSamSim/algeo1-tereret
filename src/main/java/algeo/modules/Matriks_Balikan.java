@@ -46,16 +46,9 @@ public class Matriks_Balikan {
             return null;
         }
 
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("INVERS DENGAN METODE ELIMINASI GAUSS-JORDAN");
-        System.out.println("═".repeat(60));
-
         int n = matriks.getCol();
         Matriks result = Matriks.identity(n); // Matriks yang akan menjadi hasil awalnya dari matriks identitas
         Matriks temp = Matriks.copy(matriks);
-
-        System.out.println("\nMatriks Awal: ");
-        printTwoMatrix(temp, result);
 
         // ===== GAUSS-JORDAN ELIMINATION =====
         for (int i = 0; i < n; i++) {
@@ -226,16 +219,6 @@ public class Matriks_Balikan {
 
     // ===== BALIKAN DENGAN METODE ADJOIN =====
     public static Matriks balikanAdjoin(Matriks matriks) {
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("INVERS DENGAN METODE MATRIKS ADJOIN");
-        System.out.println("═".repeat(60));
-
-        System.out.println("\nMatriks Awal:");
-        matriks.printMatriks();
-
-        System.out.println("\n" + "-".repeat(60));
-        System.out.println("MENGHITUNG DETERMINAN");
-        System.out.println("-".repeat(60));
 
         double det = Determinan.determinanReduksiSilent(matriks);
         System.out.printf("det(A) = %.3f\n", det);
@@ -270,7 +253,7 @@ public class Matriks_Balikan {
         System.out.println("-".repeat(60));
         System.out.println("Rumus: A⁻¹ = (1/det(A)) × adj(A)");
         System.out.printf("       A⁻¹ = (1/%.3f) × adj(A)\n", det);
-        System.out.printf("       A⁻¹ = %.6f × adj(A)\n", 1.0 / det);
+        System.out.printf("       A⁻¹ = %.3f × adj(A)\n", 1.0 / det);
 
         int n = matriks.getCol();
         Matriks invers = new Matriks(n, n);

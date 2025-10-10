@@ -92,13 +92,8 @@ public class Determinan {
         int n = matriks.getCol();
         double det = 1.0;
 
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("DETERMINAN DENGAN METODE REDUKSI BARIS");
-        System.out.println("═".repeat(60));
         Matriks temp = Matriks.copy(matriks);
         int swap_count = 0;
-        System.out.println("\nMatriks Awal:");
-        temp.printMatriks();
 
         // EDGE CASES
         if (isDiagonalMatrix(matriks) || isUpperTriangular(matriks) || isLowerTriangular(matriks)) {
@@ -256,15 +251,6 @@ public class Determinan {
         }
 
         int n = matriks.getCol();
-
-        // Tampilkan header
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("DETERMINAN DENGAN METODE EKSPANSI KOFAKTOR");
-        System.out.println("═".repeat(60));
-
-        // Tampilkan matriks awal
-        System.out.println("\nMatriks Awal:");
-        matriks.printMatriks();
 
         // Tampilkan rumus
         System.out.println("\nRumus: det(A) = Σ a[0][j] * C[0][j]");

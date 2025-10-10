@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox alignment="CENTER" spacing="25" styleClass="method-selection"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="algeo.gui.controllers.SPLMethodController"
+      prefWidth="600" prefHeight="650">
+    
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="8">
+        <Label text="SISTEM PERSAMAAN LINELAR" styleClass="page-title"/>
+        <Label text="Pilih Metode Penyelesaian" styleClass="page-subtitle"/>
+    </VBox>
+
+    <VBox spacing="15" alignment="CENTER" maxWidth="520">
+        
+        <HBox styleClass="method-card" onMouseClicked="#handleGauss" alignment="CENTER_LEFT" spacing="15">
+            <VBox styleClass="icon-box" alignment="CENTER">
+                <Label text="G" styleClass="card-icon"/>
+            </VBox>
+            <Label text="Eliminasi Gauss" styleClass="card-title"/>
+        </HBox>
+
+        <HBox styleClass="method-card" onMouseClicked="#handleGaussJordan" alignment="CENTER_LEFT" spacing="15">
+            <VBox styleClass="icon-box" alignment="CENTER">
+                <Label text="GJ" styleClass="card-icon"/>
+            </VBox>
+            <VBox spacing="3">
+                <Label text="Eliminasi Gauss-Jordan" styleClass="card-title"/>
+            </VBox>
+        </HBox>
+
+        <HBox styleClass="method-card" onMouseClicked="#handleCramer" alignment="CENTER_LEFT" spacing="15">
+            <VBox styleClass="icon-box" alignment="CENTER">
+                <Label text="C" styleClass="card-icon"/>
+            </VBox>
+            <Label text="Kaidah Cramer" styleClass="card-title"/>
+        </HBox>
+
+        <HBox styleClass="method-card" onMouseClicked="#handleInverse" alignment="CENTER_LEFT" spacing="15">
+            <VBox styleClass="icon-box" alignment="CENTER">
+                <Label text="A⁻¹" styleClass="card-icon"/>
+            </VBox>
+            <Label text="Metode Matris Balikan" styleClass="card-title"/>
+        </HBox>
+
+    </VBox>
+
+    <Button text="← Kembali ke Menu Utama" onAction="#handleBack" styleClass="back-button-main"/>
+
+</VBox>

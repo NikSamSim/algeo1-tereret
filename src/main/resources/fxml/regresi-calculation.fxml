@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="algeo.gui.controllers.RegresiController"
+            styleClass="calculation-view"
+            prefWidth="1400" prefHeight="800">
+
+    <top>
+        <VBox styleClass="header-section" alignment="CENTER" spacing="3">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Regresi Polinomial Berganda" styleClass="header-title"/>
+            <Label fx:id="statusLabel" text="Masukkan data" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="0" styleClass="main-content">
+            
+            <VBox styleClass="column-panel" HBox.hgrow="ALWAYS" minWidth="350" maxWidth="450">
+                <padding>
+                    <Insets top="20" right="15" bottom="20" left="15"/>
+                </padding>
+                
+                <Label text="INPUT" styleClass="column-title"/>
+                
+                <VBox spacing="12" VBox.vgrow="ALWAYS">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Derajat:" styleClass="input-label"/>
+                        <TextField fx:id="degreeField" text="1" prefWidth="60" styleClass="eval-field"/>
+                    </HBox>
+                    
+                    <HBox spacing="10">
+                        <Button text="Manual" onAction="#handleInputManual" 
+                                styleClass=".input-btn-active" 
+                                prefWidth="100" minWidth="100" maxWidth="100"/>
+                        <Button text="Load File" onAction="#handleLoadFile" 
+                                styleClass="input-btn" 
+                                prefWidth="100" minWidth="100" maxWidth="100"/>
+                    </HBox>
+                    
+                    <TextArea fx:id="inputArea" VBox.vgrow="ALWAYS" 
+                             wrapText="false"
+                             styleClass="matrix-input"
+                             promptText="x1 x2 ... y"/>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="8">
+                        <Label text="Prediksi:" styleClass="input-label"/>
+                        <HBox spacing="8">
+                            <TextField fx:id="predictField" HBox.hgrow="ALWAYS" 
+                                      styleClass="eval-field" promptText="x1 x2 ..."/>
+                            <Button fx:id="predictButton" text="Hitung" onAction="#handlePredict" 
+                                   styleClass="input-btn" prefWidth="70"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+
+            <VBox styleClass="column-panel column-steps" HBox.hgrow="ALWAYS" minWidth="450">
+                <padding>
+                    <Insets top="20" right="15" bottom="20" left="15"/>
+                </padding>
+                
+                <Label text="LANGKAH-LANGKAH" styleClass="column-title"/>
+                
+                <ScrollPane VBox.vgrow="ALWAYS" styleClass="steps-scroll" fitToWidth="true">
+                    <TextArea fx:id="stepsArea" 
+                             editable="false"
+                             wrapText="true"
+                             styleClass="steps-area"
+                             prefHeight="10000"/>
+                </ScrollPane>
+            </VBox>
+
+            <VBox styleClass="column-panel" HBox.hgrow="ALWAYS" minWidth="350" maxWidth="450">
+                <padding>
+                    <Insets top="20" right="15" bottom="20" left="15"/>
+                </padding>
+                
+                <VBox spacing="10" VBox.vgrow="ALWAYS">
+                    <!-- Header dengan Save button -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="HASIL" styleClass="column-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Save" onAction="#handleSave" styleClass="btn-save"/>
+                    </HBox>
+                    
+                    <!-- Result TextArea -->
+                    <TextArea fx:id="resultArea" VBox.vgrow="ALWAYS"
+                            editable="false"
+                            wrapText="false"
+                            styleClass="result-area"/>
+                </VBox>
+            </VBox>
+
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="control-bar">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <Button text="Hitung" onAction="#handleCalculate" styleClass="btn-primary" prefWidth="100"/>
+            <Button text="Clear" onAction="#handleClear" styleClass="btn-secondary" prefWidth="100"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button text="Menu Utama" onAction="#handleBack" styleClass="btn-back"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

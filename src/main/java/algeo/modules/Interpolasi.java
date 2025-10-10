@@ -58,7 +58,7 @@ public class Interpolasi {
 
         // Tambah catatan hasil
         hasil.langkah.add("Evaluasi polinomial di x=" + String.format("%.3f", x));
-        hasil.langkah.add("Hasil f(" + String.format("%.3f", x) + ") = " + String.format("%.6f", jawaban));
+        hasil.langkah.add("Hasil f(" + String.format("%.3f", x) + ") = " + String.format("%.3f", jawaban));
 
         // Print semua step di App.java
         for (String s : hasil.langkah) {
