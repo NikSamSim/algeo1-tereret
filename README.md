@@ -35,14 +35,7 @@ mvn clean compile
 
 ---
 
-### 2. Menjalankan Program (CLI)
-```
-mvn exec:java
-```
-
----
-
-### 3. Menjalankan Program GUI (JavaFX)
+### 2. Menjalankan Program GUI (JavaFX)
 ```
 mvn clean javafx:run
 ```
