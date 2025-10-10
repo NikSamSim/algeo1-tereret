@@ -217,9 +217,9 @@ public class App {
             }
 
             if (metode == 3) {
-                hasil_spl = Sistem_Persamaan_Linier.solveCramer(A, b);
+                //hasil_spl = Sistem_Persamaan_Linier.solveCramer(A, b);
             } else {
-                hasil_spl = Sistem_Persamaan_Linier.solveInverse(A, b);
+                //hasil_spl = Sistem_Persamaan_Linier.solveInverse(A, b);
             }
         }
 

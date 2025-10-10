@@ -132,83 +132,89 @@ public class Sistem_Persamaan_Linier {
     }
 
     // ======== 3. Kaidah Cramer ========
-    public static String solveCramer(Matriks A, double[] b) {
-        int n = A.getRow();
-        if (n != A.getCol()) {
-            return "Kaidah Cramer hanya berlaku untuk matriks persegi.";
-        }
-        if (b.length != n) {
-            return "Ukuran vektor konstanta tidak sesuai.";
+    public static SPLResult solveCramer(Matriks augmented) {
+        SPLResult result = new SPLResult();
+        int n = augmented.getRow();
+
+        if (n != augmented.getCol() - 1) {
+            result.solusi = "Kaidah Cramer hanya untuk SPL dengan jumlah persamaan = jumlah variabel!";
+            return result;
         }
 
-        // Hitung determinan utama
+        Matriks A = new Matriks(n, n);
+        double[] b = new double[n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                A.data[i][j] = augmented.data[i][j];
+            }
+            b[i] = augmented.data[i][n];
+        }
+
         double detA = Determinan.determinanReduksiSilent(A);
+        result.langkah.add(String.format("det(A) = %.3f", detA));
+
         if (Math.abs(detA) < 1e-9) {
-            return "Determinan nol, SPL tidak memiliki solusi unik.";
+            result.solusi = "Determinan = 0, SPL tidak memiliki solusi unik.";
+            return result;
         }
 
         double[] solusi = new double[n];
-        double[] detAi = new double[n];
-
-        StringBuilder sb = new StringBuilder();
-        sb.append("=== Metode Cramer ===");
-        sb.append("\ndet(A) = ").append(String.format("%.3f", detA));
-
         for (int i = 0; i < n; i++) {
             Matriks Ai = Matriks.copy(A);
             for (int j = 0; j < n; j++) {
                 Ai.data[j][i] = b[j];
             }
-            detAi[i] = Determinan.determinanReduksiSilent(Ai);
-            sb.append("\ndet(A[").append(i + 1).append("]) = ").append(String.format("%.3f", detAi[i]));
+            double detAi = Determinan.determinanReduksiSilent(Ai);
+            result.langkah.add(String.format("det(A[%d]) = %.3f", i + 1, detAi));
+            result.langkah.add(String.format("x%d = det(A[%d]) / det(A) = %.3f / %.3f = %.3f",
+                    i + 1, i + 1, detAi, detA, detAi / detA));
+            solusi[i] = detAi / detA;
         }
 
-        sb.append("SPL (Cramer) memiliki solusi unik:");
+        StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:");
         for (int i = 0; i < n; i++) {
-            solusi[i] = detAi[i] / detA;
-            sb.append("\nx").append(i + 1).append(" = det(A[").append(i + 1).append("]) / det(A) = ")
-                    .append(String.format("%.3f", detAi[i])).append(" / ").append(String.format("%.3f", detA))
-                    .append(" = ").append(String.format("%.3f", solusi[i]));
+            sb.append(String.format("\nx%d = %.3f", i + 1, solusi[i]));
         }
-
-        return sb.toString();
+        result.solusi = sb.toString();
+        return result;
     }
 
-    // ======== 4. Invers Matriks ========
-    public static String solveInverse(Matriks A, double[] b) {
-        int n = A.getRow();
-        if (n != A.getCol()) {
-            return "Metode Invers hanya berlaku untuk matriks persegi.";
-        }
-        if (b.length != n) {
-            return "Ukuran vektor konstanta tidak sesuai.";
+    // ======== 4. Metode Matriks Balikan ========
+    public static SPLResult solveInverse(Matriks augmented) {
+        SPLResult result = new SPLResult();
+        int n = augmented.getRow();
+
+        if (n != augmented.getCol() - 1) {
+            result.solusi = "Metode Invers hanya untuk SPL dengan jumlah persamaan = jumlah variabel!";
+            return result;
         }
 
-        // Hitung determinan
-        double detA = Determinan.determinanReduksiSilent(A);
-        if (Math.abs(detA) < 1e-9) {
-            return "Determinan nol, SPL tidak memiliki solusi unik (matriks singular).";
+        Matriks A = new Matriks(n, n);
+        double[] b = new double[n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                A.data[i][j] = augmented.data[i][j];
+            }
+            b[i] = augmented.data[i][n];
         }
 
-        // Hitung invers menggunakan Gauss-Jordan
+        result.langkah.add("Langkah 1: Hitung A⁻¹");
         Matriks Ainv = Matriks_Balikan.balikanEliminasiSilent(A);
         if (Ainv == null) {
-            return "Gagal menghitung invers matriks. SPL tidak dapat diselesaikan dengan metode ini.";
+            result.solusi = "Matriks singular, tidak dapat diselesaikan.";
+            return result;
         }
 
-        StringBuilder sb = new StringBuilder();
-        sb.append("=== Metode Invers ===");
-        sb.append("\ndet(A) = ").append(String.format("%.3f", detA)).append("\n");
-
-        sb.append("Matriks A⁻¹:\n");
+        result.langkah.add("A⁻¹ =");
         for (int i = 0; i < n; i++) {
-            sb.append("\n");
+            StringBuilder row = new StringBuilder();
             for (int j = 0; j < n; j++) {
-                sb.append(String.format("%.3f", Ainv.data[i][j])).append("\t");
+                row.append(String.format("%10.3f", Ainv.data[i][j]));
             }
+            result.langkah.add(row.toString());
         }
 
-        // Hitung solusi x = A⁻¹ * b
+        result.langkah.add("Langkah 2: Hitung x = A⁻¹ × b");
         double[] solusi = new double[n];
         for (int i = 0; i < n; i++) {
             double sum = 0;
@@ -216,22 +222,17 @@ public class Sistem_Persamaan_Linier {
                 sum += Ainv.data[i][j] * b[j];
             }
             solusi[i] = sum;
+            result.langkah.add(String.format("x%d = %.3f", i + 1, solusi[i]));
         }
 
-        sb.append("SPL (Invers) memiliki solusi unik:");
+        StringBuilder sb = new StringBuilder("SPL memiliki solusi unik:");
         for (int i = 0; i < n; i++) {
-            sb.append("\nx").append(i + 1).append(" = ");
-            for (int j = 0; j < n; j++) {
-                sb.append(String.format("%.3f", Ainv.data[i][j]))
-                        .append("*(").append(String.format("%.3f", b[j])).append(")");
-                if (j < n - 1)
-                    sb.append(" + ");
-            }
-            sb.append(" = ").append(String.format("%.3f", solusi[i]));
+            sb.append(String.format("\nx%d = %.3f", i + 1, solusi[i]));
         }
-
-        return sb.toString();
+        result.solusi = sb.toString();
+        return result;
     }
+
 
     // ======== Solusi Parametrik (banyak solusi) ========
     private static String solusiParametrik(Matriks A) {
