@@ -198,7 +198,7 @@ public class RegresiController {
             result.append(Regresi_Polinomial_Berganda.buildPersamaan(beta, pf.monomials));
             result.append("\n\nKoefisien:\n");
             for (int i = 0; i < beta.getRow(); i++) {
-                result.append(String.format("β%-2d = %12.3f\n", i, beta.data[i][0]));
+                result.append(String.format("β%-2d = %12.6f\n", i, beta.data[i][0]));
             }
 
             resultArea.setText(result.toString());

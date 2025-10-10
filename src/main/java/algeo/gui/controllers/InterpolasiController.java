@@ -148,7 +148,7 @@ public class InterpolasiController {
 
                 result.append("Koefisien:\n");
                 for (int i = 0; i < coefficients.length; i++) {
-                    result.append(String.format("a%-2d = %12.3f\n", i, coefficients[i]));
+                    result.append(String.format("a%-2d = %12.6f\n", i, coefficients[i]));
                 }
 
                 double xMin = points.data[0][0];

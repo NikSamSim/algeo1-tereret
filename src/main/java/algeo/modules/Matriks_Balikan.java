@@ -46,10 +46,6 @@ public class Matriks_Balikan {
             return null;
         }
 
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("INVERS DENGAN METODE ELIMINASI GAUSS-JORDAN");
-        System.out.println("═".repeat(60));
-
         int n = matriks.getCol();
         Matriks result = Matriks.identity(n); // Matriks yang akan menjadi hasil awalnya dari matriks identitas
         Matriks temp = Matriks.copy(matriks);
@@ -226,10 +222,6 @@ public class Matriks_Balikan {
 
     // ===== BALIKAN DENGAN METODE ADJOIN =====
     public static Matriks balikanAdjoin(Matriks matriks) {
-        System.out.println("\n" + "═".repeat(60));
-        System.out.println("INVERS DENGAN METODE MATRIKS ADJOIN");
-        System.out.println("═".repeat(60));
-
         System.out.println("\nMatriks Awal:");
         matriks.printMatriks();
 

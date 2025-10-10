@@ -274,8 +274,14 @@ public class App {
         String namaMetode = metodeList[metode - 1];
 
         if (metode == 1) {
+            System.out.println("\n" + "═".repeat(60));
+            System.out.println("DETERMINAN DENGAN METODE EKSPANSI KOFAKTOR");
+            System.out.println("═".repeat(60));
             result = Determinan.determinanKofaktor(matriks);
         } else {
+            System.out.println("\n" + "═".repeat(60));
+            System.out.println("DETERMINAN DENGAN METODE REDUKSI BARIS");
+            System.out.println("═".repeat(60));
             result = Determinan.determinanReduksi(matriks);
         }
 
@@ -297,7 +303,7 @@ public class App {
 
         // Pilih metode
         String[] metodeList = {
-                "Metode Adjoin (Matriks Kofaktor)",
+                "Metode Adjoin",
                 "Eliminasi Gauss-Jordan"
         };
         int metode = menuMetode(metodeList);
@@ -328,8 +334,14 @@ public class App {
         String namaMetode = metodeList[metode - 1];
 
         if (metode == 1) {
+            System.out.println("\n" + "═".repeat(60));
+            System.out.println("INVERS DENGAN METODE MATRIKS ADJOIN");
+            System.out.println("═".repeat(60));
             hasil = Matriks_Balikan.balikanAdjoin(matriks);
         } else {
+            System.out.println("\n" + "═".repeat(60));
+            System.out.println("INVERS DENGAN METODE ELIMINASI GAUSS-JORDAN");
+            System.out.println("═".repeat(60));
             hasil = Matriks_Balikan.balikanEliminasi(matriks);
         }
 

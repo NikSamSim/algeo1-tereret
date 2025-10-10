@@ -78,6 +78,8 @@ public class Regresi_Polinomial_Berganda {
 
         for (int i = 0; i < beta.getRow(); i++) {
             double coef = beta.data[i][0];
+            if (coef == 0)
+                continue;
             int[] eksponen = monomials.get(i);
 
             if (Math.abs(coef) < 1e-12)
@@ -93,7 +95,7 @@ public class Regresi_Polinomial_Berganda {
             sb.append(String.format("%.3f", Math.abs(coef)));
 
             for (int j = 0; j < eksponen.length; j++) {
-                if (beta.data[i][j] == 0) {
+                if (eksponen[j] == 0) {
                     continue;
                 }
                 int pangkat = eksponen[j];
@@ -124,6 +126,15 @@ public class Regresi_Polinomial_Berganda {
         for (int i = 0; i < beta.getRow(); i++) {
             double coef = beta.data[i][0];
             int[] eksponen = monomials.get(i);
+
+            // Validasi input: pastikan panjang xt sama dengan jumlah variabel
+            // (eksponen.length)
+            if (xt.length != eksponen.length) {
+                String err = String.format("Error! Panjang input xt=%d tidak sesuai dengan jumlah variabel=%d",
+                        xt.length, eksponen.length);
+                steps.add(err);
+                throw new IllegalArgumentException(err);
+            }
 
             double nilaiMonomial = 1.0;
             StringBuilder term = new StringBuilder(String.format("%.3f", coef));

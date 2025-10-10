@@ -87,7 +87,7 @@
                     <HBox alignment="CENTER_LEFT" spacing="10">
                         <Label text="HASIL" styleClass="column-title"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button text="Save" onAction="#handleSave" styleClass="btn-save-small"/>
+                        <Button text="Save" onAction="#handleSave" styleClass="btn-save"/>
                     </HBox>
                     
                     <TextArea fx:id="resultArea" VBox.vgrow="ALWAYS"
