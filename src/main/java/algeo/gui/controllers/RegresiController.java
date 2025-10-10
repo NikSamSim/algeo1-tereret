@@ -105,7 +105,13 @@ public class RegresiController {
                 return;
             }
 
-            String[] lines = inputArea.getText().trim().split("\n");
+            String inputText = inputArea.getText().trim();
+            if (inputText.isEmpty()) {
+                showError("Error", "Masukkan data terlebih dahulu!");
+                return;
+            }
+
+            String[] lines = inputText.split("\n");
             int n = lines.length;
 
             if (n == 0) {
@@ -126,15 +132,21 @@ public class RegresiController {
             double[][] dataY = new double[n][1];
 
             for (int i = 0; i < n; i++) {
-                String[] tokens = lines[i].trim().split("\\s+");
+                String line = lines[i].trim();
+                if (line.isEmpty()) {
+                    throw new NumberFormatException("Baris " + (i + 1) + " kosong!");
+                }
+
+                String[] tokens = line.split("\\s+");
                 if (tokens.length != k + 1) {
-                    showError("Error", "Baris " + (i + 1) + " tidak konsisten!");
-                    return;
+                    throw new NumberFormatException(
+                            "Baris " + (i + 1) + " tidak konsisten! Harus ada " + (k + 1) + " nilai.");
                 }
+
                 for (int j = 0; j < k; j++) {
-                    dataX[i][j] = Double.parseDouble(tokens[j]);
+                    dataX[i][j] = algeo.utils.Utils.parseAngka(tokens[j]);
                 }
-                dataY[i][0] = Double.parseDouble(tokens[k]);
+                dataY[i][0] = algeo.utils.Utils.parseAngka(tokens[k]);
             }
 
             currentDataX = new Matriks(dataX);
@@ -196,7 +208,8 @@ public class RegresiController {
             predictButton.setDisable(false);
 
         } catch (NumberFormatException e) {
-            showError("Error", "Format angka tidak valid!");
+            showError("Format Error", "Format input tidak valid!\n\n" + e.getMessage() +
+                    "\n\nGunakan format:\n- Desimal: 1.5 atau 1,5\n- Pecahan: 1/2");
         } catch (Exception e) {
             showError("Error", "Terjadi kesalahan: " + e.getMessage());
             e.printStackTrace();
@@ -228,7 +241,7 @@ public class RegresiController {
 
             double[] xt = new double[numVars];
             for (int i = 0; i < numVars; i++) {
-                xt[i] = Double.parseDouble(values[i].replace(',', '.'));
+                xt[i] = algeo.utils.Utils.parseAngka(values[i]);
             }
 
             Regresi_Polinomial_Berganda.steps.clear();

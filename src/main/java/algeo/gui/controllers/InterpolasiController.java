@@ -92,7 +92,13 @@ public class InterpolasiController {
                 return;
             }
 
-            points = parsePointsFromText(inputArea.getText());
+            String inputText = inputArea.getText().trim();
+            if (inputText.isEmpty()) {
+                showError("Error", "Masukkan titik-titik terlebih dahulu!");
+                return;
+            }
+
+            points = parsePointsFromText(inputText);
 
             if (selectedMethod.contains("Bézier")) {
                 if (points.getRow() < 3) {
@@ -182,6 +188,9 @@ public class InterpolasiController {
 
             statusLabel.setText("Perhitungan selesai");
 
+        } catch (NumberFormatException e) {
+            showError("Format Error", "Format input tidak valid!\n\n" + e.getMessage() +
+                    "\n\nGunakan format:\n- Desimal: 1.5 atau 1,5\n- Pecahan: 1/2\n\nContoh:\n1 2\n1/2 3,5\n2 4");
         } catch (Exception e) {
             showError("Error", "Terjadi kesalahan: " + e.getMessage());
             e.printStackTrace();
@@ -208,8 +217,7 @@ public class InterpolasiController {
         }
 
         try {
-            double x = Double.parseDouble(xText.replace(',', '.'));
-
+            double x = algeo.utils.Utils.parseAngka(xText);
             double y = Interpolasi.nilaiInterpolasiPolinomial(points, x);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -312,18 +320,29 @@ public class InterpolasiController {
         SceneManager.switchScene("main-menu");
     }
 
-    private Matriks parsePointsFromText(String text) {
+    private Matriks parsePointsFromText(String text) throws NumberFormatException {
         String[] lines = text.trim().split("\n");
-        int n = lines.length;
 
+        if (lines.length == 0) {
+            throw new NumberFormatException("Input kosong!");
+        }
+
+        int n = lines.length;
         Matriks points = new Matriks(n, 2);
+
         for (int i = 0; i < n; i++) {
-            String[] tokens = lines[i].trim().split("\\s+");
-            if (tokens.length != 2) {
-                throw new IllegalArgumentException("Setiap baris harus berisi 2 nilai (x y)");
+            String line = lines[i].trim();
+            if (line.isEmpty()) {
+                throw new NumberFormatException("Baris " + (i + 1) + " kosong!");
             }
-            points.data[i][0] = Double.parseDouble(tokens[0]);
-            points.data[i][1] = Double.parseDouble(tokens[1]);
+
+            String[] tokens = line.split("\\s+");
+            if (tokens.length != 2) {
+                throw new NumberFormatException("Baris " + (i + 1) + " harus berisi 2 nilai (x y)");
+            }
+
+            points.data[i][0] = algeo.utils.Utils.parseAngka(tokens[0]);
+            points.data[i][1] = algeo.utils.Utils.parseAngka(tokens[1]);
         }
         return points;
     }

@@ -135,6 +135,9 @@ public class DeterminanController {
 
             statusLabel.setText("Perhitungan selesai - Klik 'Save' untuk menyimpan hasil");
 
+        } catch (NumberFormatException e) {
+            showError("Format Error", "Format input tidak valid!\n\n" + e.getMessage() +
+                    "\n\nGunakan format:\n- Desimal: 1.5 atau 1,5\n- Pecahan: 1/2");
         } catch (Exception e) {
             showError("Error", "Terjadi kesalahan: " + e.getMessage());
             e.printStackTrace();
@@ -207,16 +210,29 @@ public class DeterminanController {
         SceneManager.switchScene("main-menu");
     }
 
-    private Matriks parseMatrixFromText(String text) {
+    private Matriks parseMatrixFromText(String text) throws NumberFormatException {
         String[] lines = text.trim().split("\n");
         int rows = lines.length;
+
+        if (rows == 0) {
+            throw new NumberFormatException("Input kosong!");
+        }
+
         int cols = lines[0].trim().split("\\s+").length;
 
         Matriks matriks = new Matriks(rows, cols);
         for (int i = 0; i < rows; i++) {
-            String[] tokens = lines[i].trim().split("\\s+");
+            String line = lines[i].trim();
+            if (line.isEmpty())
+                continue;
+
+            String[] tokens = line.split("\\s+");
+            if (tokens.length != cols) {
+                throw new NumberFormatException("Baris " + (i + 1) + " memiliki jumlah kolom berbeda!");
+            }
+
             for (int j = 0; j < cols; j++) {
-                matriks.data[i][j] = Double.parseDouble(tokens[j]);
+                matriks.data[i][j] = algeo.utils.Utils.parseAngka(tokens[j]);
             }
         }
         return matriks;
