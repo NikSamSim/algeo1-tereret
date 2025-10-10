@@ -126,16 +126,17 @@ public class SPLController {
                     break;
 
                 case "Kaidah Cramer":
-                    StringBuilder cramerSteps = new StringBuilder();
-                    solution = solveCramer(currentMatrix, cramerSteps);
-                    steps.append(cramerSteps);
+                    var cramerResult = Sistem_Persamaan_Linier.solveCramer(currentMatrix);
+                    for (String step : cramerResult.langkah) steps.append(step).append("\n");
+                    solution = cramerResult.solusi;
                     break;
 
                 case "Metode Matriks Balikan":
-                    StringBuilder invSteps = new StringBuilder();
-                    solution = solveInverse(currentMatrix, invSteps);
-                    steps.append(invSteps);
+                    var invResult = Sistem_Persamaan_Linier.solveInverse(currentMatrix);
+                    for (String step : invResult.langkah) steps.append(step).append("\n");
+                    solution = invResult.solusi;
                     break;
+
             }
 
             stepsArea.setText(steps.toString());
@@ -221,99 +222,6 @@ public class SPLController {
     @FXML
     private void handleBackToMain() {
         SceneManager.switchScene("main-menu");
-    }
-
-    private String solveCramer(Matriks matriks, StringBuilder steps) {
-        int n = matriks.getRow();
-
-        if (n != matriks.getCol() - 1) {
-            return "Kaidah Cramer hanya untuk SPL dengan jumlah persamaan = jumlah variabel!";
-        }
-
-        Matriks A = new Matriks(n, n);
-        double[] b = new double[n];
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                A.data[i][j] = matriks.data[i][j];
-            }
-            b[i] = matriks.data[i][n];
-        }
-
-        steps.append("\nLangkah 1: Hitung det(A)\n");
-        double detA = algeo.modules.Determinan.determinanReduksiSilent(A);
-        steps.append(String.format("det(A) = %.3f\n\n", detA));
-
-        if (Math.abs(detA) < 1e-9) {
-            return "Determinan = 0, SPL tidak memiliki solusi unik.";
-        }
-
-        double[] solusi = new double[n];
-        for (int i = 0; i < n; i++) {
-            Matriks Ai = algeo.modules.Matriks.copy(A);
-            for (int j = 0; j < n; j++) {
-                Ai.data[j][i] = b[j];
-            }
-
-            steps.append(String.format("Langkah %d: Hitung det(A%d)\n", i + 2, i + 1));
-            double detAi = algeo.modules.Determinan.determinanReduksiSilent(Ai);
-            steps.append(String.format("det(A%d) = %.3f\n", i + 1, detAi));
-
-            solusi[i] = detAi / detA;
-            steps.append(String.format("x%d = det(A%d)/det(A) = %.3f\n\n", i + 1, i + 1, solusi[i]));
-        }
-
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < n; i++) {
-            sb.append(String.format("x%d = %.3f\n", i + 1, solusi[i]));
-        }
-        return sb.toString();
-    }
-
-    private String solveInverse(Matriks matriks, StringBuilder steps) {
-        int n = matriks.getRow();
-
-        if (n != matriks.getCol() - 1) {
-            return "Metode Invers hanya untuk SPL dengan jumlah persamaan = jumlah variabel!";
-        }
-
-        Matriks A = new Matriks(n, n);
-        double[] b = new double[n];
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                A.data[i][j] = matriks.data[i][j];
-            }
-            b[i] = matriks.data[i][n];
-        }
-
-        steps.append("\nLangkah 1: Hitung A⁻¹\n");
-        Matriks Ainv = algeo.modules.Matriks_Balikan.balikanEliminasiSilent(A);
-
-        if (Ainv == null) {
-            return "Matriks singular, tidak dapat diselesaikan.";
-        }
-
-        steps.append("A⁻¹ =\n");
-        steps.append(matrixToString(Ainv)).append("\n");
-
-        steps.append("Langkah 2: Hitung x = A⁻¹ × b\n");
-        double[] solusi = new double[n];
-        for (int i = 0; i < n; i++) {
-            double sum = 0;
-            for (int j = 0; j < n; j++) {
-                sum += Ainv.data[i][j] * b[j];
-            }
-            solusi[i] = sum;
-            steps.append(String.format("x%d = %.3f\n", i + 1, solusi[i]));
-        }
-        steps.append("\n");
-
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < n; i++) {
-            sb.append(String.format("x%d = %.3f\n", i + 1, solusi[i]));
-        }
-        return sb.toString();
     }
 
     private Matriks parseMatrixFromText(String text) throws NumberFormatException {
