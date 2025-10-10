@@ -283,11 +283,9 @@ public class RegresiController {
         saveContent.append("REGRESI POLINOMIAL BERGANDA\n");
         saveContent.append("═════════════════════════════════\n\n");
         saveContent.append(String.format("Variabel: %d | Derajat: %d\n", numVars, currentDegree));
-        saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
-                .append("\n");
 
-        saveContent.append("DATA INPUT\n");
-        saveContent.append("Data (X | y):\n");
+        saveContent.append("═══ DATA INPUT ═══\n");
+        saveContent.append("══ Data (X | y) ══\n");
         for (int i = 0; i < currentDataX.getRow(); i++) {
             for (int j = 0; j < currentDataX.getCol(); j++) {
                 saveContent.append(String.format("%", currentDataX.data[i][j]));

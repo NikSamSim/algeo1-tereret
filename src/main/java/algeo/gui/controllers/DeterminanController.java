@@ -106,7 +106,6 @@ public class DeterminanController {
             // SECTION 2: LANGKAH-LANGKAH
             StringBuilder steps = new StringBuilder();
             steps.append("═══ PROSES PERHITUNGAN ═══\n");
-            steps.append("Metode: ").append(selectedMethod).append("\n\n");
 
             // Capture System.out
             java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
@@ -157,9 +156,7 @@ public class DeterminanController {
         saveContent.append("═════════════════════════════════\n");
         saveContent.append("DETERMINAN MATRIKS\n");
         saveContent.append("═════════════════════════════════\n\n");
-        saveContent.append("Metode: ").append(selectedMethod).append("\n");
-        saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
-                .append("\n\n");
+        saveContent.append("Metode: ").append(selectedMethod).append("\n\n");
 
         saveContent.append("═══ MATRIKS INPUT ═══\n\n");
         saveContent.append(matrixToString(inputMatrix)).append("\n");

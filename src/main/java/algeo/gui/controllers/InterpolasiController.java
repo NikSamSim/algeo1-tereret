@@ -51,7 +51,7 @@ public class InterpolasiController {
 
         this.selectedMethod = method;
         if (titleLabel != null) {
-            titleLabel.setText("Interpolasi " + method);
+            titleLabel.setText(method);
         }
     }
 
@@ -116,10 +116,10 @@ public class InterpolasiController {
             inputDisplay.append("═══ TITIK-TITIK INPUT ═══\n\n");
             for (int i = 0; i < points.getRow(); i++) {
                 if (selectedMethod.contains("Bézier")) {
-                    inputDisplay.append(String.format("S%d: (%10.4f, %10.4f)\n",
+                    inputDisplay.append(String.format("S%d: (%10.3f, %10.3f)\n",
                             i, points.data[i][0], points.data[i][1]));
                 } else {
-                    inputDisplay.append(String.format("P%d: (%10.4f, %10.4f)\n",
+                    inputDisplay.append(String.format("P%d: (%10.3f, %10.3f)\n",
                             i + 1, points.data[i][0], points.data[i][1]));
                 }
             }
@@ -129,7 +129,6 @@ public class InterpolasiController {
             // SECTION 2: LANGKAH-LANGKAH
             StringBuilder steps = new StringBuilder();
             steps.append("═══ PROSES PERHITUNGAN ═══\n");
-            steps.append("Metode: ").append(selectedMethod).append("\n\n");
 
             // SECTION 3: HASIL
             StringBuilder result = new StringBuilder();
@@ -160,7 +159,7 @@ public class InterpolasiController {
                     if (points.data[i][0] > xMax)
                         xMax = points.data[i][0];
                 }
-                result.append(String.format("\nDomain: [%.4f, %.4f]", xMin, xMax));
+                result.append(String.format("\nDomain: [%.3f, %.3f]", xMin, xMax));
 
                 evaluateButton.setDisable(false);
 
@@ -175,7 +174,7 @@ public class InterpolasiController {
 
                 result.append("Titik Kontrol Internal:\n\n");
                 for (int i = 0; i < controlPoints.getRow(); i++) {
-                    result.append(String.format("B%-2d = (%10.4f, %10.4f)\n",
+                    result.append(String.format("B%-2d = (%10.3f, %10.3f)\n",
                             i + 1, controlPoints.data[i][0], controlPoints.data[i][1]));
                 }
 
@@ -250,19 +249,18 @@ public class InterpolasiController {
         }
 
         StringBuilder saveContent = new StringBuilder();
+        saveContent.append("═════════════════════════════════\n");
         saveContent.append("INTERPOLASI\n");
-        saveContent.append("Metode: ").append(selectedMethod).append("\n");
-        saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
-                .append("\n");
-        saveContent.append("═".repeat(60)).append("\n\n");
+        saveContent.append("═════════════════════════════════\n\n");
+        saveContent.append("Metode: ").append(selectedMethod).append("\n\n");
 
-        saveContent.append("TITIK-TITIK INPUT:\n");
+        saveContent.append("═══ TITIK-TITIK INPUT ══\n");
         for (int i = 0; i < points.getRow(); i++) {
             if (selectedMethod.contains("Bézier")) {
-                saveContent.append(String.format("S%d: (%10.4f, %10.4f)\n",
+                saveContent.append(String.format("S%d: (%10.3f, %10.3f)\n",
                         i, points.data[i][0], points.data[i][1]));
             } else {
-                saveContent.append(String.format("P%d: (%10.4f, %10.4f)\n",
+                saveContent.append(String.format("P%d: (%10.3f, %10.3f)\n",
                         i + 1, points.data[i][0], points.data[i][1]));
             }
         }

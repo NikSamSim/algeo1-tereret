@@ -105,7 +105,6 @@ public class SPLController {
             // SECTION 2: LANGKAH-LANGKAH
             StringBuilder steps = new StringBuilder();
             steps.append("═══ PROSES PERHITUNGAN ═══\n");
-            steps.append("Metode: ").append(selectedMethod).append("\n\n");
 
             String solution = "";
 
