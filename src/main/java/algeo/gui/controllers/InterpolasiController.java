@@ -107,10 +107,10 @@ public class InterpolasiController {
             inputDisplay.append("═══ TITIK-TITIK INPUT ═══\n\n");
             for (int i = 0; i < points.getRow(); i++) {
                 if (selectedMethod.contains("Bézier")) {
-                    inputDisplay.append(String.format("S%d: (%10.4f, %10.4f)\n",
+                    inputDisplay.append(String.format("S%d: (%.3f, %.3f)\n",
                             i, points.data[i][0], points.data[i][1]));
                 } else {
-                    inputDisplay.append(String.format("P%d: (%10.4f, %10.4f)\n",
+                    inputDisplay.append(String.format("P%d: (%.3f, %.3f)\n",
                             i + 1, points.data[i][0], points.data[i][1]));
                 }
             }
@@ -167,7 +167,7 @@ public class InterpolasiController {
 
                 result.append("Titik Kontrol Internal:\n\n");
                 for (int i = 0; i < controlPoints.getRow(); i++) {
-                    result.append(String.format("B%-2d = (%10.4f, %10.4f)\n",
+                    result.append(String.format("B%-2d = (%.3f, %.3f)\n",
                             i + 1, controlPoints.data[i][0], controlPoints.data[i][1]));
                 }
 
@@ -230,7 +230,7 @@ public class InterpolasiController {
         saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
                 .append("\n");
 
-        saveContent.append("Titik sampel (x, y):\n");
+        saveContent.append("TITIK SAMPLE (x, y):\n");
         for (int i = 0; i < points.getRow(); i++) {
             if (selectedMethod.contains("Bézier")) {
                 saveContent.append(String.format("S%d: (%.3f, %.3f)\n",

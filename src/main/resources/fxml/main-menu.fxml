@@ -16,7 +16,7 @@
     </padding>
 
     <VBox alignment="CENTER" spacing="8">
-        <Label text="Algeo Calculator" styleClass="app-title"/>
+        <Label text="Tereret Calculator" styleClass="app-title"/>
         <Label text="Matrix &amp; Algebra Calculator" styleClass="app-subtitle"/>
     </VBox>
 

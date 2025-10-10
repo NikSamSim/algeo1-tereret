@@ -228,7 +228,7 @@ public class InversController {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < m.getRow(); i++) {
             for (int j = 0; j < m.getCol(); j++) {
-                sb.append(String.format("%12.4f", m.data[i][j]));
+                sb.append(String.format("%.3f", m.data[i][j]));
             }
             sb.append("\n");
         }

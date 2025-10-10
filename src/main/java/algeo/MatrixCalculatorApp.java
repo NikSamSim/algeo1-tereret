@@ -8,7 +8,7 @@ public class MatrixCalculatorApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        primaryStage.setTitle("Algeo Matrix Calculator");
+        primaryStage.setTitle("Tereret Calculator");
 
         // Set window size
         primaryStage.setWidth(600);

@@ -147,10 +147,10 @@ public class RegresiController {
             inputDisplay.append("Data (X | y):\n");
             for (int i = 0; i < n; i++) {
                 for (int j = 0; j < k; j++) {
-                    inputDisplay.append(String.format("%10.4f", dataX[i][j]));
+                    inputDisplay.append(String.format("%.3f", dataX[i][j]));
                 }
                 inputDisplay.append(" |");
-                inputDisplay.append(String.format("%10.4f", dataY[i][0]));
+                inputDisplay.append(String.format("%.3f", dataY[i][0]));
                 inputDisplay.append("\n");
             }
 
@@ -259,14 +259,14 @@ public class RegresiController {
         saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
                 .append("\n");
 
-        saveContent.append("DATA INPUT:\n");
+        saveContent.append("DATA INPUT\n");
         saveContent.append("Data (X | y):\n");
         for (int i = 0; i < currentDataX.getRow(); i++) {
             for (int j = 0; j < currentDataX.getCol(); j++) {
-                saveContent.append(String.format("%10.4f", currentDataX.data[i][j]));
+                saveContent.append(String.format("%.3f", currentDataX.data[i][j]));
             }
             saveContent.append(" |");
-            saveContent.append(String.format("%10.4f", currentDataY.data[i][0]));
+            saveContent.append(String.format("%.3f", currentDataY.data[i][0]));
             saveContent.append("\n");
         }
         saveContent.append("\n");
