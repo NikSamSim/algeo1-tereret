@@ -240,9 +240,9 @@ public class SPLController {
             b[i] = matriks.data[i][n];
         }
 
-        steps.append("Langkah 1: Hitung det(A)\n");
+        steps.append("\nLangkah 1: Hitung det(A)\n");
         double detA = algeo.modules.Determinan.determinanReduksiSilent(A);
-        steps.append(String.format("det(A) = %.6f\n\n", detA));
+        steps.append(String.format("det(A) = %.3f\n\n", detA));
 
         if (Math.abs(detA) < 1e-9) {
             return "Determinan = 0, SPL tidak memiliki solusi unik.";
@@ -257,15 +257,15 @@ public class SPLController {
 
             steps.append(String.format("Langkah %d: Hitung det(A%d)\n", i + 2, i + 1));
             double detAi = algeo.modules.Determinan.determinanReduksiSilent(Ai);
-            steps.append(String.format("det(A%d) = %.6f\n", i + 1, detAi));
+            steps.append(String.format("det(A%d) = %.3f\n", i + 1, detAi));
 
             solusi[i] = detAi / detA;
-            steps.append(String.format("x%d = det(A%d)/det(A) = %.6f\n\n", i + 1, i + 1, solusi[i]));
+            steps.append(String.format("x%d = det(A%d)/det(A) = %.3f\n\n", i + 1, i + 1, solusi[i]));
         }
 
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < n; i++) {
-            sb.append(String.format("x%d = %.6f\n", i + 1, solusi[i]));
+            sb.append(String.format("x%d = %.3f\n", i + 1, solusi[i]));
         }
         return sb.toString();
     }
@@ -287,7 +287,7 @@ public class SPLController {
             b[i] = matriks.data[i][n];
         }
 
-        steps.append("Langkah 1: Hitung A⁻¹\n");
+        steps.append("\nLangkah 1: Hitung A⁻¹\n");
         Matriks Ainv = algeo.modules.Matriks_Balikan.balikanEliminasiSilent(A);
 
         if (Ainv == null) {
@@ -305,13 +305,13 @@ public class SPLController {
                 sum += Ainv.data[i][j] * b[j];
             }
             solusi[i] = sum;
-            steps.append(String.format("x%d = %.6f\n", i + 1, solusi[i]));
+            steps.append(String.format("x%d = %.3f\n", i + 1, solusi[i]));
         }
         steps.append("\n");
 
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < n; i++) {
-            sb.append(String.format("x%d = %.6f\n", i + 1, solusi[i]));
+            sb.append(String.format("x%d = %.3f\n", i + 1, solusi[i]));
         }
         return sb.toString();
     }

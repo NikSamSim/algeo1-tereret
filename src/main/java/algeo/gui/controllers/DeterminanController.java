@@ -129,7 +129,7 @@ public class DeterminanController {
             // SECTION 3: HASIL
             StringBuilder result = new StringBuilder();
             result.append("═══ HASIL ═══\n\n");
-            result.append(String.format("det(A) = %.6f", det));
+            result.append(String.format("det(A) = %.3f", det));
 
             resultArea.setText(result.toString());
             finalResult = result.toString();

@@ -93,6 +93,9 @@ public class Regresi_Polinomial_Berganda {
             sb.append(String.format("%.3f", Math.abs(coef)));
 
             for (int j = 0; j < eksponen.length; j++) {
+                if (beta.data[i][j] == 0) {
+                    continue;
+                }
                 int pangkat = eksponen[j];
                 if (pangkat > 0) {
                     sb.append("*x").append(j + 1);

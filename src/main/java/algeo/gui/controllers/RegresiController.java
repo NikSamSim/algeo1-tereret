@@ -198,7 +198,7 @@ public class RegresiController {
             result.append(Regresi_Polinomial_Berganda.buildPersamaan(beta, pf.monomials));
             result.append("\n\nKoefisien:\n");
             for (int i = 0; i < beta.getRow(); i++) {
-                result.append(String.format("β%-2d = %12.6f\n", i, beta.data[i][0]));
+                result.append(String.format("β%-2d = %12.3f\n", i, beta.data[i][0]));
             }
 
             resultArea.setText(result.toString());
@@ -251,9 +251,9 @@ public class RegresiController {
             predResult.append("═══ PREDIKSI ═══\n\n");
             predResult.append("Input:\n");
             for (int i = 0; i < numVars; i++) {
-                predResult.append(String.format("  x%-2d = %10.6f\n", i + 1, xt[i]));
+                predResult.append(String.format("  x%-2d = %10.3f\n", i + 1, xt[i]));
             }
-            predResult.append(String.format("\nHasil:\n  y  = %10.6f", yt));
+            predResult.append(String.format("\nHasil:\n  y  = %10.3f", yt));
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Hasil Prediksi");
@@ -261,7 +261,7 @@ public class RegresiController {
             alert.setContentText(predResult.toString());
             alert.showAndWait();
 
-            statusLabel.setText("Prediksi berhasil untuk y = " + String.format("%.6f", yt));
+            statusLabel.setText("Prediksi berhasil untuk y = " + String.format("%.3f", yt));
 
         } catch (NumberFormatException e) {
             showError("Error", "Format angka tidak valid!");

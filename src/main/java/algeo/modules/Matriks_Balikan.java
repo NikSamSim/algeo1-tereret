@@ -270,7 +270,7 @@ public class Matriks_Balikan {
         System.out.println("-".repeat(60));
         System.out.println("Rumus: A⁻¹ = (1/det(A)) × adj(A)");
         System.out.printf("       A⁻¹ = (1/%.3f) × adj(A)\n", det);
-        System.out.printf("       A⁻¹ = %.6f × adj(A)\n", 1.0 / det);
+        System.out.printf("       A⁻¹ = %.3f × adj(A)\n", 1.0 / det);
 
         int n = matriks.getCol();
         Matriks invers = new Matriks(n, n);

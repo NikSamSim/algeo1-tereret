@@ -460,7 +460,7 @@ public class App {
                     double y = Interpolasi.nilaiInterpolasiPolinomial(points, x);
 
                     System.out.println("\n" + "-".repeat(60));
-                    System.out.printf("Hasil: f(%.3f) = %.6f\n", x, y);
+                    System.out.printf("Hasil: f(%.3f) = %.3f\n", x, y);
                     System.out.println("-".repeat(60));
 
                 } catch (NumberFormatException e) {
