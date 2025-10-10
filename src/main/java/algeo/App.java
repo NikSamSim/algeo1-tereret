@@ -282,7 +282,7 @@ public class App {
             System.out.println("\n" + "═".repeat(60));
             System.out.println("DETERMINAN DENGAN METODE REDUKSI BARIS");
             System.out.println("═".repeat(60));
-            result = Determinan.determinanReduksi(matriks);
+            result = Determinan.determinanReduksiSilent(matriks);
         }
 
         // Tampilkan hasil
