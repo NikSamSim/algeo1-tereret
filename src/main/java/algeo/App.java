@@ -74,7 +74,7 @@ public class App {
         System.out.println("\n" + "=".repeat(60));
         System.out.println("PILIH OPERASI");
         System.out.println("=".repeat(60));
-        System.out.println("1. Sistem Persamaan Linear (SPL)");
+        System.out.println("1. Sistem Persamaan Linier (SPL)");
         System.out.println("2. Determinan Matriks");
         System.out.println("3. Invers Matriks");
         System.out.println("4. Interpolasi");
@@ -143,7 +143,7 @@ public class App {
 
     private static void prosesSPL() {
         System.out.println("\n\n" + "═".repeat(60));
-        System.out.println("SISTEM PERSAMAAN LINEAR (SPL)");
+        System.out.println("SISTEM PERSAMAAN LINIER (SPL)");
         System.out.println("═".repeat(60));
 
         // Pilih metode

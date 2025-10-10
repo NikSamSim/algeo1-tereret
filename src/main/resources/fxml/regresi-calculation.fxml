@@ -14,8 +14,8 @@
             <padding>
                 <Insets top="15" right="20" bottom="15" left="20"/>
             </padding>
-            <Label fx:id="statusLabel" text="Regresi Polinomial Berganda" styleClass="header-title"/>
-            <Label text="Regresi" styleClass="header-subtitle"/>
+            <Label text="Regresi Polinomial Berganda" styleClass="header-title"/>
+            <Label fx:id="statusLabel" text="Masukkan data" styleClass="header-subtitle"/>
         </VBox>
     </top>
 

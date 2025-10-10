@@ -23,6 +23,8 @@ public class InversController {
     @FXML
     private TextArea resultArea;
     @FXML
+    private Label titleLabel;
+    @FXML
     private Label statusLabel;
 
     private String selectedMethod;
@@ -31,7 +33,7 @@ public class InversController {
 
     @FXML
     public void initialize() {
-        statusLabel.setText("Pilih metode terlebih dahulu");
+        statusLabel.setText("Masukkan data");
 
         inputArea.setStyle("-fx-font-family: 'Courier New'; -fx-font-size: 13px;");
         stepsArea.setStyle("-fx-font-family: 'Courier New'; -fx-font-size: 13px;");
@@ -40,8 +42,8 @@ public class InversController {
 
     public void setMethod(String method) {
         this.selectedMethod = method;
-        if (statusLabel != null) {
-            statusLabel.setText("Metode " + method);
+        if (titleLabel != null) {
+            titleLabel.setText("Invers Matriks dengan " + method);
         }
     }
 

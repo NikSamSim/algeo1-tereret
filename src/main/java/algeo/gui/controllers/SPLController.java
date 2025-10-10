@@ -23,15 +23,17 @@ public class SPLController {
     @FXML
     private TextArea resultArea;
     @FXML
+    private Label titleLabel;
+    @FXML
     private Label statusLabel;
 
     private String selectedMethod;
     private Matriks currentMatrix;
-    private String finalResult; // Only result for saving
+    private String finalResult;
 
     @FXML
     public void initialize() {
-        statusLabel.setText("Pilih metode terlebih dahulu");
+        statusLabel.setText("Masukkan data");
 
         // Set font
         inputArea.setStyle("-fx-font-family: 'Courier New'; -fx-font-size: 13px;");
@@ -41,8 +43,8 @@ public class SPLController {
 
     public void setMethod(String method) {
         this.selectedMethod = method;
-        if (statusLabel != null) {
-            statusLabel.setText("Metode " + method);
+        if (titleLabel != null) {
+            titleLabel.setText("SPL dengan Metode " + method);
         }
     }
 

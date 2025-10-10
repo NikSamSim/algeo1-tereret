@@ -14,14 +14,15 @@
             <padding>
                 <Insets top="15" right="20" bottom="15" left="20"/>
             </padding>
-            <Label fx:id="statusLabel" text="Interpolasi" styleClass="header-title"/>
-            <Label text="Interpolasi" styleClass="header-subtitle"/>
+            <Label fx:id="titleLabel" text="Interpolasi" styleClass="header-title"/>
+            <Label fx:id="statusLabel" text="Masukkan data" styleClass="header-subtitle"/>
         </VBox>
     </top>
 
     <center>
         <HBox spacing="0" styleClass="main-content">
             
+            <!-- INPUT -->
             <VBox styleClass="column-panel" HBox.hgrow="ALWAYS" minWidth="350" maxWidth="450">
                 <padding>
                     <Insets top="20" right="15" bottom="20" left="15"/>
@@ -32,7 +33,7 @@
                 <VBox spacing="12" VBox.vgrow="ALWAYS">
                     <HBox spacing="10">
                         <Button text="Manual" onAction="#handleInputManual" 
-                                styleClass=".input-btn-active" 
+                                styleClass="input-btn input-btn-active" 
                                 prefWidth="100" minWidth="100" maxWidth="100"/>
                         <Button text="Load File" onAction="#handleLoadFile" 
                                 styleClass="input-btn" 
@@ -50,7 +51,8 @@
                         <Label text="Evaluasi:" styleClass="input-label"/>
                         <HBox spacing="8" alignment="CENTER_LEFT">
                             <Label text="x =" styleClass="input-label"/>
-                            <TextField fx:id="xValueField" prefWidth="100" styleClass="eval-field"/>
+                            <TextField fx:id="xValueField" prefWidth="100" 
+                                      styleClass="eval-field" promptText="nilai x"/>
                             <Button fx:id="evaluateButton" text="Hitung" onAction="#handleEvaluate" 
                                    styleClass="input-btn" prefWidth="70"/>
                         </HBox>
@@ -58,6 +60,7 @@
                 </VBox>
             </VBox>
 
+            <!-- LANGKAH-LANGKAH -->
             <VBox styleClass="column-panel column-steps" HBox.hgrow="ALWAYS" minWidth="450">
                 <padding>
                     <Insets top="20" right="15" bottom="20" left="15"/>
@@ -74,24 +77,23 @@
                 </ScrollPane>
             </VBox>
 
+            <!-- HASIL -->
             <VBox styleClass="column-panel" HBox.hgrow="ALWAYS" minWidth="350" maxWidth="450">
                 <padding>
                     <Insets top="20" right="15" bottom="20" left="15"/>
                 </padding>
                 
                 <VBox spacing="10" VBox.vgrow="ALWAYS">
-                    <!-- Header dengan Save button -->
                     <HBox alignment="CENTER_LEFT" spacing="10">
                         <Label text="HASIL" styleClass="column-title"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button text="Save" onAction="#handleSave" styleClass="btn-save"/>
+                        <Button text="Save" onAction="#handleSave" styleClass="btn-save-small"/>
                     </HBox>
                     
-                    <!-- Result TextArea -->
                     <TextArea fx:id="resultArea" VBox.vgrow="ALWAYS"
-                            editable="false"
-                            wrapText="false"
-                            styleClass="result-area"/>
+                             editable="false"
+                             wrapText="false"
+                             styleClass="result-area"/>
                 </VBox>
             </VBox>
 

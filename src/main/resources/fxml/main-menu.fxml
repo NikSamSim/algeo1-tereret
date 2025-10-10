@@ -24,7 +24,7 @@
         
         <HBox styleClass="menu-card" onMouseClicked="#handleSPL" alignment="CENTER_LEFT" spacing="15">
             <Label text="⚡" styleClass="menu-icon"/>
-            <Label text="Sistem Persamaan Linear" styleClass="menu-text"/>
+            <Label text="Sistem Persamaan Linier" styleClass="menu-text"/>
         </HBox>
 
         <HBox styleClass="menu-card" onMouseClicked="#handleDeterminan" alignment="CENTER_LEFT" spacing="15">

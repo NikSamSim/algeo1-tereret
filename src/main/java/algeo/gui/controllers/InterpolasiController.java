@@ -28,6 +28,8 @@ public class InterpolasiController {
     @FXML
     private Label statusLabel;
     @FXML
+    private Label titleLabel;
+    @FXML
     private Button evaluateButton;
 
     private String selectedMethod;
@@ -36,7 +38,7 @@ public class InterpolasiController {
 
     @FXML
     public void initialize() {
-        statusLabel.setText("Pilih metode terlebih dahulu");
+        statusLabel.setText("Masukkan data");
         evaluateButton.setDisable(true);
 
         inputArea.setStyle("-fx-font-family: 'Courier New'; -fx-font-size: 13px;");
@@ -46,13 +48,14 @@ public class InterpolasiController {
 
     public void setMethod(String method) {
         this.selectedMethod = method;
-        if (statusLabel != null) {
-            statusLabel.setText("Metode " + method);
+
+        this.selectedMethod = method;
+        if (titleLabel != null) {
+            titleLabel.setText("Interpolasi " + method);
         }
     }
 
     @FXML
-
     private void handleInputManual() {
         inputArea.setEditable(true);
         inputArea.clear();
@@ -107,10 +110,10 @@ public class InterpolasiController {
             inputDisplay.append("═══ TITIK-TITIK INPUT ═══\n\n");
             for (int i = 0; i < points.getRow(); i++) {
                 if (selectedMethod.contains("Bézier")) {
-                    inputDisplay.append(String.format("S%d: (%10.3f, %10.3f)\n",
+                    inputDisplay.append(String.format("S%d: (%10.4f, %10.4f)\n",
                             i, points.data[i][0], points.data[i][1]));
                 } else {
-                    inputDisplay.append(String.format("P%d: (%10.3f, %10.3f)\n",
+                    inputDisplay.append(String.format("P%d: (%10.4f, %10.4f)\n",
                             i + 1, points.data[i][0], points.data[i][1]));
                 }
             }
@@ -156,7 +159,6 @@ public class InterpolasiController {
                 evaluateButton.setDisable(false);
 
             } else {
-                // Bézier
                 EliminationResult bezierResult = Interpolasi.interpolasiSplineBezier(points);
 
                 for (String step : bezierResult.langkah) {
@@ -167,7 +169,7 @@ public class InterpolasiController {
 
                 result.append("Titik Kontrol Internal:\n\n");
                 for (int i = 0; i < controlPoints.getRow(); i++) {
-                    result.append(String.format("B%-2d = (%10.3f, %10.3f)\n",
+                    result.append(String.format("B%-2d = (%10.4f, %10.4f)\n",
                             i + 1, controlPoints.data[i][0], controlPoints.data[i][1]));
                 }
 
@@ -178,7 +180,7 @@ public class InterpolasiController {
             resultArea.setText(result.toString());
             finalResult = result.toString();
 
-            statusLabel.setText("Perhitungan selesai - Klik 'Save' untuk menyimpan hasil");
+            statusLabel.setText("Perhitungan selesai");
 
         } catch (Exception e) {
             showError("Error", "Terjadi kesalahan: " + e.getMessage());
@@ -194,24 +196,41 @@ public class InterpolasiController {
         }
 
         if (!selectedMethod.contains("Polinomial")) {
-            showError("Error", "Evaluasi hanya untuk Interpolasi Polinomial!");
+            showError("Error", "Evaluasi hanya tersedia untuk Interpolasi Polinomial!");
+            return;
+        }
+
+        String xText = xValueField.getText().trim();
+        if (xText.isEmpty()) {
+            showError("Error", "Masukkan nilai x terlebih dahulu!");
+            xValueField.requestFocus();
             return;
         }
 
         try {
-            double x = Double.parseDouble(xValueField.getText().replace(',', '.'));
+            double x = Double.parseDouble(xText.replace(',', '.'));
+
             double y = Interpolasi.nilaiInterpolasiPolinomial(points, x);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Hasil Evaluasi");
             alert.setHeaderText("Evaluasi Polinomial");
-            alert.setContentText(String.format("f(%.6f) = %.6f", x, y));
+
+            StringBuilder content = new StringBuilder();
+            content.append(String.format("Untuk x = %.3f\n\n", x));
+            content.append(String.format("f(x) = %.3f", y));
+
+            alert.setContentText(content.toString());
             alert.showAndWait();
 
+            statusLabel.setText("Evaluasi berhasil untuk x = " + String.format("%.3f", x));
+
         } catch (NumberFormatException e) {
-            showError("Error", "Masukkan nilai x yang valid!");
+            showError("Error", "Format angka tidak valid! Masukkan angka yang benar.");
+            xValueField.requestFocus();
         } catch (Exception e) {
             showError("Error", "Terjadi kesalahan: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -223,26 +242,26 @@ public class InterpolasiController {
         }
 
         StringBuilder saveContent = new StringBuilder();
-        saveContent.append("═════════════════════════════════\n");
         saveContent.append("INTERPOLASI\n");
-        saveContent.append("═════════════════════════════════\n\n");
         saveContent.append("Metode: ").append(selectedMethod).append("\n");
         saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
                 .append("\n");
+        saveContent.append("═".repeat(60)).append("\n\n");
 
-        saveContent.append("═══ TITIK SAMPLE (x, y) ═══\n\n");
+        saveContent.append("TITIK-TITIK INPUT:\n");
         for (int i = 0; i < points.getRow(); i++) {
             if (selectedMethod.contains("Bézier")) {
-                saveContent.append(String.format("S%d: (%10.3f, %10.3f)\n",
+                saveContent.append(String.format("S%d: (%10.4f, %10.4f)\n",
                         i, points.data[i][0], points.data[i][1]));
             } else {
-                saveContent.append(String.format("P%d: (%10.3f, %10.3f)\n",
+                saveContent.append(String.format("P%d: (%10.4f, %10.4f)\n",
                         i + 1, points.data[i][0], points.data[i][1]));
             }
         }
         saveContent.append("\n");
 
         saveContent.append(finalResult);
+        saveContent.append("\n").append("═".repeat(60)).append("\n");
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Simpan Hasil");

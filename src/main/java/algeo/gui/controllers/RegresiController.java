@@ -29,6 +29,8 @@ public class RegresiController {
     @FXML
     private TextField predictField;
     @FXML
+    private Label titleLabel;
+    @FXML
     private Label statusLabel;
     @FXML
     private Button predictButton;
@@ -43,7 +45,7 @@ public class RegresiController {
 
     @FXML
     public void initialize() {
-        statusLabel.setText("Masukkan data regresi");
+        statusLabel.setText("Masukkan data");
         predictButton.setDisable(true);
         degreeField.setText("1");
 
@@ -208,10 +210,19 @@ public class RegresiController {
             return;
         }
 
+        String predictText = predictField.getText().trim();
+        if (predictText.isEmpty()) {
+            showError("Error", "Masukkan nilai variabel untuk prediksi!");
+            predictField.requestFocus();
+            return;
+        }
+
         try {
-            String[] values = predictField.getText().trim().split("\\s+");
+            String[] values = predictText.split("\\s+");
+
             if (values.length != numVars) {
                 showError("Error", "Masukkan " + numVars + " nilai variabel!");
+                predictField.requestFocus();
                 return;
             }
 
@@ -237,8 +248,11 @@ public class RegresiController {
             alert.setContentText(predResult.toString());
             alert.showAndWait();
 
+            statusLabel.setText("Prediksi berhasil untuk y = " + String.format("%.6f", yt));
+
         } catch (NumberFormatException e) {
             showError("Error", "Format angka tidak valid!");
+            predictField.requestFocus();
         } catch (Exception e) {
             showError("Error", "Terjadi kesalahan: " + e.getMessage());
         }

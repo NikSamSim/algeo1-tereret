@@ -14,8 +14,8 @@
             <padding>
                 <Insets top="15" right="20" bottom="15" left="20"/>
             </padding>
-            <Label fx:id="statusLabel" text="Determinan Matriks" styleClass="header-title"/>
-            <Label text="Determinan" styleClass="header-subtitle"/>
+            <Label fx:id="titleLable" text="Determinan Matriks" styleClass="header-title"/>
+            <Label fx:id="statusLabel" text="Masukkan data" styleClass="header-subtitle"/>
         </VBox>
     </top>
 

@@ -14,8 +14,8 @@
             <padding>
                 <Insets top="15" right="20" bottom="15" left="20"/>
             </padding>
-            <Label fx:id="statusLabel" text="Metode Eliminasi Gauss" styleClass="header-title"/>
-            <Label text="Sistem Persamaan Linier" styleClass="header-subtitle"/>
+            <Label fx:id="titleLabel" text="Sistem Persamaan Linear" styleClass="header-title"/>
+            <Label fx:id="statusLabel" text="Masukkan data" styleClass="header-subtitle"/>
         </VBox>
     </top>
 

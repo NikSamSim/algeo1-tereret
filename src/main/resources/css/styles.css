@@ -179,6 +179,13 @@
     -fx-text-fill: -color-text-light;
 }
 
+.status-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-primary;
+    -fx-font-weight: 500;
+    -fx-padding: 5 0 0 0;
+}
+
 .main-content {
     -fx-background-color: -color-background;
 }

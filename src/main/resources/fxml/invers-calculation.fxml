@@ -13,8 +13,8 @@
             <padding>
                 <Insets top="20" right="20" bottom="20" left="20"/>
             </padding>
-            <Label fx:id="statusLabel" text="Invers Matriks" styleClass="header-title"/>
-            <Label text="Perhitungan Matriks Balikan" styleClass="header-subtitle"/>
+            <Label fx:id="titleLabel" text="Invers Matriks" styleClass="header-title"/>
+            <Label fx:id="statusLabel" text="Masukkan data" styleClass="header-subtitle"/>
         </VBox>
     </top>
 
