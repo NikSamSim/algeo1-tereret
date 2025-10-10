@@ -32,7 +32,7 @@
                 <VBox spacing="12" VBox.vgrow="ALWAYS">
                     <HBox spacing="10">
                         <Button text="Manual" onAction="#handleInputManual" 
-                                styleClass="input-btn-active" 
+                                styleClass=".input-btn-active" 
                                 prefWidth="100" minWidth="100" maxWidth="100"/>
                         <Button text="Load File" onAction="#handleLoadFile" 
                                 styleClass="input-btn" 

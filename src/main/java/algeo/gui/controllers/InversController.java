@@ -151,17 +151,17 @@ public class InversController {
         }
 
         StringBuilder saveContent = new StringBuilder();
+        saveContent.append("═════════════════════════════════\n");
         saveContent.append("INVERS MATRIKS\n");
+        saveContent.append("═════════════════════════════════\n\n");
         saveContent.append("Metode: ").append(selectedMethod).append("\n");
         saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
                 .append("\n");
-        saveContent.append("═".repeat(60)).append("\n\n");
 
         saveContent.append("MATRIKS INPUT:\n");
         saveContent.append(matrixToString(currentMatrix)).append("\n");
 
         saveContent.append(finalResult);
-        saveContent.append("\n").append("═".repeat(60)).append("\n");
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Simpan Hasil");

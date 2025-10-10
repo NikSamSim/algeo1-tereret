@@ -252,11 +252,12 @@ public class RegresiController {
         }
 
         StringBuilder saveContent = new StringBuilder();
+        saveContent.append("═════════════════════════════════\n");
         saveContent.append("REGRESI POLINOMIAL BERGANDA\n");
+        saveContent.append("═════════════════════════════════\n\n");
         saveContent.append(String.format("Variabel: %d | Derajat: %d\n", numVars, currentDegree));
         saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
                 .append("\n");
-        saveContent.append("═".repeat(60)).append("\n\n");
 
         saveContent.append("DATA INPUT:\n");
         saveContent.append("Data (X | y):\n");
@@ -271,7 +272,6 @@ public class RegresiController {
         saveContent.append("\n");
 
         saveContent.append(finalResult);
-        saveContent.append("\n").append("═".repeat(60)).append("\n");
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Simpan Hasil");

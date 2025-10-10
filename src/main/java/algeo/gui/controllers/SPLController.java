@@ -133,7 +133,7 @@ public class SPLController {
 
             // SECTION 3: HASIL
             StringBuilder result = new StringBuilder();
-            result.append("═══ HASIL SOLUSI ═══\n\n");
+            result.append("═══ SOLUSI ═══\n\n");
             result.append(solution);
 
             resultArea.setText(result.toString());
@@ -156,17 +156,17 @@ public class SPLController {
 
         // Save content: Input + Result only (NO STEPS)
         StringBuilder saveContent = new StringBuilder();
-        saveContent.append("SISTEM PERSAMAAN LINEAR\n");
+        saveContent.append("═════════════════════════════════\n");
+        saveContent.append("SISTEM PERSAMAAN LINIER\n");
+        saveContent.append("═════════════════════════════════\n\n");
         saveContent.append("Metode: ").append(selectedMethod).append("\n");
         saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
                 .append("\n");
-        saveContent.append("═".repeat(60)).append("\n\n");
 
         saveContent.append("MATRIKS INPUT:\n");
         saveContent.append(matrixToString(currentMatrix)).append("\n");
 
         saveContent.append(finalResult);
-        saveContent.append("\n").append("═".repeat(60)).append("\n");
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Simpan Hasil");
