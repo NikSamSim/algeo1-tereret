@@ -28,6 +28,7 @@ public class DeterminanController {
     private Label statusLabel;
 
     private String selectedMethod;
+    private Matriks inputMatrix;
     private Matriks currentMatrix;
     private String finalResult;
 
@@ -88,6 +89,7 @@ public class DeterminanController {
             }
 
             currentMatrix = parseMatrixFromText(inputArea.getText());
+            inputMatrix = Matriks.copy(currentMatrix);
 
             if (!Matriks.isSquareMatrix(currentMatrix)) {
                 showError("Error", "Matriks harus persegi untuk menghitung determinan!");
@@ -160,7 +162,7 @@ public class DeterminanController {
                 .append("\n\n");
 
         saveContent.append("═══ MATRIKS INPUT ═══\n\n");
-        saveContent.append(matrixToString(currentMatrix)).append("\n");
+        saveContent.append(matrixToString(inputMatrix)).append("\n");
 
         saveContent.append(finalResult);
 

@@ -29,6 +29,7 @@ public class InversController {
 
     private String selectedMethod;
     private Matriks currentMatrix;
+    private Matriks inputMatrix;
     private String finalResult;
 
     @FXML
@@ -91,6 +92,7 @@ public class InversController {
             }
 
             currentMatrix = parseMatrixFromText(inputText);
+            inputMatrix = Matriks.copy(currentMatrix);
 
             if (!Matriks.isSquareMatrix(currentMatrix)) {
                 showError("Error", "Matriks harus persegi untuk menghitung invers!");
@@ -170,7 +172,7 @@ public class InversController {
                 .append("\n");
 
         saveContent.append("═══ MATRIKS INPUT ═══\n\n");
-        saveContent.append(matrixToString(currentMatrix)).append("\n");
+        saveContent.append(matrixToString(inputMatrix)).append("\n");
 
         saveContent.append(finalResult);
 
