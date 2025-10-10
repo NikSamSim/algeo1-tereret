@@ -1,5 +1,5 @@
 # Tugas Besar 1 IF2123 Aljabar Linier dan Geometri – 2025/2026  
-Kelompok: tereret'
+Kelompok: tereret
 
 ## Anggota
 - Niko Samuel Simanjuntak — 13524029  
