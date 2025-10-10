@@ -129,7 +129,7 @@ public class DeterminanController {
             resultArea.setText(result.toString());
             finalResult = result.toString();
 
-            statusLabel.setText("✓ Perhitungan selesai - Klik 'Save' untuk menyimpan hasil");
+            statusLabel.setText("Perhitungan selesai - Klik 'Save' untuk menyimpan hasil");
 
         } catch (Exception e) {
             showError("Error", "Terjadi kesalahan: " + e.getMessage());
@@ -152,7 +152,7 @@ public class DeterminanController {
         saveContent.append("Tanggal: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()))
                 .append("\n\n");
 
-        saveContent.append("MATRIKS INPUT:\n");
+        saveContent.append("═══ MATRIKS INPUT ═══\n\n");
         saveContent.append(matrixToString(currentMatrix)).append("\n");
 
         saveContent.append(finalResult);
@@ -168,7 +168,7 @@ public class DeterminanController {
         if (file != null) {
             try (FileWriter writer = new FileWriter(file)) {
                 writer.write(saveContent.toString());
-                statusLabel.setText("✓ File berhasil disimpan: " + file.getName());
+                statusLabel.setText("File berhasil disimpan: " + file.getName());
 
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Berhasil");
@@ -222,7 +222,7 @@ public class DeterminanController {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < m.getRow(); i++) {
             for (int j = 0; j < m.getCol(); j++) {
-                sb.append(String.format("%.3f", m.data[i][j]));
+                sb.append(String.format("%10.3f", m.data[i][j]));
             }
             sb.append("\n");
         }

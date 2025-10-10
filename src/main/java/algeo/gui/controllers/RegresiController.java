@@ -147,10 +147,10 @@ public class RegresiController {
             inputDisplay.append("Data (X | y):\n");
             for (int i = 0; i < n; i++) {
                 for (int j = 0; j < k; j++) {
-                    inputDisplay.append(String.format("%.3f", dataX[i][j]));
+                    inputDisplay.append(String.format("%10.3f", dataX[i][j]));
                 }
                 inputDisplay.append(" |");
-                inputDisplay.append(String.format("%.3f", dataY[i][0]));
+                inputDisplay.append(String.format("%10.3f", dataY[i][0]));
                 inputDisplay.append("\n");
             }
 
@@ -190,7 +190,7 @@ public class RegresiController {
             resultArea.setText(result.toString());
             finalResult = result.toString();
 
-            statusLabel.setText("✓ Perhitungan selesai - Klik 'Save' untuk menyimpan hasil");
+            statusLabel.setText("Perhitungan selesai - Klik 'Save' untuk menyimpan hasil");
             predictButton.setDisable(false);
 
         } catch (NumberFormatException e) {
@@ -263,10 +263,10 @@ public class RegresiController {
         saveContent.append("Data (X | y):\n");
         for (int i = 0; i < currentDataX.getRow(); i++) {
             for (int j = 0; j < currentDataX.getCol(); j++) {
-                saveContent.append(String.format("%.3f", currentDataX.data[i][j]));
+                saveContent.append(String.format("%", currentDataX.data[i][j]));
             }
             saveContent.append(" |");
-            saveContent.append(String.format("%.3f", currentDataY.data[i][0]));
+            saveContent.append(String.format("%10.3f", currentDataY.data[i][0]));
             saveContent.append("\n");
         }
         saveContent.append("\n");
@@ -284,7 +284,7 @@ public class RegresiController {
         if (file != null) {
             try (FileWriter writer = new FileWriter(file)) {
                 writer.write(saveContent.toString());
-                statusLabel.setText("✓ File berhasil disimpan: " + file.getName());
+                statusLabel.setText("File berhasil disimpan: " + file.getName());
 
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Berhasil");
